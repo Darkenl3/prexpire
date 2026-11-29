@@ -129,7 +129,7 @@ export function ShoppingListBody({
           </FadeIn>
         ) : (
           <>
-            <SectionHeader title={toBuy.length ? tr("To buy ({0})", [toBuy.length]) : tr("To buy")} />
+            <SectionHeader title={toBuy.length ? tr("To buy ({0})", [toBuy.length]) : tr("To buy")} action={tr("Add item")} onAction={() => setAddOpen(true)} />
             <TwoUpList gap={0} columnGap={12}>
               {toBuy.map((entry) => (
                 <ShoppingRow

@@ -98,7 +98,8 @@ export function ItemsScreen({ badge, category, shopping, onNavigate }: Props) {
         badge={badge}
         maxWidth={density.layout === 'basic' ? 760 : twoUp && !shopping ? (density.columns === 3 ? 1240 : 1120) : undefined}
         dense
-        headerAction={headerAction}
+        // Shopping adds from its "To buy" heading, so no empty capsule row there.
+        headerAction={shopping ? undefined : headerAction}
         onNavigate={onNavigate}
       >
         {/* The Lists tab's two views, as one compact segmented control: what is
