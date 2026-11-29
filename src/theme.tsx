@@ -212,7 +212,7 @@ export const LIGHT: Palette = {
   surfaceBorder: '#E1EFEC',
   text: '#123B36',
   // 4.8:1 on the page (was 3.6:1, under the 4.5:1 body-text minimum).
-  textMuted: '#577676',
+  textMuted: '#4D6B6B',
   textBody: '#33504D',
   textSub: '#547373',
   mint: '#A5E86B',
@@ -230,7 +230,8 @@ export const LIGHT: Palette = {
   // (never washed-out).
   amber: '#FFB454',
   amberText: '#8F6217',
-  red: '#FF6B6B',
+  // Light mode red: dark enough to read as text and icons on white (4.5:1).
+  red: '#C8403A',
   navBg: 'rgba(255,255,255,0.94)',
   navBorder: '#E0EEEA',
   // Every product row's icon square: the reference's pale mint image tile.

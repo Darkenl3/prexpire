@@ -223,7 +223,7 @@ function homeInk(c: ReturnType<typeof useTheme>) {
   return {
     sub: light ? '#3A524D' : '#B4C6C8',
     chevron: light ? '#2E4A44' : '#C2D2D4',
-    status: light ? '#22600F' : c.green,
+    status: light ? '#1A520A' : c.green,
     amber: light ? '#734A08' : c.amberText,
   };
 }

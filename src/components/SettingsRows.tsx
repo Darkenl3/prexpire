@@ -16,6 +16,15 @@ type IconName = keyof typeof Ionicons.glyphMap;
 
 // Each accent's soft pastel tile (light theme). Dark keeps a whisper of the
 // accent colour on its own surfaces.
+const LIGHT_GLYPH: Record<Accent, string> = {
+  amber: '#9A6410',
+  purple: '#6D44D6',
+  mint: '#3F7F24',
+  blue: '#2563C9',
+  teal: '#22746B',
+  pink: '#B83A7E',
+  red: '#B8362F',
+};
 const TILE_BG: Record<Accent, string> = {
   amber: '#FCF0D6',
   purple: '#EFEAFB',
@@ -73,8 +82,11 @@ export function SettingsCard({ children, danger = false }: { children: ReactNode
 export function IconTile({ icon, accent, size = 52 }: { icon: IconName; accent: Accent; size?: number }) {
   const c = useTheme();
   const s = useStyles();
-  const hex = accents[accent];
-  const bg = c === LIGHT ? TILE_BG[accent] : `${hex}26`;
+  const light = c === LIGHT;
+  // On the light page the glyph takes a deeper shade of its colour, so it
+  // stands out from its pale tile (at least 3:1).
+  const hex = light ? LIGHT_GLYPH[accent] : accents[accent];
+  const bg = light ? TILE_BG[accent] : `${accents[accent]}26`;
   return (
     <View style={[s.icon, { width: size, height: size, borderRadius: Math.round(size * 0.3), backgroundColor: bg }]}>
       <Ionicons name={icon} size={Math.round(size * 0.5)} color={hex} />
