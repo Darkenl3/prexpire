@@ -608,11 +608,11 @@ function Shell() {
       // status bar to light text (the screen is dark green in both themes).
       // The Pro paywall does the same: it's full screen and dark in both
       // themes, so the shell's tab bar steps aside (any app build).
-      shell.postMessage(JSON.stringify({ type: 'route', tab: welcome === 'show' || welcome === 'try' || paywall ? 'scan' : route.tab }));
+      shell.postMessage(JSON.stringify({ type: 'route', tab: welcome === 'show' || welcome === 'try' || allSet || paywall ? 'scan' : route.tab }));
     } catch {
       // The shell went away; navigation still works locally.
     }
-  }, [route, welcome, paywall]);
+  }, [route, welcome, allSet, paywall]);
 
   // First launch: one get-started screen, then straight into the app. Until
   // storage answers, a plain page (no flash of Home before it).
