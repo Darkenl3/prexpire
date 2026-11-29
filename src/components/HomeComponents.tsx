@@ -477,7 +477,7 @@ export function CategoryTile({ tint, art, name, sub, status, width, compact = fa
           colors={light ? [t.top, t.bottom] : [t.top, mixHex(t.top, t.bottom, 0.6)]}
           start={{ x: 0.5, y: 0 }}
           end={{ x: 0.5, y: 1 }}
-          style={[...tileStyle, !light && { borderWidth: 1, borderColor: t.border }]}
+          style={tileStyle}
         >
           {body}
         </LinearGradient>
