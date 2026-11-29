@@ -174,15 +174,6 @@ function Shell() {
   // after their first product is saved, once the app has shown what it does.
   // After that the paywall only appears at the free limit or from Settings.
   const offerAfterFirstItem = useRef(false);
-  // iPhone's notifications question, once, awaited (the onboarding asks it on
-  // the try-it screen, before anything else happens).
-  const askNotificationsOnce = useCallback(async () => {
-    if (!nativeReminders() || notificationStatus() !== 'default') return;
-    try {
-      localStorage.setItem('prexpire.notifAsked.v1', '1');
-    } catch {}
-    await requestNotificationPermission();
-  }, []);
   // Skip path: the offer opens over the try-it screen (still onboarding, not
   // Home); closing it ends onboarding, then the account sheet once.
   const endOnboardingAfterPaywall = useRef(false);
@@ -209,16 +200,7 @@ function Shell() {
   const scannerClosedEmpty = useCallback(() => {
     if (!offerAfterFirstItem.current || itemCount.current > 0) return;
     offerAfterFirstItem.current = false;
-    (async () => {
-      if (nativeReminders() && notificationStatus() === 'default') {
-        try {
-          localStorage.setItem('prexpire.notifAsked.v1', '1');
-        } catch {}
-        await new Promise((r) => setTimeout(r, 400));
-        await requestNotificationPermission();
-      }
-      offerOnce();
-    })();
+    offerOnce();
   }, [offerOnce]);
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -641,15 +623,16 @@ function Shell() {
           offerAfterFirstItem.current = true;
           // Notifications first, asked right here on the try-it screen (the
           // app doesn't jump to Home underneath), then straight to the camera.
-          void (async () => {
-            await askNotificationsOnce();
-            void finishWelcome(false);
-            onNavigate('scan');
-          })();
+          // Straight to the camera. Notifications are asked in context, right
+          // after the first product is saved (Apple's guidance: ask when the
+          // need is obvious), then the offer and the account sheet follow.
+          void finishWelcome(false);
+          onNavigate('scan');
         }}
         onSkip={() => {
+          // No product yet, so no notifications question yet (it comes with
+          // their first product).
           void (async () => {
-            await askNotificationsOnce();
             const offer = await takeWelcomeOffer();
             if (offer) {
               endOnboardingAfterPaywall.current = true;
