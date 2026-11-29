@@ -439,6 +439,10 @@ function CategoryPage({
   const [icon, setIcon] = useState<string>(DEFAULT_CATEGORY_ICON);
   // The icon grid's measured width, and the tile size that fills each row.
   const [gridWidth, setGridWidth] = useState(0);
+  // The colour row: as many 48 pt circles as fit, the space shared out evenly.
+  const [tintWidth, setTintWidth] = useState(0);
+  const tintCols = tintWidth ? Math.max(2, Math.floor((tintWidth + 12) / (48 + 12))) : 0;
+  const tintGap = tintCols ? Math.floor((tintWidth - tintCols * 48) / (tintCols - 1)) : null;
   const GRID_GAP = 10;
   const cols = gridWidth ? Math.max(1, Math.floor((gridWidth + GRID_GAP) / (52 + GRID_GAP))) : 0;
   const cellSize = cols ? Math.floor((gridWidth - GRID_GAP * (cols - 1)) / cols) : 0;
@@ -558,7 +562,8 @@ function CategoryPage({
               })}
             </View>
             <Text style={s.label}>{tr("Colour")}</Text>
-            <View style={s.tintRow}>
+            {/* The colour circles spread across the full row, like the icons. */}
+            <View style={[s.tintRow, tintGap != null && { columnGap: tintGap }]} onLayout={(e) => setTintWidth(e.nativeEvent.layout.width)}>
               {CUSTOM_TINTS.map((t) => {
                 const on = t === tint;
                 const g = c.tints[t];
@@ -721,7 +726,7 @@ const useStyles = makeStyles((c) => ({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  tintRow: { flexDirection: 'row', gap: 12, flexWrap: 'wrap' },
+  tintRow: { flexDirection: 'row', columnGap: 12, rowGap: 12, flexWrap: 'wrap' },
   pillRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   hint: { color: c.textMuted, fontSize: 12.5, lineHeight: 17, marginTop: -4 },
   tintDot: { width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: 'transparent' },
