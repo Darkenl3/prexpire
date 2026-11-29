@@ -181,11 +181,8 @@ function Shell() {
     if (!offerAfterFirstItem.current || items.length === 0 || route.tab === 'scan' || paywall) return;
     // The notifications question for this first item is still to come: the
     // first-item effect asks it and shows the offer after the answer.
-    let notifPending = false;
-    try {
-      notifPending = nativeReminders() && notificationStatus() === 'default' && localStorage.getItem('prexpire.notifAsked.v1') !== '1';
-    } catch {}
-    if (notifPending) return;
+    // (Still 'default' means not answered yet, or the question is on screen.)
+    if (nativeReminders() && notificationStatus() === 'default') return;
     offerAfterFirstItem.current = false;
     const t = setTimeout(offerOnce, 900);
     return () => clearTimeout(t);
