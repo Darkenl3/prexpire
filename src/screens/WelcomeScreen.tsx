@@ -148,6 +148,26 @@ export default function WelcomeScreen({ onStart, onSignIn }: Props) {
   );
 }
 
+// The onboarding screens' entrance, like the welcome screen's: the parts
+// fade in and rise a few points, one after another, so a screen flows in
+// instead of appearing all at once. Off with reduced motion.
+function useEntrance(count: number, delay = 120) {
+  const { motion } = useSettings();
+  const native = Platform.OS !== 'web';
+  const vals = useRef(Array.from({ length: count }, () => new Animated.Value(motion ? 0 : 1))).current;
+  useEffect(() => {
+    if (!motion) return;
+    Animated.stagger(
+      delay,
+      vals.map((v) => Animated.timing(v, { toValue: 1, duration: 520, easing: Easing.out(Easing.cubic), useNativeDriver: native })),
+    ).start();
+  }, [motion, vals, delay, native]);
+  return (i: number, rise = 14) => ({
+    opacity: vals[i],
+    transform: [{ translateY: vals[i].interpolate({ inputRange: [0, 1], outputRange: [rise, 0] }) }],
+  });
+}
+
 // The second onboarding step: do the real thing once. One product, scanned
 // now, is what makes the app make sense; a quiet "Skip for now" never blocks.
 // The three steps are a true sequence (scan, get reminded, use it in time),
@@ -157,6 +177,7 @@ export function TryItScreen({ onScan, onSkip }: { onScan: () => void; onSkip: ()
   const { width, height } = useWindowDimensions();
   const compact = height < 700;
   const column = Math.min(width - 48, 420);
+  const enter = useEntrance(4);
   const steps = [
     { title: tr("Scan the date"), text: tr("Point the camera at the expiry date. Prexpire reads it for you.") },
     { title: tr("Get a reminder"), text: tr("A few days before it runs out, you get a notification.") },
@@ -168,7 +189,7 @@ export function TryItScreen({ onScan, onSkip }: { onScan: () => void; onSkip: ()
       <View style={[s.inner, { paddingTop: insets.top + (compact ? 24 : 48), paddingBottom: Math.max(insets.bottom, 16) + 12, width: column }]}>
         <View>
           {/* The one bright moment: the app's own category art, fanned. */}
-          <View style={s.tryArt} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+          <Animated.View style={[s.tryArt, enter(0, 20)]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
             <View style={{ transform: [{ rotate: '-12deg' }, { translateY: 8 }] }}>
               <CapsuleArt size={compact ? 52 : 64} />
             </View>
@@ -178,14 +199,16 @@ export function TryItScreen({ onScan, onSkip }: { onScan: () => void; onSkip: ()
             <View style={{ transform: [{ rotate: '12deg' }, { translateY: 8 }] }}>
               <JarArt size={compact ? 52 : 64} />
             </View>
-          </View>
-          <Text style={[s.tryTitle, compact && { fontSize: 30, lineHeight: 34 }]} accessibilityRole="header">
-            {tr("Try it with one product")}
-          </Text>
-          <Text style={[s.lede, { marginTop: 12 }]}>{tr("Grab anything with a date on it, like milk or medicine.")}</Text>
+          </Animated.View>
+          <Animated.View style={enter(1)}>
+            <Text style={[s.tryTitle, compact && { fontSize: 30, lineHeight: 34 }]} accessibilityRole="header">
+              {tr("Try it with one product")}
+            </Text>
+            <Text style={[s.lede, { marginTop: 12 }]}>{tr("Grab anything with a date on it, like milk or medicine.")}</Text>
+          </Animated.View>
         </View>
 
-        <View>
+        <Animated.View style={enter(2)}>
           {steps.map((st, i) => (
             <View key={st.title} style={s.tryStep}>
               <View style={s.tryRail}>
@@ -200,9 +223,9 @@ export function TryItScreen({ onScan, onSkip }: { onScan: () => void; onSkip: ()
               </View>
             </View>
           ))}
-        </View>
+        </Animated.View>
 
-        <View style={{ gap: 10 }}>
+        <Animated.View style={[{ gap: 10 }, enter(3, 8)]}>
           <PressScale onPress={onScan} scaleTo={0.97} accessibilityRole="button" accessibilityLabel={tr("Scan a product")} style={s.primary}>
             <Ionicons name="scan-outline" size={20} color="#08130F" />
             <Text style={s.primaryText}>{tr("Scan a product")}</Text>
@@ -210,7 +233,7 @@ export function TryItScreen({ onScan, onSkip }: { onScan: () => void; onSkip: ()
           <PressScale onPress={onSkip} scaleTo={0.97} accessibilityRole="button" accessibilityLabel={tr("Skip for now")} style={s.link}>
             <Text style={s.linkText}>{tr("Skip for now")}</Text>
           </PressScale>
-        </View>
+        </Animated.View>
       </View>
     </View>
   );
@@ -225,14 +248,21 @@ export function AllSetScreen({ product, onContinue }: { product: AllSetProduct |
   const { width, height } = useWindowDimensions();
   const compact = height < 700;
   const column = Math.min(width - 48, 420);
+  const enter = useEntrance(4, 160);
   return (
     <View style={s.root}>
       <LinearGradient colors={['#0D271C', '#081A13']} style={StyleSheet.absoluteFill} />
       <View style={[s.inner, { paddingTop: insets.top + (compact ? 32 : 72), paddingBottom: Math.max(insets.bottom, 16) + 12, width: column }]}>
         <View>
-          <View style={s.doneBadge}>
+          <Animated.View
+            style={[
+              s.doneBadge,
+              { opacity: enter(0).opacity, transform: [{ scale: (enter(0).opacity as Animated.Value).interpolate({ inputRange: [0, 1], outputRange: [0.6, 1] }) }] },
+            ]}
+          >
             <Ionicons name="checkmark" size={30} color="#08130F" />
-          </View>
+          </Animated.View>
+          <Animated.View style={enter(1)}>
           <Text style={[s.tryTitle, { marginTop: 24 }, compact && { fontSize: 30, lineHeight: 34 }]} accessibilityRole="header">
             {product ? tr("Your first reminder is set") : tr("You're all set")}
           </Text>
@@ -241,8 +271,9 @@ export function AllSetScreen({ product, onContinue }: { product: AllSetProduct |
               ? tr("We'll remind you before it expires, so it gets used in time.")
               : tr("Scan a product whenever you're ready. Prexpire reminds you before anything expires.")}
           </Text>
+          </Animated.View>
           {product ? (
-            <View style={[s.card, s.doneCard]}>
+            <Animated.View style={[s.card, s.doneCard, enter(2, 24)]}>
               <View style={[s.tile, { backgroundColor: 'rgba(255,255,255,0.08)', overflow: 'hidden' }]}>
                 {product.image ? <Image source={{ uri: product.image }} style={{ width: 42, height: 42 }} /> : product.art}
               </View>
@@ -255,12 +286,14 @@ export function AllSetScreen({ product, onContinue }: { product: AllSetProduct |
                 </Text>
               </View>
               <Text style={[s.cardValue, { color: LIME }]}>{product.days}</Text>
-            </View>
+            </Animated.View>
           ) : null}
         </View>
-        <PressScale onPress={onContinue} scaleTo={0.97} accessibilityRole="button" accessibilityLabel={tr("Continue")} style={s.primary}>
-          <Text style={s.primaryText}>{tr("Continue")}</Text>
-        </PressScale>
+        <Animated.View style={enter(3, 8)}>
+          <PressScale onPress={onContinue} scaleTo={0.97} accessibilityRole="button" accessibilityLabel={tr("Continue")} style={s.primary}>
+            <Text style={s.primaryText}>{tr("Continue")}</Text>
+          </PressScale>
+        </Animated.View>
       </View>
     </View>
   );
