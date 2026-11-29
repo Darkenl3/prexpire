@@ -28,7 +28,7 @@ import { LIGHT, ThemeProvider, useTheme } from './src/theme';
 import { noteScan } from './src/scanCounts';
 import { needingAttention, dayOrderForFormat, warningFor } from './src/preferences';
 import { daysUntil } from './src/scanner/dateParser';
-import { Ionicons } from '@expo/vector-icons';
+import { categoryArt } from './src/components/ResultSheet';
 import { buildWidgetReport } from './src/widgetReport';
 import { useLayout } from './src/layout';
 import { dayOrderForRegion, parseExpiry } from './src/scanner/dateParser';
@@ -244,7 +244,7 @@ function Shell() {
             meta: `${nameOfCategory(first.category)} · ${formatDate(first.expiresOn, first.datePrecision)}`,
             days: days <= 0 ? tr("Today") : days === 1 ? tr("1 day") : tr("{0} days", [days]),
             image: first.image,
-            art: <Ionicons name="cube-outline" size={22} color="#A6DF6B" />,
+            art: categoryArt(first.category, 30),
           },
         }),
       700,
