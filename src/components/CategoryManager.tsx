@@ -437,6 +437,11 @@ function CategoryPage({
   const [name, setName] = useState('');
   const [nameFocused, setNameFocused] = useState(false);
   const [icon, setIcon] = useState<string>(DEFAULT_CATEGORY_ICON);
+  // The icon grid's measured width, and the tile size that fills each row.
+  const [gridWidth, setGridWidth] = useState(0);
+  const GRID_GAP = 10;
+  const cols = gridWidth ? Math.max(1, Math.floor((gridWidth + GRID_GAP) / (52 + GRID_GAP))) : 0;
+  const cellSize = cols ? Math.floor((gridWidth - GRID_GAP * (cols - 1)) / cols) : 0;
   const [tint, setTint] = useState<Tint>(CUSTOM_TINTS[0]);
   const [rejected, setRejected] = useState(false);
   const { settings, update } = useSettings();
@@ -530,7 +535,9 @@ function CategoryPage({
             {rejected && !trimmed && <Text style={s.warn}>{tr("Give the category a name first.")}</Text>}
             {builtin && <Text style={s.hint}>{tr("Preset categories keep their name.")}</Text>}
             <Text style={s.label}>{tr("Icon")}</Text>
-            <View style={s.iconGrid}>
+            {/* The tiles fill each row edge to edge: as many ~52 pt columns as
+                fit, then stretched to share the row exactly. */}
+            <View style={s.iconGrid} onLayout={(e) => setGridWidth(e.nativeEvent.layout.width)}>
               {CATEGORY_ICONS.map((ic) => {
                 const on = ic === icon;
                 return (
@@ -541,7 +548,7 @@ function CategoryPage({
                     accessibilityRole="radio"
                     aria-checked={on}
                     accessibilityLabel={tr("Icon: {0}", [CATEGORY_ICON_LABELS[ic]])}
-                    style={[s.iconCell, on && { borderColor: c.tints[tint].border, backgroundColor: c === LIGHT ? c.tints[tint].top : `${c.tints[tint].top}55` }]}
+                    style={[s.iconCell, cellSize ? { width: cellSize, height: cellSize } : null, on && { borderColor: c.tints[tint].border, backgroundColor: c === LIGHT ? c.tints[tint].top : `${c.tints[tint].top}55` }]}
                   >
                     <View style={{ opacity: on ? 1 : 0.78 }}>
                       <IconArt icon={ic} size={30} />
