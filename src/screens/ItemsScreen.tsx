@@ -17,7 +17,7 @@ import { BottomSheet } from '../components/BottomSheet';
 import { ShoppingListBody, ShoppingToast } from './ShoppingScreen';
 import { useDensity } from '../density';
 
-import { tr } from '../i18n';
+import { tr, dirIcon } from '../i18n';
 type Props = { badge: number; category?: CategoryId; shopping?: boolean; onNavigate: (route: string) => void };
 
 // Labels for the sort picker, in the reference's dropdown wording; the Settings
@@ -75,16 +75,18 @@ export function ItemsScreen({ badge, category, shopping, onNavigate }: Props) {
   // opens the manual add flow; on the Shopping List view it opens the list's
   // own add dialog (the same one its section header's action opens).
   const headerAction = (
+    // A quiet link like the Shopping list's "To buy" heading has, not a big
+    // capsule: the scan button in the tab bar is the main way to add.
     <PressScale
       onPress={() => (shopping ? setShopAddOpen(true) : onNavigate('manual'))}
-      scaleTo={0.96}
-      style={s.addBtn}
-      pressedStyle={s.addBtnPressed}
+      scaleTo={0.97}
+      hitSlop={8}
+      style={s.addLink}
       accessibilityRole="button"
       accessibilityLabel={shopping ? tr("Add an item to your Shopping List") : tr("Add an item")}
     >
-      <Ionicons name="add" size={19} color={onLime} />
-      <Text style={s.addBtnText}>{tr("Add item")}</Text>
+      <Text style={[s.addLinkText, { color: c.green }]}>{tr("Add item")}</Text>
+      <Ionicons name={dirIcon('chevron-forward')} size={17} color={c.green} />
     </PressScale>
   );
 
@@ -345,9 +347,8 @@ const useStyles = makeStyles((t) => ({
   // "＋ Add item"): the solid primary green with deep ink, flat and clean —
   // no glow, no shadow — and the pressed register (a hair deeper green)
   // while touched.
-  addBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, height: 44, paddingHorizontal: 18, borderRadius: 999, backgroundColor: t.mint },
-  addBtnPressed: { backgroundColor: t.mintPressed },
-  addBtnText: { color: t.scanInk, fontSize: 15, fontWeight: '600' },
+  addLink: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingVertical: 12, marginVertical: -12, paddingLeft: 8 },
+  addLinkText: { fontSize: 14.5, fontWeight: '600' },
 
   // The Items / Shopping list segmented control (the tab's two views), in
   // the reference's language: a compact rounded capsule (white on light, the
