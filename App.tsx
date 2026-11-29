@@ -16,7 +16,7 @@ import { ExpiryAlertLayer } from './src/components/ExpiryAlert';
 import { CategoriesProvider, presetIcon, readCustomCategories, useCategories } from './src/categories';
 import { CATEGORY_IDS, ItemsProvider, useItems, type CategoryId, type Item } from './src/items';
 import { SettingsProvider, useSettings } from './src/settings';
-import { AuthProvider } from './src/auth';
+import { AuthProvider, useAuth } from './src/auth';
 import { planReminders, wasteRisk } from './src/reminderPlan';
 import { nativeReminders, notificationStatus, requestNotificationPermission, scheduleReminders } from './src/platform/notifications';
 import { SyncProvider } from './src/sync';
@@ -174,9 +174,53 @@ function Shell() {
   // after their first product is saved, once the app has shown what it does.
   // After that the paywall only appears at the free limit or from Settings.
   const offerAfterFirstItem = useRef(false);
+  // Last step of onboarding: once the offer is closed (or when none shows),
+  // the account sheet opens once, so a new person doesn't forget to back up.
+  // It closes with a swipe; the quiet Back up card on Home stays after.
+  const { session } = useAuth();
+  const signedIn = useRef(!!session);
+  signedIn.current = !!session;
+  const [askSignup, setAskSignup] = useState(false);
+  const signupAfterOffer = useRef(false);
   const offerOnce = useCallback(() => {
-    takeWelcomeOffer().then((offer) => offer && setTimeout(() => openPaywall('welcome'), 350));
+    takeWelcomeOffer().then((offer) => {
+      if (offer) {
+        signupAfterOffer.current = true;
+        setTimeout(() => openPaywall('welcome'), 350);
+      } else if (!signedIn.current) setTimeout(() => setAskSignup(true), 500);
+    });
   }, [openPaywall]);
+  // Onboarding by scanning, but the camera was closed without saving: carry
+  // on as if they had skipped (notifications, the offer, the account sheet).
+  const itemCount = useRef(items.length);
+  itemCount.current = items.length;
+  const scannerClosedEmpty = useCallback(() => {
+    if (!offerAfterFirstItem.current || itemCount.current > 0) return;
+    offerAfterFirstItem.current = false;
+    (async () => {
+      if (nativeReminders() && notificationStatus() === 'default') {
+        try {
+          localStorage.setItem('prexpire.notifAsked.v1', '1');
+        } catch {}
+        await new Promise((r) => setTimeout(r, 400));
+        await requestNotificationPermission();
+      }
+      offerOnce();
+    })();
+  }, [offerOnce]);
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const on = () => setTimeout(scannerClosedEmpty, 300);
+    window.addEventListener('prexpire:scanner-closed', on);
+    return () => window.removeEventListener('prexpire:scanner-closed', on);
+  }, [scannerClosedEmpty]);
+  useEffect(() => {
+    if (paywall || !signupAfterOffer.current) return;
+    signupAfterOffer.current = false;
+    if (signedIn.current) return;
+    const t = setTimeout(() => setAskSignup(true), 450);
+    return () => clearTimeout(t);
+  }, [paywall]);
   useEffect(() => {
     if (!offerAfterFirstItem.current || items.length === 0 || route.tab === 'scan' || paywall) return;
     // The notifications question for this first item is still to come: the
@@ -500,7 +544,8 @@ function Shell() {
   const closeScanner = useCallback(() => {
     setNativeScan(null);
     setRoute({ tab: lastTab });
-  }, [lastTab]);
+    setTimeout(scannerClosedEmpty, 300);
+  }, [lastTab, scannerClosedEmpty]);
   const onSaved = useCallback(
     (item: Item) => {
       maybeAskForRating(items.length + 1 + history.length);
@@ -625,6 +670,7 @@ function Shell() {
           while the scanner covers the screen). Each screen reserves space for
           it, so it pushes content instead of covering it. */}
       <ExpiryAlertLayer onNavigate={onNavigate}>{screen}</ExpiryAlertLayer>
+      <SignInSheet visible={askSignup && !session} onClose={() => setAskSignup(false)} onSignedIn={() => setAskSignup(false)} initialMode="signup" intro={KEEP_SAFE} />
       {!inShell && (
         <BottomNav
           active={route.tab}
@@ -638,6 +684,11 @@ function Shell() {
   );
 }
 
+
+const KEEP_SAFE = {
+  title: tr("Keep your items safe"),
+  text: tr("Without an account, your items live only on this phone. Create a free account and a lost, broken or new phone never loses them."),
+};
 
 // Themed chrome: the page background and the status-bar style follow the theme.
 function ThemedApp() {
