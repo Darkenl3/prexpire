@@ -566,6 +566,8 @@ const table: Record<string, string> = {
   "About": "Σχετικά",
   "App version": "Έκδοση εφαρμογής",
   "Answers, and how to reach us": "Απαντήσεις και επικοινωνία",
+  "Show the intro again": "Εμφάνιση της εισαγωγής ξανά",
+  "The welcome screens from the first launch": "Οι οθόνες καλωσορίσματος από την πρώτη εκκίνηση",
   "Report a bug, or share feedback or an idea": "Ανάφερε σφάλμα ή μοιράσου σχόλια ή ιδέα",
   "Clear all data": "Διαγραφή όλων των δεδομένων",
   "Delete everything stored here": "Διαγραφή όλων όσων είναι αποθηκευμένα εδώ",

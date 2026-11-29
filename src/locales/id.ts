@@ -566,6 +566,8 @@ const table: Record<string, string> = {
   "About": "Tentang",
   "App version": "Versi aplikasi",
   "Answers, and how to reach us": "Jawaban, dan cara menghubungi kami",
+  "Show the intro again": "Tampilkan pengenalan lagi",
+  "The welcome screens from the first launch": "Layar sambutan dari peluncuran pertama",
   "Report a bug, or share feedback or an idea": "Laporkan masalah, atau kirim masukan atau ide",
   "Clear all data": "Hapus semua data",
   "Delete everything stored here": "Hapus semua yang tersimpan di sini",

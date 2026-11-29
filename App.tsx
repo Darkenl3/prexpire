@@ -406,6 +406,9 @@ function Shell() {
 
   const onNavigate = useCallback(
     (to: string) => {
+      // Settings -> Show the intro again: the welcome and Try-it screens
+      // replay; nothing is deleted.
+      if (to === 'onboarding') return setWelcome('show');
       if (to === 'paywall' || to.startsWith('paywall:')) return openPaywall(to === 'paywall:limit' ? 'limit' : 'settings');
       if ((to === 'scan' || to === 'manual') && itemsLocked) return openPaywall('limit');
       if (to === 'scan') {

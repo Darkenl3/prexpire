@@ -566,6 +566,8 @@ const table: Record<string, string> = {
   "About": "关于",
   "App version": "应用版本",
   "Answers, and how to reach us": "常见问题及联系方式",
+  "Show the intro again": "再次查看介绍",
+  "The welcome screens from the first launch": "首次打开时的欢迎页面",
   "Report a bug, or share feedback or an idea": "报告问题，或分享意见或想法",
   "Clear all data": "清除所有数据",
   "Delete everything stored here": "删除这里保存的全部内容",

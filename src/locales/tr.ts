@@ -566,6 +566,8 @@ const table: Record<string, string> = {
   "About": "Hakkında",
   "App version": "Uygulama sürümü",
   "Answers, and how to reach us": "Yanıtlar ve bize nasıl ulaşılır",
+  "Show the intro again": "Tanıtımı tekrar göster",
+  "The welcome screens from the first launch": "İlk açılıştaki karşılama ekranları",
   "Report a bug, or share feedback or an idea": "Hata bildir ya da geri bildirim veya fikir paylaş",
   "Clear all data": "Tüm verileri sil",
   "Delete everything stored here": "Burada kayıtlı her şeyi sil",

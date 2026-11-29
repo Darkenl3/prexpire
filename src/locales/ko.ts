@@ -566,6 +566,8 @@ const table: Record<string, string> = {
   "About": "정보",
   "App version": "앱 버전",
   "Answers, and how to reach us": "자주 묻는 질문과 문의 방법",
+  "Show the intro again": "소개 다시 보기",
+  "The welcome screens from the first launch": "처음 실행할 때의 환영 화면",
   "Report a bug, or share feedback or an idea": "버그 신고, 의견이나 아이디어 공유",
   "Clear all data": "모든 데이터 지우기",
   "Delete everything stored here": "여기에 저장된 모든 것 삭제",

@@ -566,6 +566,8 @@ const table: Record<string, string> = {
   "About": "Névjegy",
   "App version": "App verziója",
   "Answers, and how to reach us": "Válaszok és elérhetőség",
+  "Show the intro again": "Bevezető újra",
+  "The welcome screens from the first launch": "Az első indítás üdvözlőképernyői",
   "Report a bug, or share feedback or an idea": "Hiba jelentése, vagy visszajelzés, ötlet küldése",
   "Clear all data": "Minden adat törlése",
   "Delete everything stored here": "Minden itt tárolt adat törlése",

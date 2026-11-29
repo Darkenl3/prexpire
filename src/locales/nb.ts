@@ -566,6 +566,8 @@ const table: Record<string, string> = {
   "About": "Om",
   "App version": "Appversjon",
   "Answers, and how to reach us": "Svar, og hvordan du når oss",
+  "Show the intro again": "Vis introduksjonen igjen",
+  "The welcome screens from the first launch": "Velkomstskjermene fra første oppstart",
   "Report a bug, or share feedback or an idea": "Rapporter en feil, eller del tilbakemelding eller en idé",
   "Clear all data": "Slett alle data",
   "Delete everything stored here": "Slett alt som er lagret her",

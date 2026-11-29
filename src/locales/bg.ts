@@ -566,6 +566,8 @@ const table: Record<string, string> = {
   "About": "Информация",
   "App version": "Версия на приложението",
   "Answers, and how to reach us": "Отговори и как да се свържете с нас",
+  "Show the intro again": "Покажи въведението отново",
+  "The welcome screens from the first launch": "Приветствените екрани от първото пускане",
   "Report a bug, or share feedback or an idea": "Докладване на грешка или споделяне на мнение или идея",
   "Clear all data": "Изчистване на всички данни",
   "Delete everything stored here": "Изтриване на всичко запазено тук",

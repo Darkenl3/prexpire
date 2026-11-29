@@ -566,6 +566,8 @@ const table: Record<string, string> = {
   "About": "このアプリについて",
   "App version": "アプリのバージョン",
   "Answers, and how to reach us": "よくある質問とお問い合わせ",
+  "Show the intro again": "紹介をもう一度見る",
+  "The welcome screens from the first launch": "初回起動時のようこそ画面",
   "Report a bug, or share feedback or an idea": "不具合の報告、フィードバック、アイデア",
   "Clear all data": "すべてのデータを消去",
   "Delete everything stored here": "ここに保存されたものをすべて削除",

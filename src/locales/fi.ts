@@ -566,6 +566,8 @@ const table: Record<string, string> = {
   "About": "Tietoja",
   "App version": "Sovelluksen versio",
   "Answers, and how to reach us": "Vastauksia ja yhteystiedot",
+  "Show the intro again": "Näytä esittely uudelleen",
+  "The welcome screens from the first launch": "Ensimmäisen käynnistyksen tervetulonäkymät",
   "Report a bug, or share feedback or an idea": "Ilmoita virheestä tai jaa palautetta tai idea",
   "Clear all data": "Tyhjennä kaikki tiedot",
   "Delete everything stored here": "Poista kaikki tänne tallennettu",

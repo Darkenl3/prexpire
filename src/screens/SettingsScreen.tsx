@@ -319,6 +319,7 @@ export function SettingsScreen({ onNavigate, initialPage }: Props) {
         <SettingsCard>
           <SettingRow icon="information-circle-outline" accent="blue" title={tr("App version")} value={APP_VERSION_SHOWN} />
           <SettingRow icon="help-circle-outline" accent="teal" title={tr("Help & support")} description={tr("Answers, and how to reach us")} onPress={() => open('help')} />
+          <SettingRow icon="play-circle-outline" accent="amber" title={tr("Show the intro again")} description={tr("The welcome screens from the first launch")} onPress={() => onNavigate('onboarding')} />
           <SettingRow icon="chatbubble-ellipses-outline" accent="mint" title={tr("Send feedback")} description={tr("Report a bug, or share feedback or an idea")} onPress={() => setFeedbackOpen(true)} />
           <SettingRow icon="document-text-outline" accent="purple" title={tr("Terms & privacy")} onPress={() => open('terms')} />
         </SettingsCard>
