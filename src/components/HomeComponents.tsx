@@ -776,7 +776,7 @@ const useStyles = makeStyles((c) => ({
   // horizontal margins keep it clear of both glass circles without touching
   // the wordmark's centred layout on Home (the margins only exist when a
   // title is shown). Shrinks gracefully on the narrowest phones.
-  headerTitle: { flex: 1, marginHorizontal: 12, color: c.text, fontSize: 30, fontWeight: '800', letterSpacing: -0.6 },
+  headerTitle: { flex: 1, marginHorizontal: 12, color: c.text, fontSize: 30, fontWeight: '700', letterSpacing: -0.6 },
   // The header bell's reminder counter — the one numbered badge in the app.
   // Red for urgency (the same red the expiry cards speak), edged with a
   // hairline of the page background so it reads as cut out of the glass

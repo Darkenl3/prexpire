@@ -186,7 +186,7 @@ export function HomeScreen({ onNavigate, badge, notice, onNoticeDone }: HomeProp
       // slot always tells the user where they stand.
       <AttentionCard
         tone="green"
-        title={tr("All caught up!")}
+        title={tr("All caught up")}
         subtitle={[items.length === 0 ? tr("Nothing to watch yet") : tr("Nothing needs attention  •  {0} tracked", [items.length])]}
         onPress={() => go('tab:reminders')}
       />

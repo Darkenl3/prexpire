@@ -25,7 +25,7 @@ import { Paywall } from './src/components/Paywall';
 import { UpdateNotice, checkForUpdate, maybeAskForRating, noteAppUsed } from './src/appStore';
 import { ShoppingProvider } from './src/shopping';
 import { LIGHT, ThemeProvider, useTheme } from './src/theme';
-import { remindersDue, dayOrderForFormat, warningFor } from './src/preferences';
+import { needingAttention, dayOrderForFormat, warningFor } from './src/preferences';
 import { buildWidgetReport } from './src/widgetReport';
 import { useLayout } from './src/layout';
 import { dayOrderForRegion, parseExpiry } from './src/scanner/dateParser';
@@ -416,8 +416,8 @@ function Shell() {
   }, [items.length > 0]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const badge = useMemo(
-    () => (settings.reminders ? remindersDue(items, settings.reminderLead).length : 0),
-    [items, settings.reminders, settings.reminderLead],
+    () => (settings.reminders ? needingAttention(items, settings).length : 0),
+    [items, settings.reminders, settings.warningDays, settings.categoryWarning],
   );
 
   const onNavigate = useCallback(

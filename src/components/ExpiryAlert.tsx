@@ -167,12 +167,12 @@ function ExpiryAlertCard({ alert, onNavigate, onHeight }: { alert: { key: string
             </FadeIn>
           ) : inList ? (
             <>
-              <AlertButton label={tr("View Shopping List")} icon="cart-outline" tone="mint" onPress={() => act('later', 'tab:shop')} />
+              <AlertButton label={tr("View shopping list")} icon="cart-outline" tone="mint" onPress={() => act('later', 'tab:shop')} />
               <AlertButton label={tr("Not now")} onPress={() => act('later')} />
             </>
           ) : (
             <>
-              <AlertButton label={tr("Add to Shopping List")} icon="cart-outline" tone="mint" onPress={() => act('add')} />
+              <AlertButton label={tr("Add to shopping list")} icon="cart-outline" tone="mint" onPress={() => act('add')} />
               <AlertButton label={tr("Not now")} onPress={() => act('later')} />
             </>
           )}

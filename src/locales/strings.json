@@ -528,7 +528,7 @@
   "where": "src/components/ExpiryAlert.tsx:166"
  },
  {
-  "text": "View Shopping List",
+  "text": "View shopping list",
   "where": "src/components/ExpiryAlert.tsx:170"
  },
  {
@@ -536,7 +536,7 @@
   "where": "src/components/ExpiryAlert.tsx:171"
  },
  {
-  "text": "Add to Shopping List",
+  "text": "Add to shopping list",
   "where": "src/components/ExpiryAlert.tsx:175"
  },
  {
@@ -677,159 +677,159 @@
  },
  {
   "text": "{0} added to your list",
-  "where": "src/components/ItemCard.tsx:118"
+  "where": "src/components/ItemCard.tsx:116"
  },
  {
   "text": "That is already on your list",
-  "where": "src/components/ItemCard.tsx:118"
+  "where": "src/components/ItemCard.tsx:116"
  },
  {
   "text": "{0} marked as consumed",
-  "where": "src/components/ItemCard.tsx:130"
+  "where": "src/components/ItemCard.tsx:128"
  },
  {
   "text": "{0} consumed and added to your list",
-  "where": "src/components/ItemCard.tsx:134"
+  "where": "src/components/ItemCard.tsx:132"
  },
  {
   "text": "{0} consumed. It is already on your list",
-  "where": "src/components/ItemCard.tsx:134"
+  "where": "src/components/ItemCard.tsx:132"
  },
  {
   "text": "{0}: printed date restored",
-  "where": "src/components/ItemCard.tsx:145"
+  "where": "src/components/ItemCard.tsx:143"
  },
  {
   "text": "Opened. Use by {0}",
-  "where": "src/components/ItemCard.tsx:149"
+  "where": "src/components/ItemCard.tsx:147"
  },
  {
   "text": "Couldn't save that. Please try again.",
-  "where": "src/components/ItemCard.tsx:151"
+  "where": "src/components/ItemCard.tsx:149"
  },
  {
   "text": "Renamed to {0}",
-  "where": "src/components/ItemCard.tsx:164"
+  "where": "src/components/ItemCard.tsx:162"
  },
  {
   "text": "Couldn't rename the item. Please try again.",
-  "where": "src/components/ItemCard.tsx:166"
+  "where": "src/components/ItemCard.tsx:164"
  },
  {
   "text": "{0} moved to {1}",
-  "where": "src/components/ItemCard.tsx:177"
+  "where": "src/components/ItemCard.tsx:175"
  },
  {
   "text": "Couldn't change the category. Please try again.",
-  "where": "src/components/ItemCard.tsx:179"
+  "where": "src/components/ItemCard.tsx:177"
  },
  {
   "text": "{0} removed",
-  "where": "src/components/ItemCard.tsx:191"
+  "where": "src/components/ItemCard.tsx:189"
  },
  {
   "text": "{0} product photo",
-  "where": "src/components/ItemCard.tsx:201"
+  "where": "src/components/ItemCard.tsx:199"
  },
  {
   "text": " · opened",
-  "where": "src/components/ItemCard.tsx:224"
+  "where": "src/components/ItemCard.tsx:217"
  },
  {
   "text": "Actions for {0}",
-  "where": "src/components/ItemCard.tsx:238"
+  "where": "src/components/ItemCard.tsx:231"
  },
  {
   "text": "Mark {0} as consumed",
-  "where": "src/components/ItemCard.tsx:288"
+  "where": "src/components/ItemCard.tsx:281"
  },
  {
   "text": "Mark as consumed",
-  "where": "src/components/ItemCard.tsx:291"
+  "where": "src/components/ItemCard.tsx:284"
  },
  {
   "text": "Mark {0} as not opened",
-  "where": "src/components/ItemCard.tsx:298"
+  "where": "src/components/ItemCard.tsx:291"
  },
  {
   "text": "Mark {0} as opened",
-  "where": "src/components/ItemCard.tsx:298"
+  "where": "src/components/ItemCard.tsx:291"
  },
  {
   "text": "Not opened (printed date)",
-  "where": "src/components/ItemCard.tsx:302"
+  "where": "src/components/ItemCard.tsx:295"
  },
  {
   "text": "Mark as opened (use within {0} d)",
-  "where": "src/components/ItemCard.tsx:302"
+  "where": "src/components/ItemCard.tsx:295"
  },
  {
   "text": "Rename {0}",
-  "where": "src/components/ItemCard.tsx:314"
+  "where": "src/components/ItemCard.tsx:307"
  },
  {
   "text": "Rename",
-  "where": "src/components/ItemCard.tsx:317"
+  "where": "src/components/ItemCard.tsx:310"
  },
  {
   "text": "Change the category of {0}",
-  "where": "src/components/ItemCard.tsx:327"
+  "where": "src/components/ItemCard.tsx:320"
  },
  {
   "text": "Change category",
-  "where": "src/components/ItemCard.tsx:330"
+  "where": "src/components/ItemCard.tsx:323"
  },
  {
   "text": "Add {0} to your Shopping List",
-  "where": "src/components/ItemCard.tsx:332"
+  "where": "src/components/ItemCard.tsx:325"
  },
  {
   "text": "Tap again to remove",
-  "where": "src/components/ItemCard.tsx:338"
+  "where": "src/components/ItemCard.tsx:331"
  },
  {
   "text": "Remove item",
-  "where": "src/components/ItemCard.tsx:338"
+  "where": "src/components/ItemCard.tsx:331"
  },
  {
   "text": "Product name",
-  "where": "src/components/ItemCard.tsx:364"
+  "where": "src/components/ItemCard.tsx:357"
  },
  {
   "text": "Save name",
-  "where": "src/components/ItemCard.tsx:378"
+  "where": "src/components/ItemCard.tsx:371"
  },
  {
   "text": "Category of {0}",
-  "where": "src/components/ItemCard.tsx:395"
+  "where": "src/components/ItemCard.tsx:388"
  },
  {
   "text": "Move it to another category.",
-  "where": "src/components/ItemCard.tsx:401"
+  "where": "src/components/ItemCard.tsx:394"
  },
  {
   "text": "Move {0} to {1}",
-  "where": "src/components/ItemCard.tsx:412"
+  "where": "src/components/ItemCard.tsx:405"
  },
  {
   "text": "{0} consumed",
-  "where": "src/components/ItemCard.tsx:439"
+  "where": "src/components/ItemCard.tsx:432"
  },
  {
   "text": "Used it up? Add it to your Shopping List to buy it again.",
-  "where": "src/components/ItemCard.tsx:445"
+  "where": "src/components/ItemCard.tsx:438"
  },
  {
   "text": "Mark {0} as consumed and add it to your Shopping List",
-  "where": "src/components/ItemCard.tsx:446"
+  "where": "src/components/ItemCard.tsx:439"
  },
  {
   "text": "Consumed, add to Shopping List",
-  "where": "src/components/ItemCard.tsx:448"
+  "where": "src/components/ItemCard.tsx:441"
  },
  {
   "text": "Consumed, don't add",
-  "where": "src/components/ItemCard.tsx:452"
+  "where": "src/components/ItemCard.tsx:445"
  },
  {
   "text": "You're offline. Your saved items are still available.",
@@ -1208,7 +1208,7 @@
   "where": "src/components/ScanFrame.tsx:58"
  },
  {
-  "text": "Search items…",
+  "text": "Search",
   "where": "src/components/SearchField.tsx:20"
  },
  {
@@ -1589,23 +1589,23 @@
  },
  {
   "text": "Category",
-  "where": "src/preferences.ts:242"
+  "where": "src/preferences.ts:249"
  },
  {
   "text": "Expires on",
-  "where": "src/preferences.ts:242"
+  "where": "src/preferences.ts:249"
  },
  {
   "text": "Date precision",
-  "where": "src/preferences.ts:242"
+  "where": "src/preferences.ts:249"
  },
  {
   "text": "Added at",
-  "where": "src/preferences.ts:242"
+  "where": "src/preferences.ts:249"
  },
  {
   "text": "Source",
-  "where": "src/preferences.ts:242"
+  "where": "src/preferences.ts:249"
  },
  {
   "text": "Couldn't reach the App Store. Check your connection and try again.",
@@ -1704,7 +1704,7 @@
   "where": "src/screens/HomeScreen.tsx:180"
  },
  {
-  "text": "All caught up!",
+  "text": "All caught up",
   "where": "src/screens/HomeScreen.tsx:189"
  },
  {
@@ -1793,19 +1793,19 @@
  },
  {
   "text": "Add an item to your Shopping List",
-  "where": "src/screens/ItemsScreen.tsx:86"
+  "where": "src/screens/ItemsScreen.tsx:84"
  },
  {
   "text": "Add an item",
-  "where": "src/screens/ItemsScreen.tsx:86"
+  "where": "src/screens/ItemsScreen.tsx:84"
  },
  {
-  "text": "Shopping List",
-  "where": "src/screens/ItemsScreen.tsx:97"
+  "text": "Shopping list",
+  "where": "src/screens/ItemsScreen.tsx:95"
  },
  {
   "text": "Items",
-  "where": "src/screens/ItemsScreen.tsx:97"
+  "where": "src/screens/ItemsScreen.tsx:95"
  },
  {
   "text": "Lists view",
@@ -1814,10 +1814,6 @@
  {
   "text": "Tracked items",
   "where": "src/screens/ItemsScreen.tsx:117"
- },
- {
-  "text": "Shopping list",
-  "where": "src/screens/ItemsScreen.tsx:129"
  },
  {
   "text": "Filter and sort. Category: {0}. Sort by {1}.",
@@ -1829,75 +1825,63 @@
  },
  {
   "text": "expired",
-  "where": "src/screens/ItemsScreen.tsx:172"
- },
- {
-  "text": "valid",
-  "where": "src/screens/ItemsScreen.tsx:174"
+  "where": "src/screens/ItemsScreen.tsx:173"
  },
  {
   "text": "1 expired item is hidden",
-  "where": "src/screens/ItemsScreen.tsx:180"
+  "where": "src/screens/ItemsScreen.tsx:179"
  },
  {
   "text": "{0} expired items are hidden",
-  "where": "src/screens/ItemsScreen.tsx:180"
+  "where": "src/screens/ItemsScreen.tsx:179"
  },
  {
   "text": ". You can show them again in Settings.",
-  "where": "src/screens/ItemsScreen.tsx:180"
+  "where": "src/screens/ItemsScreen.tsx:179"
  },
  {
   "text": "No matches",
-  "where": "src/screens/ItemsScreen.tsx:197"
+  "where": "src/screens/ItemsScreen.tsx:196"
  },
  {
   "text": "Nothing you track is called “",
-  "where": "src/screens/ItemsScreen.tsx:198"
+  "where": "src/screens/ItemsScreen.tsx:197"
  },
  {
   "text": "Nothing here",
-  "where": "src/screens/ItemsScreen.tsx:206"
+  "where": "src/screens/ItemsScreen.tsx:205"
  },
  {
   "text": "No items yet",
-  "where": "src/screens/ItemsScreen.tsx:206"
+  "where": "src/screens/ItemsScreen.tsx:205"
  },
  {
   "text": "Scan a label or add a product by hand.",
-  "where": "src/screens/ItemsScreen.tsx:207"
+  "where": "src/screens/ItemsScreen.tsx:206"
  },
  {
   "text": "Filter & sort",
-  "where": "src/screens/ItemsScreen.tsx:293"
+  "where": "src/screens/ItemsScreen.tsx:292"
  },
  {
   "text": "Filter and sort",
-  "where": "src/screens/ItemsScreen.tsx:293"
+  "where": "src/screens/ItemsScreen.tsx:292"
  },
  {
   "text": "All categories",
-  "where": "src/screens/ItemsScreen.tsx:301"
+  "where": "src/screens/ItemsScreen.tsx:300"
  },
  {
   "text": "Sort by",
-  "where": "src/screens/ItemsScreen.tsx:306"
+  "where": "src/screens/ItemsScreen.tsx:305"
  },
  {
   "text": "Sort order",
-  "where": "src/screens/ItemsScreen.tsx:307"
+  "where": "src/screens/ItemsScreen.tsx:306"
  },
  {
   "text": "Soonest first",
   "where": "src/screens/RemindersScreen.tsx:26"
- },
- {
-  "text": "Due today",
-  "where": "src/screens/RemindersScreen.tsx:51"
- },
- {
-  "text": "Keep track before it's too late.",
-  "where": "src/screens/RemindersScreen.tsx:113"
  },
  {
   "text": "Expiry reminders are off",
@@ -1924,44 +1908,32 @@
   "where": "src/screens/RemindersScreen.tsx:133"
  },
  {
-  "text": "No reminders are due.",
-  "where": "src/screens/RemindersScreen.tsx:147"
- },
- {
-  "text": "1 reminder due",
-  "where": "src/screens/RemindersScreen.tsx:147"
- },
- {
-  "text": "{0} reminders due",
-  "where": "src/screens/RemindersScreen.tsx:147"
- },
- {
   "text": "Nothing is due. Next up: {0}, {1}.",
-  "where": "src/screens/RemindersScreen.tsx:160"
+  "where": "src/screens/RemindersScreen.tsx:159"
  },
  {
   "text": "Nothing is due, and nothing is being tracked yet.",
-  "where": "src/screens/RemindersScreen.tsx:160"
+  "where": "src/screens/RemindersScreen.tsx:159"
  },
  {
   "text": "Upcoming (",
-  "where": "src/screens/RemindersScreen.tsx:169"
+  "where": "src/screens/RemindersScreen.tsx:168"
  },
  {
   "text": "Sort order: {0}. Tap to change.",
-  "where": "src/screens/RemindersScreen.tsx:177"
+  "where": "src/screens/RemindersScreen.tsx:176"
  },
  {
   "text": "No upcoming reminders.",
-  "where": "src/screens/RemindersScreen.tsx:204"
+  "where": "src/screens/RemindersScreen.tsx:203"
  },
  {
   "text": "You get a notification before things expire, even when Prexpire is closed. Change when in Settings, Notifications.",
-  "where": "src/screens/RemindersScreen.tsx:211"
+  "where": "src/screens/RemindersScreen.tsx:210"
  },
  {
   "text": "Expiry alerts appear while this page is open. For reminders when it's closed, use the iPhone app.",
-  "where": "src/screens/RemindersScreen.tsx:211"
+  "where": "src/screens/RemindersScreen.tsx:210"
  },
  {
   "text": "Looking for the expiry date...",
@@ -2132,7 +2104,7 @@
   "where": "src/screens/SettingsScreen.tsx:92"
  },
  {
-  "text": "Privacy & Security",
+  "text": "Privacy & security",
   "where": "src/screens/SettingsScreen.tsx:93"
  },
  {
@@ -2148,7 +2120,7 @@
   "where": "src/screens/SettingsScreen.tsx:96"
  },
  {
-  "text": "Backup & Restore",
+  "text": "Backup & restore",
   "where": "src/screens/SettingsScreen.tsx:97"
  },
  {
@@ -2156,11 +2128,11 @@
   "where": "src/screens/SettingsScreen.tsx:98"
  },
  {
-  "text": "Help & Support",
+  "text": "Help & support",
   "where": "src/screens/SettingsScreen.tsx:99"
  },
  {
-  "text": "Terms & Privacy",
+  "text": "Terms & privacy",
   "where": "src/screens/SettingsScreen.tsx:100"
  },
  {
@@ -2200,7 +2172,7 @@
   "where": "src/screens/SettingsScreen.tsx:219"
  },
  {
-  "text": "App Preferences",
+  "text": "App preferences",
   "where": "src/screens/SettingsScreen.tsx:223"
  },
  {
@@ -2224,7 +2196,7 @@
   "where": "src/screens/SettingsScreen.tsx:235"
  },
  {
-  "text": "Expiry & Lists",
+  "text": "Expiry & lists",
   "where": "src/screens/SettingsScreen.tsx:251"
  },
  {
@@ -2232,7 +2204,7 @@
   "where": "src/screens/SettingsScreen.tsx:258"
  },
  {
-  "text": "Automatic Shopping List",
+  "text": "Automatic shopping list",
   "where": "src/screens/SettingsScreen.tsx:266"
  },
  {
@@ -2272,7 +2244,7 @@
   "where": "src/screens/SettingsScreen.tsx:302"
  },
  {
-  "text": "Data & Storage",
+  "text": "Data & storage",
   "where": "src/screens/SettingsScreen.tsx:306"
  },
  {
@@ -2764,7 +2736,7 @@
   "where": "src/screens/SettingsScreen.tsx:998"
  },
  {
-  "text": "Scanning Line Animation",
+  "text": "Scanning line animation",
   "where": "src/screens/SettingsScreen.tsx:1003"
  },
  {
@@ -3048,7 +3020,7 @@
   "where": "src/screens/SettingsScreen.tsx:1395"
  },
  {
-  "text": "Moved to Purchased",
+  "text": "Moved to purchased",
   "where": "src/screens/ShoppingScreen.tsx:71"
  },
  {

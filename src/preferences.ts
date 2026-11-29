@@ -211,6 +211,13 @@ export function reminderDate(iso: string, lead: ReminderLead) {
   return `${r.getUTCFullYear()}-${pad(r.getUTCMonth() + 1)}-${pad(r.getUTCDate())}`;
 }
 
+// Items that need attention: expired, or inside their category's warning
+// period. Home's banner, the bell's count and Reminders' "Due now" all use
+// this one rule, so the three numbers always agree.
+export function needingAttention(items: Item[], settings: Pick<Settings, 'warningDays' | 'categoryWarning'>, today = new Date()) {
+  return items.filter((i) => expiryStatus(i.expiresOn, warningFor(settings, i.category), today) !== 'ok');
+}
+
 // Items whose reminder day has arrived: expired items, and items within the reminder lead time.
 export function remindersDue(items: Item[], lead: ReminderLead, today = new Date()) {
   return items.filter((i) => daysBetween(i.expiresOn, today) <= lead);

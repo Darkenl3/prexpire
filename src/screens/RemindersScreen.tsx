@@ -5,7 +5,7 @@ import { makeStyles, useTheme, LIGHT, CARD_SHADOW, CARD_SHADOW_DARK, type Tone }
 import { useItems, type Item } from '../items';
 import { useCategories } from '../categories';
 import { useSettings } from '../settings';
-import { expiryStatus, remindersDue, sortItems, SORT_ORDERS, type SortOrder } from '../preferences';
+import { expiryStatus, needingAttention, sortItems, SORT_ORDERS, type SortOrder } from '../preferences';
 import { daysUntil } from '../scanner/dateParser';
 import { Page } from '../components/Page';
 import { PressScale } from '../components/Press';
@@ -39,16 +39,16 @@ const SORT_SHORT: Record<SortOrder, string> = { expiry: tr("Soonest first"), add
 
 // One reminder card (the reference's horizontal list card). The days pill
 // carries the expiry maths: green for upcoming, amber inside the warning
-// window, red once expired, "Due today" on the day itself.
+// window, red once expired, "Today" on the day itself (as on Home).
 function ReminderCard({ item, compact = false, onPress }: { item: Item; compact?: boolean; onPress: () => void }) {
   const t = useTheme();
   const s = useStyles();
-  const { warning, formatDate } = useSettings();
+  const { warning } = useSettings();
   const { nameOf } = useCategories();
   const status = expiryStatus(item.expiresOn, warning(item.category));
   const days = daysUntil(item.expiresOn, new Date());
   const tone: Tone = status === 'expired' ? 'red' : status === 'soon' ? 'amber' : 'green';
-  const pill = status === 'expired' ? tr("Expired") : days === 0 ? tr("Due today") : days === 1 ? tr("1 day") : tr("{0} days", [days]);
+  const pill = status === 'expired' ? tr("Expired") : days === 0 ? tr("Today") : days === 1 ? tr("1 day") : tr("{0} days", [days]);
   return (
     <PressScale
       onPress={onPress}
@@ -70,9 +70,9 @@ function ReminderCard({ item, compact = false, onPress }: { item: Item; compact?
         <Text style={s.name} numberOfLines={2}>
           {item.name}
         </Text>
-        {/* The category and the exact date beside the countdown pill. */}
+        {/* The category; the pill beside it says when. */}
         <Text style={s.meta} numberOfLines={1}>
-          {nameOf(item.category)} · {formatDate(item.expiresOn, item.datePrecision)}
+          {nameOf(item.category)}
         </Text>
       </View>
       <View style={[s.pill, { backgroundColor: t.pills[tone].bg }]}>
@@ -93,10 +93,10 @@ export function RemindersScreen({ badge, onNavigate }: Props) {
   const { settings, update } = useSettings();
   const { compactRows } = useDensity();
   const { due, upcoming } = useMemo(() => {
-    const dueList = sortItems(remindersDue(items, settings.reminderLead), 'expiry');
+    const dueList = sortItems(needingAttention(items, settings), 'expiry');
     const dueIds = new Set(dueList.map((i) => i.id));
     return { due: dueList, upcoming: sortItems(items.filter((i) => !dueIds.has(i.id)), settings.sort) };
-  }, [items, settings.reminderLead, settings.sort]);
+  }, [items, settings.warningDays, settings.categoryWarning, settings.sort]);
   // Upcoming, split into the next seven days and later.
   const now = new Date();
   const thisWeek = upcoming.filter((i) => daysUntil(i.expiresOn, now) <= 7);
@@ -110,7 +110,7 @@ export function RemindersScreen({ badge, onNavigate }: Props) {
 
   if (!settings.reminders) {
     return (
-      <Page tab="reminders" title={tr("Reminders")} subtitle={tr("Keep track before it's too late.")} badge={badge} onNavigate={onNavigate}>
+      <Page tab="reminders" title={tr("Reminders")} badge={badge} onNavigate={onNavigate}>
         <View style={s.off}>
           <View style={s.offIcon}>
             <Ionicons name="notifications-off-outline" size={26} color={t.textMuted} />
@@ -124,12 +124,12 @@ export function RemindersScreen({ badge, onNavigate }: Props) {
   }
 
   return (
-    <Page tab="reminders" title={tr("Reminders")} subtitle={tr("Keep track before it's too late.")} badge={badge} onNavigate={onNavigate}>
+    <Page tab="reminders" title={tr("Reminders")} badge={badge} onNavigate={onNavigate}>
       {/* The summary: how much is due now, this week, and later. */}
       <View style={s.summary}>
         {[
           { label: tr("Due now"), value: due.length, color: due.length ? t.red : t.text },
-          { label: tr("This week"), value: thisWeek.length, color: thisWeek.length ? t.amberText : t.text },
+          { label: tr("This week"), value: thisWeek.length, color: t.text },
           { label: tr("Later"), value: later.length, color: t.text },
         ].map((x) => (
           <View key={x.label} style={s.summaryBox}>
@@ -144,7 +144,6 @@ export function RemindersScreen({ badge, onNavigate }: Props) {
       <View style={[s.sectionRow, s.sectionFirst]}>
         <Text style={s.sectionTitle} accessibilityRole="header">
           {tr("Due now")}</Text>
-        <Text style={s.sectionMeta}>{due.length === 0 ? tr("No reminders are due.") : due.length === 1 ? tr("1 reminder due") : tr("{0} reminders due", [due.length])}</Text>
       </View>
       {due.length > 0 ? (
         <TwoUpList gap={compactRows ? 8 : 10}>
@@ -155,7 +154,7 @@ export function RemindersScreen({ badge, onNavigate }: Props) {
       ) : (
         <View style={s.caughtUp}>
           <StatusMedallion tone="ok" size={46} />
-          <Text style={s.caughtUpTitle}>{tr("All caught up!")}</Text>
+          <Text style={s.caughtUpTitle}>{tr("All caught up")}</Text>
           <Text style={s.caughtUpSub}>
             {next ? tr("Nothing is due. Next up: {0}, {1}.", [next.name, nextDays === 0 ? 'today' : nextDays === 1 ? 'tomorrow' : `in ${nextDays} days`]) : tr("Nothing is due, and nothing is being tracked yet.")}
           </Text>
@@ -228,10 +227,10 @@ const useStyles = makeStyles((t) => ({
     borderColor: t.surfaceBorder,
     ...(t === LIGHT ? CARD_SHADOW : null),
   },
-  summaryValue: { fontSize: 26, fontWeight: '800', letterSpacing: -0.5 },
+  summaryValue: { fontSize: 26, fontWeight: '700', letterSpacing: -0.5 },
   // Centered: a longer label ("Săptămâna aceasta") wraps to two lines.
   summaryLabel: { color: t.textMuted, fontSize: 12.5, fontWeight: '600', marginTop: 1, textAlign: 'center', paddingHorizontal: 6 },
-  groupTitle: { color: t.textMuted, fontSize: 12.5, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.6, marginTop: 6, marginBottom: 8 },
+  groupTitle: { color: t.textMuted, fontSize: 14, fontWeight: '600', marginTop: 6, marginBottom: 8 },
   footnote: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 22, paddingHorizontal: 4 },
   footnoteText: { flex: 1, color: t.textMuted, fontSize: 12.5, lineHeight: 17 },
   // The glass information banner: the content cards' own surface language.
@@ -311,7 +310,7 @@ const useStyles = makeStyles((t) => ({
   // The scanned product's retrieved photo fills the art tile.
   thumbImage: { width: '100%', height: '100%' },
   body: { flex: 1, minWidth: 0 },
-  name: { color: t.text, fontSize: 16, fontWeight: '700', lineHeight: 20 },
+  name: { color: t.text, fontSize: 16, fontWeight: '600', lineHeight: 20 },
   meta: { color: t.textSub, fontSize: 13, lineHeight: 18, marginTop: 3 },
   pill: { minHeight: 28, paddingHorizontal: 10, borderRadius: 999, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 4 },
   pillText: { fontSize: 13, fontWeight: '700' },
@@ -351,7 +350,7 @@ const useStyles = makeStyles((t) => ({
     borderColor: t.bg,
   },
   caughtUpText: { flex: 1, minWidth: 0 },
-  caughtUpTitle: { color: t.text, fontSize: 20, fontWeight: '800', letterSpacing: -0.3, marginTop: 8 },
+  caughtUpTitle: { color: t.text, fontSize: 20, fontWeight: '700', letterSpacing: -0.3, marginTop: 8 },
   caughtUpSub: { color: t.textMuted, fontSize: 14, lineHeight: 19, textAlign: 'center' },
   noneText: { color: t.textMuted, fontSize: 14, paddingVertical: 8 },
 

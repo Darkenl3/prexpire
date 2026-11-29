@@ -17,7 +17,7 @@ type Props = {
   accessibilityLabel?: string;
 };
 
-export function SearchField({ value, onChange, placeholder = tr("Search items…"), accessibilityLabel }: Props) {
+export function SearchField({ value, onChange, placeholder = tr("Search"), accessibilityLabel }: Props) {
   const c = useTheme();
   const s = useStyles();
   const [focused, setFocused] = useState(false);

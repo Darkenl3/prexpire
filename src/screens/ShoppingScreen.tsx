@@ -68,7 +68,7 @@ export function ShoppingListBody({
       Haptics.selectionAsync().catch(() => {});
       runLeave(entry.id, () => {
         setPurchased(entry.id, !entry.purchasedAt);
-        if (!entry.purchasedAt) onToast(tr("Moved to Purchased"));
+        if (!entry.purchasedAt) onToast(tr("Moved to purchased"));
       });
     },
     [runLeave, setPurchased, onToast],
@@ -129,7 +129,7 @@ export function ShoppingListBody({
           </FadeIn>
         ) : (
           <>
-            <SectionHeader title={toBuy.length ? tr("To buy ({0})", [toBuy.length]) : tr("To buy")} action={tr("Add item")} onAction={() => setAddOpen(true)} />
+            <SectionHeader title={toBuy.length ? tr("To buy ({0})", [toBuy.length]) : tr("To buy")} />
             <TwoUpList gap={0} columnGap={12}>
               {toBuy.map((entry) => (
                 <ShoppingRow
@@ -244,7 +244,7 @@ function ShoppingRow({ entry, purchased, leaving, categoryIconName, onLeaveDone,
               ellipsis, matching the item cards on the Items view. */}
           <Text style={[c.rowTitle, purchased && c.rowTitleDone]} numberOfLines={2}>
             {entry.name}
-            {entry.quantity > 1 ? <Text style={c.qtyInline}>{`  ×${entry.quantity}`}</Text> : null}
+            {purchased && entry.quantity > 1 ? <Text style={c.qtyInline}>{`  ×${entry.quantity}`}</Text> : null}
           </Text>
           {!purchased ? (
             <View style={c.rowSubRow}>
@@ -273,7 +273,7 @@ function ShoppingRow({ entry, purchased, leaving, categoryIconName, onLeaveDone,
           scaleTo={0.88}
           style={c.remove}
         >
-          <Ionicons name="trash-outline" size={17} color={purchased ? t.textMuted : t.red} />
+          <Ionicons name="trash-outline" size={17} color={t.textMuted} />
         </PressScale>
       </View>
     </Animated.View>
@@ -400,11 +400,11 @@ function AddItemDialog({ visible, onClose, onAdded }: { visible: boolean; onClos
         <View
           style={[c.dialog, { backgroundColor: t.dialogBg, borderColor: t.surfaceBorder }]}
           accessibilityRole={'dialog' as never}
-          accessibilityLabel={tr("Add to Shopping List")}
+          accessibilityLabel={tr("Add to shopping list")}
           {...({ 'aria-modal': true } as object)}
         >
           <Text style={c.dialogTitle} accessibilityRole="header">
-            {tr("Add to Shopping List")}</Text>
+            {tr("Add to shopping list")}</Text>
           <TextInput
             value={name}
             onChangeText={setName}

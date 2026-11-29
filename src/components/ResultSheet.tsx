@@ -475,7 +475,7 @@ const s = StyleSheet.create({
   // category art inside it, sized so the typed text reads clearly while typing
   // (large type, bright focus treatment) and a phone keyboard never crowds it.
   nameBlock: { gap: 8 },
-  nameLabel: { color: colors.textMuted, fontSize: 11, fontWeight: '700', letterSpacing: 1, textTransform: 'uppercase' },
+  nameLabel: { color: colors.textMuted, fontSize: 13, fontWeight: '600' },
   nameField: {
     flexDirection: 'row',
     alignItems: 'center',

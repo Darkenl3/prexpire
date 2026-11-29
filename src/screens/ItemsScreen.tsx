@@ -66,8 +66,6 @@ export function ItemsScreen({ badge, category, shopping, onNavigate }: Props) {
     () => sortItems(settings.showExpired ? searched : searched.filter((i) => expiryStatus(i.expiresOn, warning(i.category)) !== 'expired'), settings.sort),
     [searched, settings.showExpired, settings.sort, warning],
   );
-  // The count line's valid half, computed from the real filtered items.
-  const valid = searched.length - expired.length;
 
   // Arriving from a Home category tile: the tile's category is the filter, and
   // the Filter button says its name until it is changed or cleared.
@@ -94,7 +92,9 @@ export function ItemsScreen({ badge, category, shopping, onNavigate }: Props) {
     <>
       <Page
         tab="items"
-        title={shopping ? tr("Shopping List") : tr("Items")}
+        title={shopping ? tr("Shopping list") : tr("Items")}
+        // The total beside "Add item", so that row isn't an empty band.
+        subtitle={shopping ? undefined : items.length === 1 ? tr("1 item") : tr("{0} items", [items.length])}
         badge={badge}
         maxWidth={density.layout === 'basic' ? 760 : twoUp && !shopping ? (density.columns === 3 ? 1240 : 1120) : undefined}
         dense
@@ -163,17 +163,18 @@ export function ItemsScreen({ badge, category, shopping, onNavigate }: Props) {
                 active category when one is set), the expired/valid split on the
                 right as plain coloured text — no badge containers, no cards,
                 every number computed from the real filtered items. */}
+            {(needle || filterLabel || expired.length > 0) && (
             <View style={s.countRow}>
-              <Text style={s.countText} numberOfLines={1}>
-                {searched.length === 1 ? tr("1 item") : tr("{0} items", [searched.length])}
-                {filterLabel ? ` · ${filterLabel}` : ''}
-              </Text>
-              <Text style={s.countSplit} numberOfLines={1}>
-                <Text style={{ color: expired.length ? c.red : c.textMuted }}>{expired.length} {' '}{tr("expired")}</Text>
-                <Text style={{ color: c.textMuted }}> · </Text>
-                <Text style={{ color: c.green }}>{valid} {' '}{tr("valid")}</Text>
-              </Text>
-            </View>
+                {/* The total is in the header; here only what a search or filter narrowed it to. */}
+                <Text style={s.countText} numberOfLines={1}>
+                  {needle || filterLabel ? (searched.length === 1 ? tr("1 item") : tr("{0} items", [searched.length])) : ''}
+                  {filterLabel ? ` · ${filterLabel}` : ''}
+                </Text>
+                <Text style={s.countSplit} numberOfLines={1}>
+                  {expired.length > 0 && <Text style={{ color: c.red }}>{expired.length} {' '}{tr("expired")}</Text>}
+                </Text>
+              </View>
+            )}
             {!settings.showExpired && expired.length > 0 && (
               <View style={s.hidden}>
                 <Note>
@@ -426,7 +427,7 @@ const useSheetStyles = makeStyles((c) => ({
   },
   grabber: { width: 36, height: 4, borderRadius: 2, backgroundColor: c.separator, alignSelf: 'center', marginTop: 6 },
   title: { color: c.textMuted, fontSize: 15, fontWeight: '600', textAlign: 'center', paddingVertical: 12 },
-  section: { color: c.textSub, fontSize: 12.5, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.4, paddingHorizontal: 16, marginTop: 8, marginBottom: 4 },
+  section: { color: c.textSub, fontSize: 14, fontWeight: '600', paddingHorizontal: 16, marginTop: 8, marginBottom: 4 },
   options: { borderRadius: 16, overflow: 'hidden', backgroundColor: c === LIGHT ? c.cardAlt : 'rgba(255,255,255,0.02)' },
   option: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 50, paddingHorizontal: 16 },
   optionOn: { backgroundColor: c.pills.green.bg },

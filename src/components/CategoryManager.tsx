@@ -665,7 +665,7 @@ const useStyles = makeStyles((c) => ({
   // Removed built-ins: still listed (their items keep their label), restorable
   // in one tap. No delete button; restoring is the only action.
   removedWrap: { marginTop: 8, gap: 8 },
-  removedTitle: { color: c.textMuted, fontSize: 12, fontWeight: '600', textTransform: 'uppercase', letterSpacing: 0.5, marginLeft: 2 },
+  removedTitle: { color: c.textMuted, fontSize: 13.5, fontWeight: '600', marginLeft: 2 },
   rowRemoved: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -703,7 +703,7 @@ const useStyles = makeStyles((c) => ({
   },
   inputWarn: { borderColor: c.amberText },
   warn: { color: c.amberText, fontSize: 12.5 },
-  label: { color: c.textMuted, fontSize: 12, fontWeight: '600', textTransform: 'uppercase', letterSpacing: 0.5, marginTop: 8 },
+  label: { color: c.textMuted, fontSize: 13.5, fontWeight: '600', marginTop: 8 },
   iconGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   iconCell: {
     width: 52,

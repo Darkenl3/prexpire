@@ -99,8 +99,6 @@ export function ItemCard({ item, compact = false, onToast }: Props) {
   // the card's own date row says the exact day.
   const pill = status === 'expired' ? tr("Expired") : days === 0 ? tr("Today") : days === 1 ? tr("1 day") : tr("{0} days", [days]);
 
-  const known = custom.find((cat) => cat.id === item.category);
-  const icon = categoryIcon(item.category, known?.icon);
 
   const closeMenu = () => {
     setMenuOpen(false);
@@ -211,16 +209,11 @@ export function ItemCard({ item, compact = false, onToast }: Props) {
         <Text style={[s.name, compact && s.nameCompact]} numberOfLines={1} ellipsizeMode="tail">
           {item.name}
         </Text>
+        {/* One quiet line: the category and the exact date. No icons: the
+            photo and the pill already carry the picture and the countdown. */}
         <View style={s.metaRow}>
-          <Ionicons name={icon} size={13.5} color={t.textSub} />
           <Text style={s.metaText} numberOfLines={1}>
-            {nameOf(item.category)}
-          </Text>
-        </View>
-        <View style={s.metaRow}>
-          <Ionicons name="calendar-outline" size={13.5} color={t.textSub} />
-          <Text style={s.metaText} numberOfLines={1}>
-            {formatDate(item.expiresOn, item.datePrecision)}
+            {nameOf(item.category)} · {formatDate(item.expiresOn, item.datePrecision)}
             {item.openedOn ? tr(" · opened") : ''}
           </Text>
         </View>
@@ -331,7 +324,7 @@ export function ItemCard({ item, compact = false, onToast }: Props) {
               </PressScale>
               <PressScale onPress={() => void addToShoppingList()} style={s.menuRow} accessibilityRole="button" accessibilityLabel={tr("Add {0} to your Shopping List", [item.name])}>
                 <Ionicons name="cart-outline" size={19} color={t.green} />
-                <Text style={[s.menuRowText, { color: t.text }]}>{tr("Add to Shopping List")}</Text>
+                <Text style={[s.menuRowText, { color: t.text }]}>{tr("Add to shopping list")}</Text>
               </PressScale>
               <PressScale onPress={() => void removePressed()} style={s.menuRow} accessibilityRole="button" accessibilityLabel={tr("Remove {0}", [item.name])}>
                 <Ionicons name="trash-outline" size={19} color={t.red} />
@@ -499,7 +492,7 @@ const useStyles = makeStyles((t) => ({
   body: { flex: 1, minWidth: 0, gap: 4 },
   // One-line names: the text ellipsizes when it cannot fit, so a long product
   // never grows its card or nudges the date / pill / menu out of place.
-  name: { color: t.text, fontSize: 16.5, fontWeight: '700', lineHeight: 21 },
+  name: { color: t.text, fontSize: 16.5, fontWeight: '600', lineHeight: 21 },
   nameCompact: { fontSize: 15, lineHeight: 19 },
   metaRow: { flexDirection: 'row', alignItems: 'center', gap: 6, minWidth: 0 },
   // Subtexts breathe a little teal (theme.textSub) and grow a size, so the

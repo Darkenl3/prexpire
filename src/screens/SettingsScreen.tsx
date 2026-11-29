@@ -90,14 +90,14 @@ type PageId =
 const PAGE_TITLES: Record<PageId, string> = {
   account: tr("Account"),
   profile: tr("Profile"),
-  privacy: tr("Privacy & Security"),
+  privacy: tr("Privacy & security"),
   notifications: tr("Notifications"),
   categories: tr("Categories"),
   appearance: tr("Appearance"),
-  backup: tr("Backup & Restore"),
+  backup: tr("Backup & restore"),
   stats: tr("Waste stats"),
-  help: tr("Help & Support"),
-  terms: tr("Terms & Privacy"),
+  help: tr("Help & support"),
+  terms: tr("Terms & privacy"),
   privacyPolicy: tr("Privacy Policy"),
   termsOfUse: tr("Terms of Use"),
 };
@@ -216,11 +216,11 @@ export function SettingsScreen({ onNavigate, initialPage }: Props) {
       <SettingsSection title={tr("General")}>
         <SettingsCard>
           <SettingRow icon="person-outline" accent="mint" title={tr("Profile")} description={tr("Your library and storage")} onPress={() => open('profile')} />
-          <SettingRow icon="shield-checkmark-outline" accent="blue" title={tr("Privacy & Security")} description={tr("Camera access and stored data")} onPress={() => open('privacy')} />
+          <SettingRow icon="shield-checkmark-outline" accent="blue" title={tr("Privacy & security")} description={tr("Camera access and stored data")} onPress={() => open('privacy')} />
         </SettingsCard>
       </SettingsSection>
 
-      <SettingsSection title={tr("App Preferences")}>
+      <SettingsSection title={tr("App preferences")}>
         <SettingsCard>
           <SettingRow icon="notifications-outline" accent="amber" title={tr("Notifications")} description={tr("Expiry reminders and timing")} onPress={() => open('notifications')} />
           <SettingRow icon="grid" accent="purple" title={tr("Categories")} description={tr("Your folders and defaults")} onPress={() => open('categories')} />
@@ -248,7 +248,7 @@ export function SettingsScreen({ onNavigate, initialPage }: Props) {
       }
       right={
         <>
-      <SettingsSection title={tr("Expiry & Lists")}>
+      <SettingsSection title={tr("Expiry & lists")}>
         <SettingsCard>
           <PickerRow
             icon="hourglass-outline"
@@ -263,7 +263,7 @@ export function SettingsScreen({ onNavigate, initialPage }: Props) {
           <SettingRow
             icon="cart-outline"
             accent="mint"
-            title={tr("Automatic Shopping List")}
+            title={tr("Automatic shopping list")}
             description={tr("Adds expiring products")}
             right={<Toggle label={tr("Automatically add expiring products to the Shopping List")} value={settings.autoShoppingList} onChange={(v) => update({ autoShoppingList: v })} />}
           />
@@ -303,12 +303,12 @@ export function SettingsScreen({ onNavigate, initialPage }: Props) {
         </SettingsCard>
       </SettingsSection>
 
-      <SettingsSection title={tr("Data & Storage")}>
+      <SettingsSection title={tr("Data & storage")}>
         <SettingsCard>
           <SettingRow
             icon="cloud-upload-outline"
             accent="mint"
-            title={tr("Backup & Restore")}
+            title={tr("Backup & restore")}
             description={tr("Save everything to a file, or restore one")}
             onPress={() => open('backup')}
           />
@@ -318,9 +318,9 @@ export function SettingsScreen({ onNavigate, initialPage }: Props) {
       <SettingsSection title={tr("About")}>
         <SettingsCard>
           <SettingRow icon="information-circle-outline" accent="blue" title={tr("App version")} value={APP_VERSION_SHOWN} />
-          <SettingRow icon="help-circle-outline" accent="teal" title={tr("Help & Support")} description={tr("Answers, and how to reach us")} onPress={() => open('help')} />
+          <SettingRow icon="help-circle-outline" accent="teal" title={tr("Help & support")} description={tr("Answers, and how to reach us")} onPress={() => open('help')} />
           <SettingRow icon="chatbubble-ellipses-outline" accent="mint" title={tr("Send feedback")} description={tr("Report a bug, or share feedback or an idea")} onPress={() => setFeedbackOpen(true)} />
-          <SettingRow icon="document-text-outline" accent="purple" title={tr("Terms & Privacy")} onPress={() => open('terms')} />
+          <SettingRow icon="document-text-outline" accent="purple" title={tr("Terms & privacy")} onPress={() => open('terms')} />
         </SettingsCard>
       </SettingsSection>
 
@@ -441,7 +441,7 @@ type SearchEntry = {
 function searchIndex(): SearchEntry[] {
   return [
     { key: 'profile', title: tr("Profile"), description: tr("Your library and storage"), icon: 'person-outline', accent: 'mint', page: 'profile' },
-    { key: 'privacy', title: tr("Privacy & Security"), description: tr("Camera access and stored data"), icon: 'shield-checkmark-outline', accent: 'blue', page: 'privacy' },
+    { key: 'privacy', title: tr("Privacy & security"), description: tr("Camera access and stored data"), icon: 'shield-checkmark-outline', accent: 'blue', page: 'privacy' },
     { key: 'notifications', title: tr("Notifications"), description: tr("Expiry reminders and timing"), icon: 'notifications-outline', accent: 'amber', page: 'notifications' },
     { key: 'expiry-reminders', title: tr("Expiry reminders"), description: tr("Get notified before items expire"), icon: 'notifications-outline', accent: 'amber', page: 'notifications' },
     { key: 'reminder-timing', title: tr("Reminder timing"), description: tr("When a reminder appears before the expiry date"), icon: 'time-outline', accent: 'amber', page: 'notifications' },
@@ -455,15 +455,15 @@ function searchIndex(): SearchEntry[] {
     { key: 'padLayout', title: tr("Layout"), description: tr("Basic, Compact or Detailed"), icon: 'grid-outline', accent: 'blue', page: 'appearance' },
     { key: 'animations', title: tr("Animations"), description: tr("Fades, press feedback and the scanning line"), icon: 'sparkles-outline', accent: 'purple', page: 'appearance' },
     { key: 'warning-period', title: tr("Warning period"), description: tr("Days before expiry"), icon: 'hourglass-outline', accent: 'mint', page: null },
-    { key: 'auto-shopping', title: tr("Automatic Shopping List"), description: tr("Adds expiring products"), icon: 'cart-outline', accent: 'mint', page: null },
+    { key: 'auto-shopping', title: tr("Automatic shopping list"), description: tr("Adds expiring products"), icon: 'cart-outline', accent: 'mint', page: null },
     { key: 'date-format', title: tr("Date format"), description: tr("How dates are displayed"), icon: 'calendar-outline', accent: 'teal', page: null },
     { key: 'sorting', title: tr("Sorting"), description: tr("Order items"), icon: 'swap-vertical-outline', accent: 'blue', page: null },
     { key: 'show-expired', title: tr("Show expired items"), description: tr("Keep past-date items visible"), icon: 'eye-outline', accent: 'teal', page: null },
-    { key: 'backup', title: tr("Backup & Restore"), description: tr("Save everything to a file, or restore one"), icon: 'cloud-upload-outline', accent: 'mint', page: 'backup' },
+    { key: 'backup', title: tr("Backup & restore"), description: tr("Save everything to a file, or restore one"), icon: 'cloud-upload-outline', accent: 'mint', page: 'backup' },
     { key: 'stats', title: tr("Waste stats"), description: tr("What you used in time and what expired"), icon: 'leaf-outline', accent: 'mint', page: 'stats' },
     { key: 'export', title: tr("Export data"), description: tr("Download your items as JSON or CSV"), icon: 'download-outline', accent: 'teal', page: 'backup' },
-    { key: 'help', title: tr("Help & Support"), description: tr("Answers, and how to reach us"), icon: 'help-circle-outline', accent: 'teal', page: 'help' },
-    { key: 'terms', title: tr("Terms & Privacy"), description: tr("Your data, camera and exports"), icon: 'document-text-outline', accent: 'purple', page: 'terms' },
+    { key: 'help', title: tr("Help & support"), description: tr("Answers, and how to reach us"), icon: 'help-circle-outline', accent: 'teal', page: 'help' },
+    { key: 'terms', title: tr("Terms & privacy"), description: tr("Your data, camera and exports"), icon: 'document-text-outline', accent: 'purple', page: 'terms' },
     { key: 'clear-data', title: tr("Clear all data"), description: tr("Delete everything stored here"), icon: 'trash-outline', accent: 'red', page: null },
   ];
 }
@@ -730,7 +730,7 @@ function ProfileDetail() {
 
 function PrivacyDetail({ onNavigate }: { onNavigate: (route: string) => void }) {
   return (
-    <SettingsSection title={tr("Privacy & Security")}>
+    <SettingsSection title={tr("Privacy & security")}>
       <SettingsCard>
         <SettingRow
           icon="camera-outline"
@@ -1000,9 +1000,9 @@ function AppearanceDetail() {
         <SettingRow
           icon="scan-outline"
           accent="mint"
-          title={tr("Scanning Line Animation")}
+          title={tr("Scanning line animation")}
           description={tr("Show or hide the moving scanning line during product scanning")}
-          right={<Toggle label={tr("Scanning Line Animation")} value={settings.scanLineAnimation} onChange={(v) => update({ scanLineAnimation: v })} />}
+          right={<Toggle label={tr("Scanning line animation")} value={settings.scanLineAnimation} onChange={(v) => update({ scanLineAnimation: v })} />}
         />
       </SettingsCard>
     </SettingsSection>
@@ -1406,7 +1406,7 @@ const useStyles = makeStyles((t) => ({
   // As wide as the other pages on iPad (up to 1240 pt in landscape).
   rootFrame: { maxWidth: 1240, paddingHorizontal: 16 },
   header: { height: 56, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 0 },
-  headerTitle: { flex: 1, color: t.text, fontSize: 30, fontWeight: '800', letterSpacing: -0.6 },
+  headerTitle: { flex: 1, color: t.text, fontSize: 30, fontWeight: '700', letterSpacing: -0.6 },
   detailTitle: { color: t.text, fontSize: 23, fontWeight: '700', letterSpacing: -0.4 },
   // The profile card floats a little higher than the section cards.
   profileCard: {
