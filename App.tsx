@@ -137,14 +137,18 @@ function Shell() {
   const { openPaywall, paywall } = usePro();
   const addedThisMonth = useMonthlyAdds();
   const { itemsLocked } = useProLimits(addedThisMonth, customCategories.length);
-  const finishWelcome = useCallback(() => {
+  // askNotifications false: the person chose to scan right away, so the
+  // camera comes first; notifications are asked after their first product is
+  // saved (the first-item effect below), when "we'll remind you" means
+  // something.
+  const finishWelcome = useCallback((askNotifications = true) => {
     setWelcome('done');
     AsyncStorage.setItem(WELCOME_KEY, '1').catch(() => {});
     return (async () => {
-      // 1. Reminders are the point of the app: iPhone's "Allow
-      //    notifications?" comes first, right as setup ends. Its answer is
-      //    awaited, so nothing opens underneath it.
-      if (nativeReminders() && notificationStatus() === 'default') {
+      // Reminders are the point of the app: iPhone's "Allow notifications?"
+      // comes right as setup ends. Its answer is awaited, so nothing opens
+      // underneath it.
+      if (askNotifications && nativeReminders() && notificationStatus() === 'default') {
         try {
           localStorage.setItem('prexpire.notifAsked.v1', '1');
         } catch {}
@@ -175,6 +179,13 @@ function Shell() {
   }, [openPaywall]);
   useEffect(() => {
     if (!offerAfterFirstItem.current || items.length === 0 || route.tab === 'scan' || paywall) return;
+    // The notifications question for this first item is still to come: the
+    // first-item effect asks it and shows the offer after the answer.
+    let notifPending = false;
+    try {
+      notifPending = nativeReminders() && notificationStatus() === 'default' && localStorage.getItem('prexpire.notifAsked.v1') !== '1';
+    } catch {}
+    if (notifPending) return;
     offerAfterFirstItem.current = false;
     const t = setTimeout(offerOnce, 900);
     return () => clearTimeout(t);
@@ -408,7 +419,14 @@ function Shell() {
     if (asked || notificationStatus() !== 'default') return;
     // A moment after the save confirmation, then reschedule with permission.
     const t = setTimeout(() => {
-      requestNotificationPermission().then((s) => s === 'granted' && scheduleReminders(planReminders(items, settings, new Date(), risk)));
+      requestNotificationPermission().then((s) => {
+        if (s === 'granted') scheduleReminders(planReminders(items, settings, new Date(), risk));
+        // Onboarding by scanning: the one-time Pro offer follows the answer.
+        if (offerAfterFirstItem.current) {
+          offerAfterFirstItem.current = false;
+          offerOnce();
+        }
+      });
     }, 1500);
     return () => clearTimeout(t);
   }, [items.length > 0]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -562,7 +580,8 @@ function Shell() {
       <TryItScreen
         onScan={() => {
           offerAfterFirstItem.current = true;
-          void finishWelcome().then(() => onNavigate('scan'));
+          void finishWelcome(false);
+          onNavigate('scan');
         }}
         onSkip={() => {
           void finishWelcome().then(offerOnce);
