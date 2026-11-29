@@ -301,7 +301,7 @@ export function ResultSheet({ detection, initialName = '', productImage = null, 
                   accessibilityRole="radio"
                   accessibilityState={{ selected: picked === i }}
                 >
-                  <Text style={[s.choiceText, picked === i && { color: t.scanInk, fontWeight: '700' }]}>{formatDate(r)}</Text>
+                  <Text style={[s.choiceText, picked === i && { color: t.scanInk, fontWeight: '600' }]}>{formatDate(r)}</Text>
                 </PressScale>
               ))}
             </View>
@@ -500,7 +500,7 @@ const s = StyleSheet.create({
   calendar: { width: 48, height: 48, borderRadius: 24, backgroundColor: '#093426', alignItems: 'center', justifyContent: 'center' },
   calendarWarn: { backgroundColor: '#3A2C14' },
   dateLabel: { color: colors.textMuted, fontSize: 13.5 },
-  dateValue: { color: colors.text, fontSize: 21, fontWeight: '700', letterSpacing: -0.3, marginTop: 2 },
+  dateValue: { color: colors.text, fontSize: 21, fontWeight: '600', letterSpacing: -0.3, marginTop: 2 },
   block: { gap: 8, paddingBottom: 10 },
   question: { color: colors.text, fontSize: 14, fontWeight: '500' },
   choiceRow: { flexDirection: 'row', gap: 10 },
@@ -514,8 +514,8 @@ const s = StyleSheet.create({
   tickText: { color: colors.text, fontSize: 14.5, fontWeight: '500' },
   editor: { flexDirection: 'row', gap: 8, paddingTop: 4, paddingBottom: 6 },
   nativeDate: { flexDirection: 'row', alignItems: 'center', gap: 10, height: 54, paddingHorizontal: 14, borderRadius: 16, borderWidth: 1, borderColor: colors.surfaceBorder, backgroundColor: colors.surface, marginTop: 10 },
-  nativeDateText: { flex: 1, color: colors.text, fontSize: 17, fontWeight: '700' },
-  nativeDateAction: { fontSize: 14.5, fontWeight: '700' },
+  nativeDateText: { flex: 1, color: colors.text, fontSize: 17, fontWeight: '600' },
+  nativeDateAction: { fontSize: 14.5, fontWeight: '600' },
   stepper: { flex: 1, flexDirection: 'row', alignItems: 'center', borderRadius: 16, borderWidth: 1, borderColor: colors.surfaceBorder, backgroundColor: colors.surface, height: 52 },
   stepBtn: { width: 30, height: '100%', alignItems: 'center', justifyContent: 'center' },
   stepValue: { flex: 1, alignItems: 'center' },
@@ -523,7 +523,7 @@ const s = StyleSheet.create({
   stepText: { color: colors.text, fontSize: 15.5, fontWeight: '600' },
   error: { color: colors.red, fontSize: 13, textAlign: 'center', marginBottom: 6 },
   primary: { height: 52, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center', marginTop: 4 },
-  primaryText: { fontSize: 16.5, fontWeight: '700' },
+  primaryText: { fontSize: 16.5, fontWeight: '600' },
   savedRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   disabled: { opacity: 0.45 },
   secondary: { height: 50, borderRadius: radius.pill, borderWidth: 1, borderColor: '#26352C', alignItems: 'center', justifyContent: 'center', marginTop: 10 },

@@ -71,8 +71,8 @@ export function ChoicePill({ label, selected, onPress, colors, size = 'regular',
   );
 }
 
-const content = { flexDirection: 'row' as const, alignItems: 'center' as const, gap: 5 };
-const regular = { justifyContent: 'center' as const, alignItems: 'center' as const, height: 34, paddingHorizontal: 15, borderRadius: 999 };
+const content = { flexDirection: 'row' as const, alignItems: 'center' as const, gap: 4 };
+const regular = { justifyContent: 'center' as const, alignItems: 'center' as const, height: 34, paddingHorizontal: 16, borderRadius: 999 };
 const small = { justifyContent: 'center' as const, alignItems: 'center' as const, height: 30, paddingHorizontal: 12, borderRadius: 999 };
 
 // A horizontal pill row can be longer than the screen, and the pill that starts

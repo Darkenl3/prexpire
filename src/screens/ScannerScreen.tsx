@@ -540,7 +540,7 @@ export function ScannerScreen({ onClose, onSaved, category, initialDetection, in
                 <View style={[s.hint, { borderColor: withAlpha(lime, 0.55) }]} accessibilityLiveRegion="polite">
                   <Ionicons name="checkmark-circle" size={18} color={lime} />
                   <View style={s.hintTextCol}>
-                    <Text style={[s.hintText, { color: lime, fontWeight: '700' }]} numberOfLines={1}>
+                    <Text style={[s.hintText, { color: lime, fontWeight: '600' }]} numberOfLines={1}>
                       {product.name ? tr("Product found: {0}", [pillName(product.name)]) : tr("Product identified")}
                     </Text>
                     <Text style={s.hintSub} numberOfLines={2}>
@@ -756,7 +756,7 @@ const s = StyleSheet.create({
     justifyContent: 'center',
   },
   disabled: { opacity: 0.35 },
-  title: { color: colors.text, fontSize: 19, fontWeight: '700', letterSpacing: -0.3 },
+  title: { color: colors.text, fontSize: 19, fontWeight: '600', letterSpacing: -0.3 },
   instruction: { color: colors.textMuted, fontSize: 14.5, textAlign: 'center', marginTop: 6 },
   area: { flex: 1, overflow: 'hidden' },
   dim: { position: 'absolute', backgroundColor: 'rgba(2,5,7,0.5)' },
@@ -769,7 +769,7 @@ const s = StyleSheet.create({
     alignItems: 'center',
     gap: 6,
     height: 36,
-    paddingHorizontal: 13,
+    paddingHorizontal: 12,
     borderRadius: radius.pill,
     backgroundColor: 'rgba(5,12,14,0.62)',
     borderWidth: StyleSheet.hairlineWidth,
@@ -800,9 +800,9 @@ const s = StyleSheet.create({
   noticeWrap: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
   notice: { maxWidth: 420, width: '100%', alignItems: 'center', backgroundColor: colors.surface, borderColor: colors.surfaceBorder, borderWidth: 1, borderRadius: 20, padding: 22 },
   noticeIcon: { width: 60, height: 60, borderRadius: 30, backgroundColor: '#093426', alignItems: 'center', justifyContent: 'center', marginBottom: 14 },
-  noticeTitle: { color: colors.text, fontSize: 18, fontWeight: '700', marginBottom: 8, textAlign: 'center' },
+  noticeTitle: { color: colors.text, fontSize: 18, fontWeight: '600', marginBottom: 8, textAlign: 'center' },
   noticeText: { color: colors.textMuted, fontSize: 14.5, lineHeight: 21, textAlign: 'center', marginBottom: 16 },
   noticeBtn: { height: 50, alignSelf: 'stretch', borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center', marginBottom: 4 },
-  noticeBtnText: { fontSize: 16, fontWeight: '700' },
+  noticeBtnText: { fontSize: 16, fontWeight: '600' },
   noticeBtnOutline: { height: 50, alignSelf: 'stretch', borderRadius: radius.pill, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center', marginTop: 6 },
 });

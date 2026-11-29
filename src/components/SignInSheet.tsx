@@ -277,7 +277,7 @@ export function SignInSheet({ visible, onClose, onSignedIn, initialMode = 'signi
 
   const link = (label: string, onPress: () => void, strong = false) => (
     <PressScale onPress={onPress} scaleTo={0.97} accessibilityRole="button" accessibilityLabel={label} style={s.linkBtn}>
-      <Text style={[s.link, strong && { color: c.green, fontWeight: '700' }]}>{label}</Text>
+      <Text style={[s.link, strong && { color: c.green, fontWeight: '600' }]}>{label}</Text>
     </PressScale>
   );
 
@@ -386,7 +386,7 @@ export function SignInSheet({ visible, onClose, onSignedIn, initialMode = 'signi
     body = (
       <View style={s.body}>
         <Text style={s.lede}>
-          {tr("Enter the 6-digit code we sent to")}{' '}<Text style={{ color: c.text, fontWeight: '700' }}>{email.trim()}</Text> {what}.
+          {tr("Enter the 6-digit code we sent to")}{' '}<Text style={{ color: c.text, fontWeight: '600' }}>{email.trim()}</Text> {what}.
         </Text>
         {/* Six boxes over one invisible field: typing, pasting and iOS's
             "from Mail" code suggestion all go into the field, and the boxes
@@ -421,7 +421,7 @@ export function SignInSheet({ visible, onClose, onSignedIn, initialMode = 'signi
         </PressScale>
         <PressScale onPress={pasteCode} scaleTo={0.94} accessibilityRole="button" accessibilityLabel={tr("Paste code")} style={[s.linkBtn, { alignSelf: 'center', marginTop: -4 }]}>
           <Ionicons name="clipboard-outline" size={15} color={c.green} />
-          <Text style={[s.link, { color: c.green, fontWeight: '700' }]}>{tr("Paste code")}</Text>
+          <Text style={[s.link, { color: c.green, fontWeight: '600' }]}>{tr("Paste code")}</Text>
         </PressScale>
         {errorLine}
         {primary(purpose === 'reset' ? tr("Check code") : purpose === 'signup' ? tr("Confirm account") : tr("Sign in"), () => submitCode())}
@@ -511,7 +511,7 @@ export function DeleteAccountSheet({ visible, onClose, onDeleted }: { visible: b
           {busy ? <ActivityIndicator color="#fff" /> : <Text style={[s.primaryText, { color: '#fff' }]}>{tr("Delete account")}</Text>}
         </PressScale>
         <PressScale onPress={onClose} scaleTo={0.97} accessibilityRole="button" accessibilityLabel={tr("Keep my account")} style={[s.linkBtn, { alignSelf: 'center' }]}>
-          <Text style={[s.link, { fontWeight: '700', color: c.text }]}>{tr("Keep my account")}</Text>
+          <Text style={[s.link, { fontWeight: '600', color: c.text }]}>{tr("Keep my account")}</Text>
         </PressScale>
       </View>
     </BottomSheet>
@@ -555,7 +555,7 @@ export function DeletionPendingSheet() {
           {busy === 'restore' ? <ActivityIndicator color={c.scanInk} /> : <Text style={s.primaryText}>{tr("Restore my account")}</Text>}
         </PressScale>
         <PressScale onPress={keep} scaleTo={0.97} accessibilityRole="button" accessibilityLabel={tr("Keep it deleted and sign out")} style={[s.linkBtn, { alignSelf: 'center' }]}>
-          {busy === 'keep' ? <ActivityIndicator color={c.textMuted} /> : <Text style={[s.link, { fontWeight: '700', color: c.text }]}>{tr("Keep it deleted and sign out")}</Text>}
+          {busy === 'keep' ? <ActivityIndicator color={c.textMuted} /> : <Text style={[s.link, { fontWeight: '600', color: c.text }]}>{tr("Keep it deleted and sign out")}</Text>}
         </PressScale>
       </View>
     </BottomSheet>
@@ -577,7 +577,7 @@ export function AccountDeletedSheet() {
         </View>
         <Text style={[s.lede, { textAlign: 'center' }]}>
           {tr("You're signed out. Your account and everything in it will be deleted for good on")}{' '}
-          <Text style={{ color: c.text, fontWeight: '700' }}>{date}</Text>.
+          <Text style={{ color: c.text, fontWeight: '600' }}>{date}</Text>.
         </Text>
         <Text style={[s.lede, { textAlign: 'center' }]}>{tr("Changed your mind? Sign in before then and choose Restore my account.")}</Text>
         <PressScale onPress={dismissDeletedNotice} scaleTo={0.97} accessibilityRole="button" accessibilityLabel={tr("Back to Prexpire")} style={s.primary}>
@@ -663,7 +663,7 @@ const useStyles = makeStyles((c) => ({
   boxFilled: { borderColor: c.textMuted },
   boxActive: { borderColor: c.mint, borderWidth: 2 },
   boxBad: { borderColor: c.red },
-  boxDigit: { color: c.text, fontSize: 26, fontWeight: '800', fontVariant: ['tabular-nums'] },
+  boxDigit: { color: c.text, fontSize: 26, fontWeight: '600', fontVariant: ['tabular-nums'] },
   // 16 pt at least: iOS zooms the page into any field with smaller text when
   // it's tapped. The field is invisible anyway; the boxes show the digits.
   hiddenInput: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, opacity: 0.011, color: 'transparent', fontSize: 16 },
@@ -680,13 +680,13 @@ const useStyles = makeStyles((c) => ({
     ...(Platform.OS === 'web' ? ({ outlineStyle: 'none' } as object) : {}),
   },
   eye: { position: 'absolute', right: 6, top: 7, width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
-  codeInput: { fontSize: 26, letterSpacing: 10, textAlign: 'center', fontWeight: '700' },
+  codeInput: { fontSize: 26, letterSpacing: 10, textAlign: 'center', fontWeight: '600' },
   inputBad: { borderColor: c.red },
   error: { color: c.red, fontSize: 14, lineHeight: 19 },
   primary: { height: 54, borderRadius: 16, backgroundColor: c.mint, alignItems: 'center', justifyContent: 'center' },
-  primaryText: { color: c.scanInk, fontSize: 16.5, fontWeight: '800' },
+  primaryText: { color: c.scanInk, fontSize: 16.5, fontWeight: '600' },
   fine: { color: c.textMuted, fontSize: 13, textAlign: 'center', lineHeight: 18 },
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  linkBtn: { flexDirection: 'row', alignItems: 'center', gap: 5, height: 40, paddingHorizontal: 4 },
+  linkBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, height: 40, paddingHorizontal: 4 },
   link: { color: c.textMuted, fontSize: 14.5 },
 }));

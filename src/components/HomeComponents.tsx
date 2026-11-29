@@ -315,7 +315,7 @@ function ActionButton({ icon, text, onPress, primary }: { icon: keyof typeof Ion
       style={{
         flexDirection: "row",
         alignItems: "center",
-        gap: 7,
+        gap: 8,
         height: 40,
         paddingHorizontal: 16,
         borderRadius: 12,
@@ -323,7 +323,7 @@ function ActionButton({ icon, text, onPress, primary }: { icon: keyof typeof Ion
       }}
     >
       <Ionicons name={icon} size={17} color={primary ? c.green : c.textMuted} />
-      <Text style={{ color: primary ? c.green : c.text, fontSize: 14, fontWeight: "700" }}>{text}</Text>
+      <Text style={{ color: primary ? c.green : c.text, fontSize: 14, fontWeight: "600" }}>{text}</Text>
     </PressScale>
   );
 }
@@ -443,7 +443,7 @@ export function CategoryTile({ tint, art, name, sub, status, width, compact = fa
         <View style={s.status}>
           <View style={[s.dot, { backgroundColor: status.tone === 'amber' ? c.amber : ink.status }]} />
           <Text
-            style={[s.statusText, compact && s.textCompact, { color: status.tone === 'amber' ? ink.amber : ink.status }, light && { fontWeight: '700' }]}
+            style={[s.statusText, compact && s.textCompact, { color: status.tone === 'amber' ? ink.amber : ink.status }, light && { fontWeight: '600' }]}
             numberOfLines={1}
             adjustsFontSizeToFit
             minimumFontScale={0.8}
@@ -776,7 +776,7 @@ const useStyles = makeStyles((c) => ({
   // horizontal margins keep it clear of both glass circles without touching
   // the wordmark's centred layout on Home (the margins only exist when a
   // title is shown). Shrinks gracefully on the narrowest phones.
-  headerTitle: { flex: 1, marginHorizontal: 12, color: c.text, fontSize: 30, fontWeight: '700', letterSpacing: -0.6 },
+  headerTitle: { flex: 1, marginHorizontal: 12, color: c.text, fontSize: 30, fontWeight: '600', letterSpacing: -0.6 },
   // The header bell's reminder counter — the one numbered badge in the app.
   // Red for urgency (the same red the expiry cards speak), edged with a
   // hairline of the page background so it reads as cut out of the glass
@@ -794,18 +794,18 @@ const useStyles = makeStyles((c) => ({
     borderWidth: 1.5,
     backgroundColor: c.red,
   },
-  bellBadgeText: { color: '#fff', fontSize: 11, fontWeight: '700' },
+  bellBadgeText: { color: '#fff', fontSize: 11, fontWeight: '600' },
   alert: {
     marginTop: 4,
     minHeight: 58,
-    paddingVertical: 7,
+    paddingVertical: 8,
     borderRadius: 16,
     borderWidth: 1,
     borderColor: c.alertBorder,
     backgroundColor: c.alertBg,
     flexDirection: 'row',
     alignItems: 'center',
-    paddingLeft: 9,
+    paddingLeft: 8,
     paddingRight: 14,
     gap: 12,
     // The red card floats gently on the light page (hairline still on dark).
@@ -814,19 +814,19 @@ const useStyles = makeStyles((c) => ({
   alertIcon: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   // The calm green twin of the attention card.
   alertOk: { borderColor: c.okBorder, backgroundColor: c.okBg },
-  alertTitle: { color: c.text, fontSize: 16, fontWeight: '700' },
+  alertTitle: { color: c.text, fontSize: 16, fontWeight: '600' },
   alertSub: { color: c.textMuted, fontSize: 13.5, fontWeight: '400', marginTop: 2 },
   section: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     marginTop: 16,
-    marginBottom: 9,
+    marginBottom: 8,
   },
   sectionFirst: { marginTop: 4 },
-  sectionTitle: { color: c.text, fontSize: 19, fontWeight: '700', letterSpacing: -0.3, flexShrink: 1 },
+  sectionTitle: { color: c.text, fontSize: 19, fontWeight: '600', letterSpacing: -0.3, flexShrink: 1 },
   // 44 pt tall to tap, without moving the heading.
-  sectionAction: { flexDirection: 'row', alignItems: 'center', gap: 3, paddingVertical: 12, marginVertical: -12, paddingLeft: 8 },
+  sectionAction: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingVertical: 12, marginVertical: -12, paddingLeft: 8 },
   sectionLink: { color: c.mint, fontSize: 14.5, fontWeight: '600' },
   tile: {
     height: 156,
@@ -850,7 +850,7 @@ const useStyles = makeStyles((c) => ({
   addDark: { backgroundColor: '#0D1E16', borderWidth: 2, borderStyle: 'dashed', borderColor: '#5FA86E' },
   addBadge: { width: 56, height: 56, borderRadius: 28, alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
   addBadgeCompact: { width: 48, height: 48, borderRadius: 24, marginBottom: 8 },
-  addLabel: { fontSize: 15, fontWeight: '700', textAlign: 'center', lineHeight: 19 },
+  addLabel: { fontSize: 15, fontWeight: '600', textAlign: 'center', lineHeight: 19 },
   tileArt: { height: 68, width: '100%', alignItems: 'center', justifyContent: 'center', marginBottom: 8 },
   tileCompact: { height: 146, paddingHorizontal: 6, paddingTop: 10 },
   tileArtCompact: { height: 58, marginBottom: 6 },
@@ -859,7 +859,7 @@ const useStyles = makeStyles((c) => ({
   tileCentered: { justifyContent: 'center', paddingTop: 0, paddingBottom: 4 },
   tileNameCompact: { fontSize: 14 },
   textCompact: { fontSize: 12.5 },
-  tileName: { color: c.text, fontSize: 15, fontWeight: '700', textAlign: 'center' },
+  tileName: { color: c.text, fontSize: 15, fontWeight: '600', textAlign: 'center' },
   tileSub: { color: c.textMuted, fontSize: 13.5, fontWeight: '400', textAlign: 'center', marginTop: 2 },
   // Stays inside the tile in any language: the label shrinks a little, then ends in an ellipsis.
   status: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, marginTop: 4, height: 18, alignSelf: 'stretch', paddingHorizontal: 8 },
@@ -872,9 +872,9 @@ const useStyles = makeStyles((c) => ({
     borderRadius: 16,
     flexDirection: 'row',
     alignItems: 'center',
-    paddingLeft: 9,
+    paddingLeft: 8,
     paddingRight: 8,
-    gap: 11,
+    gap: 12,
     backgroundColor: c.surface,
     // A fine hairline on BOTH themes now: the light page's white cards need
     // the #DFECE5 edge to stay visible on the near-white page.
@@ -883,14 +883,14 @@ const useStyles = makeStyles((c) => ({
     ...(c === LIGHT ? CARD_SHADOW : null),
   },
   rowIcon: { width: 44, height: 42, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
-  rowCompact: { minHeight: 48, paddingVertical: 5, gap: 9 },
+  rowCompact: { minHeight: 48, paddingVertical: 4, gap: 8 },
   rowIconCompact: { width: 36, height: 32, borderRadius: 12 },
   rowTitle: { color: c.text, fontSize: 15.5, fontWeight: '600', lineHeight: 20 },
   rowTitleCompact: { fontSize: 14.5, lineHeight: 18 },
   rowSub: { color: c.textMuted, fontSize: 12.5, fontWeight: '400', marginTop: 1 },
   pill: { height: 30, paddingHorizontal: 12, borderRadius: 999, alignItems: 'center', justifyContent: 'center' },
   pillText: { fontSize: 14, fontWeight: '600' },
-  pillCompact: { height: 26, paddingHorizontal: 9 },
+  pillCompact: { height: 26, paddingHorizontal: 8 },
   pillTextCompact: { fontSize: 13 },
   navWrap: { position: 'absolute', alignItems: 'center' },
   navShadow: {
@@ -918,7 +918,7 @@ const useStyles = makeStyles((c) => ({
   tab: { flex: 1, alignItems: 'center', justifyContent: 'center', height: 68 },
   // The tab's chip: the layout container for the icon + label (the lime pill
   // below fills it). Always transparent itself - selection is the pill's job.
-  tabChip: { alignItems: 'center', justifyContent: 'center', gap: 3, paddingVertical: 6, paddingHorizontal: 11 },
+  tabChip: { alignItems: 'center', justifyContent: 'center', gap: 4, paddingVertical: 6, paddingHorizontal: 12 },
   // The selected chip's lime pill (the reference's active-tab green, the
   // theme's own selected surface): an absolute layer behind the icon + label,
   // so it can glide between tab positions without ever touching the layout.

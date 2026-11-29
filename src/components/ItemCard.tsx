@@ -474,7 +474,7 @@ const useStyles = makeStyles((t) => ({
     borderWidth: 1,
     borderColor: t.surfaceBorder,
   },
-  cardCompact: { paddingVertical: 11, paddingHorizontal: 11, gap: 10 },
+  cardCompact: { paddingVertical: 12, paddingHorizontal: 12, gap: 10 },
   // The art square: the reference's pale-green image tile, in both themes
   // (the dark page gets the same soft green so the category art pops).
   thumb: {
@@ -507,7 +507,7 @@ const useStyles = makeStyles((t) => ({
   pillAnchor: { flex: 1, alignItems: 'flex-end', justifyContent: 'center' },
   pill: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4, height: 24, paddingHorizontal: 10, borderRadius: 999, borderWidth: 1 },
   pillCompact: { height: 22, paddingHorizontal: 8 },
-  pillText: { fontSize: 12.5, fontWeight: '700' },
+  pillText: { fontSize: 12.5, fontWeight: '600' },
   pillTextCompact: { fontSize: 12 },
   // A full 44 pt tap area that still takes the old 30 pt footprint.
   dots: { width: 44, height: 44, borderRadius: 22, margin: -7, alignItems: 'center', justifyContent: 'center' },
@@ -527,7 +527,7 @@ const useStyles = makeStyles((t) => ({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    paddingVertical: 13,
+    paddingVertical: 12,
     paddingHorizontal: 12,
     borderRadius: 12,
     backgroundColor: t.cardAlt,

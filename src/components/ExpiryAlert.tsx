@@ -221,7 +221,7 @@ const useStyles = makeStyles((c) => ({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  title: { color: c.text, fontSize: 16, fontWeight: '700', letterSpacing: -0.2 },
+  title: { color: c.text, fontSize: 16, fontWeight: '600' },
   body: { color: c.textBody, fontSize: 13.5, lineHeight: 18.5, marginTop: 2 },
   actions: { flexDirection: 'row', justifyContent: 'flex-end', flexWrap: 'wrap', gap: 8 },
   button: {

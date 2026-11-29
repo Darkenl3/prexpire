@@ -346,7 +346,7 @@ const useStyles = makeStyles((t) => ({
   // while touched.
   addBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, height: 44, paddingHorizontal: 18, borderRadius: 999, backgroundColor: t.mint },
   addBtnPressed: { backgroundColor: t.mintPressed },
-  addBtnText: { color: t.scanInk, fontSize: 15, fontWeight: '700' },
+  addBtnText: { color: t.scanInk, fontSize: 15, fontWeight: '600' },
 
   // The Items / Shopping list segmented control (the tab's two views), in
   // the reference's language: a compact rounded capsule (white on light, the
@@ -366,10 +366,10 @@ const useStyles = makeStyles((t) => ({
   // Compact internal spacing: icon and label stay vertically centred with a
   // tight gap; 40pt keeps the control quiet while the touch target stays real
   // (the row has generous margin around it).
-  seg: { flex: 1, height: 44, borderRadius: 999, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, paddingHorizontal: 6 },
+  seg: { flex: 1, height: 44, borderRadius: 999, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingHorizontal: 6 },
   segOn: { backgroundColor: t.selBg },
   segText: { color: t.textMuted, fontSize: 14, fontWeight: '600' },
-  segTextOn: { color: t.scanInk, fontWeight: '700' },
+  segTextOn: { color: t.scanInk, fontWeight: '600' },
   // The reference's one control row: the search field is the main control
   // (flex), the Filter button a smaller secondary capsule beside it.
   searchRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 10 },
@@ -400,11 +400,11 @@ const useStyles = makeStyles((t) => ({
   // containers — the total (with the active category) left, the expired /
   // valid split right in the status colours.
   countRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap', marginBottom: 12 },
-  countText: { color: t.text, fontSize: 13.5, fontWeight: '700' },
+  countText: { color: t.text, fontSize: 13.5, fontWeight: '600' },
   countSplit: { fontSize: 13, fontWeight: '600' },
   hidden: { marginBottom: 10 },
   list: { gap: 12 },
-  listCompact: { gap: 9 },
+  listCompact: { gap: 8 },
   listTwoUp: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 12 },
   empty: { alignItems: 'center', gap: 8, paddingVertical: 32 },
   emptyTitle: { color: t.text, fontSize: 17, fontWeight: '600' },

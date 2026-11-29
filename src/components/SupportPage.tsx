@@ -141,10 +141,10 @@ const useStyles = makeStyles((c) => ({
   aWrap: { paddingHorizontal: 16, paddingBottom: 16, marginTop: -4 },
   a: { color: c.textBody, fontSize: 15, lineHeight: 22 },
   empty: { paddingHorizontal: 4, paddingVertical: 8, gap: 4, marginBottom: 12 },
-  emptyTitle: { color: c.text, fontSize: 16, fontWeight: '700' },
+  emptyTitle: { color: c.text, fontSize: 16, fontWeight: '600' },
   emptyText: { color: c.textBody, fontSize: 15, lineHeight: 21 },
   ask: { alignItems: 'center', gap: 12, paddingTop: 6, paddingBottom: 12 },
   askTitle: { color: c.textBody, fontSize: 15, fontWeight: '600' },
   askBtn: { minHeight: 50, paddingHorizontal: 26, borderRadius: radii.md, backgroundColor: c.mint, alignItems: 'center', justifyContent: 'center' },
-  askBtnText: { color: c.scanInk, fontSize: 16, fontWeight: '800' },
+  askBtnText: { color: c.scanInk, fontSize: 16, fontWeight: '600' },
 }));

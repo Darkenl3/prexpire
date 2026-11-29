@@ -379,7 +379,7 @@ export const CARD_SHADOW_DARK: ViewStyle = {
 export const space = { gutter: 14, gridGap: 9 };
 
 export const type = {
-  title: { fontSize: 19, fontWeight: '700', letterSpacing: -0.3 },
+  title: { fontSize: 19, fontWeight: '600', letterSpacing: -0.3 },
   link: { fontSize: 14.5, fontWeight: '600' },
   alertTitle: { fontSize: 16, fontWeight: '600' },
   body: { fontSize: 13.5, fontWeight: '400' },

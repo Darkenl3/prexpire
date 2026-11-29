@@ -227,7 +227,7 @@ const useStyles = makeStyles((t) => ({
     borderColor: t.surfaceBorder,
     ...(t === LIGHT ? CARD_SHADOW : null),
   },
-  summaryValue: { fontSize: 26, fontWeight: '700', letterSpacing: -0.5 },
+  summaryValue: { fontSize: 26, fontWeight: '600', letterSpacing: -0.5 },
   // Centered: a longer label ("Săptămâna aceasta") wraps to two lines.
   summaryLabel: { color: t.textMuted, fontSize: 12.5, fontWeight: '600', marginTop: 1, textAlign: 'center', paddingHorizontal: 6 },
   groupTitle: { color: t.textMuted, fontSize: 14, fontWeight: '600', marginTop: 6, marginBottom: 8 },
@@ -260,15 +260,15 @@ const useStyles = makeStyles((t) => ({
   // Section headings with their right-side live status / sort control.
   sectionRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginTop: 22, marginBottom: 10 },
   sectionFirst: { marginTop: 2 },
-  sectionTitle: { color: t.text, fontSize: 20, fontWeight: '700', letterSpacing: -0.3, flexShrink: 1 },
+  sectionTitle: { color: t.text, fontSize: 20, fontWeight: '600', letterSpacing: -0.3, flexShrink: 1 },
   sectionMeta: { color: t.textMuted, fontSize: 13, textAlign: 'right' },
   // The pill keeps its size; the tap area around it is a full 44 pt.
   sortHit: { paddingVertical: 6, marginVertical: -6 },
   sortBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 5,
-    paddingVertical: 7,
+    gap: 4,
+    paddingVertical: 8,
     paddingHorizontal: 12,
     borderRadius: 999,
     borderWidth: 1,
@@ -287,15 +287,15 @@ const useStyles = makeStyles((t) => ({
   card: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 13,
-    paddingVertical: 13,
+    gap: 12,
+    paddingVertical: 12,
     paddingHorizontal: 14,
     borderRadius: 16,
     backgroundColor: t.surface,
     borderWidth: 1,
     borderColor: t.surfaceBorder,
   },
-  cardCompact: { paddingVertical: 10, paddingHorizontal: 11, gap: 11 },
+  cardCompact: { paddingVertical: 10, paddingHorizontal: 12, gap: 12 },
   // The art square: the same pale-green tile the item cards use.
   thumb: {
     width: 60,
@@ -311,9 +311,9 @@ const useStyles = makeStyles((t) => ({
   thumbImage: { width: '100%', height: '100%' },
   body: { flex: 1, minWidth: 0 },
   name: { color: t.text, fontSize: 16, fontWeight: '600', lineHeight: 20 },
-  meta: { color: t.textSub, fontSize: 13, lineHeight: 18, marginTop: 3 },
+  meta: { color: t.textSub, fontSize: 13, lineHeight: 18, marginTop: 4 },
   pill: { minHeight: 28, paddingHorizontal: 10, borderRadius: 999, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 4 },
-  pillText: { fontSize: 13, fontWeight: '700' },
+  pillText: { fontSize: 13, fontWeight: '600' },
 
   // The "All caught up!" empty card: a quiet but clearly-visible card on
   // the light page too — hairline plus the soft shadow.
@@ -350,14 +350,14 @@ const useStyles = makeStyles((t) => ({
     borderColor: t.bg,
   },
   caughtUpText: { flex: 1, minWidth: 0 },
-  caughtUpTitle: { color: t.text, fontSize: 20, fontWeight: '700', letterSpacing: -0.3, marginTop: 8 },
+  caughtUpTitle: { color: t.text, fontSize: 20, fontWeight: '600', letterSpacing: -0.3, marginTop: 8 },
   caughtUpSub: { color: t.textMuted, fontSize: 14, lineHeight: 19, textAlign: 'center' },
   noneText: { color: t.textMuted, fontSize: 14, paddingVertical: 8 },
 
   // Reminders off: the same quiet card, centred, still one tap from Settings.
   off: {
     alignItems: 'center',
-    gap: 9,
+    gap: 8,
     paddingVertical: 36,
     paddingHorizontal: 18,
     borderRadius: 16,
@@ -366,6 +366,6 @@ const useStyles = makeStyles((t) => ({
     borderColor: t.surfaceBorder,
   },
   offIcon: { width: 52, height: 52, borderRadius: 26, alignItems: 'center', justifyContent: 'center', backgroundColor: t.iconTile, marginBottom: 4 },
-  offTitle: { color: t.text, fontSize: 17, fontWeight: '700' },
-  offText: { color: t.textMuted, fontSize: 14, textAlign: 'center', marginBottom: 7 },
+  offTitle: { color: t.text, fontSize: 17, fontWeight: '600' },
+  offText: { color: t.textMuted, fontSize: 14, textAlign: 'center', marginBottom: 8 },
 }));

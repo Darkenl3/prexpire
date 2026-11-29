@@ -633,9 +633,9 @@ const useStyles = makeStyles((c) => ({
   scrim: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(0,0,0,0.45)' },
   dialogWrap: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 20 },
   dialog: { width: '100%', maxWidth: 380, borderRadius: 20, padding: 18, gap: 10, backgroundColor: c.surface, borderWidth: 1, borderColor: c.surfaceBorder },
-  dialogTitle: { color: c.text, fontSize: 17, fontWeight: '700' },
+  dialogTitle: { color: c.text, fontSize: 17, fontWeight: '600' },
   dialogText: { color: c.textMuted, fontSize: 13.5, lineHeight: 18 },
-  dialogRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 11, paddingHorizontal: 12, borderRadius: 12, backgroundColor: c.cardAlt },
+  dialogRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 12, paddingHorizontal: 12, borderRadius: 12, backgroundColor: c.cardAlt },
   dialogRowText: { color: c.text, fontSize: 15, fontWeight: '600', flex: 1 },
   // The tappable part of a row (icon and text) opens the edit page.
   rowMain: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', gap: 12 },
@@ -683,7 +683,7 @@ const useStyles = makeStyles((c) => ({
   pageHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 10, height: 52 },
   // A spacer the width of the glass back button, balancing the title.
   backBtn: { width: 42 },
-  pageTitle: { color: c.text, fontSize: 17, fontWeight: '700' },
+  pageTitle: { color: c.text, fontSize: 17, fontWeight: '600' },
   pageScroll: { flex: 1 },
   pageBody: { paddingHorizontal: 20, gap: 10, paddingTop: 4 },
   pageIntro: { color: c.textBody, fontSize: 13.5, lineHeight: 18, marginBottom: 6 },

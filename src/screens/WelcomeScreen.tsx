@@ -135,7 +135,7 @@ export default function WelcomeScreen({ onStart, onSignIn }: Props) {
           {onSignIn ? (
             <PressScale onPress={onSignIn} scaleTo={0.97} accessibilityRole="button" accessibilityLabel={tr("Sign in to back up and sync")} style={s.link}>
               <Text style={s.linkText}>
-                {tr("Have an account?")}{' '}<Text style={{ color: LIME, fontWeight: '700' }}>{tr("Sign in")}</Text>
+                {tr("Have an account?")}{' '}<Text style={{ color: LIME, fontWeight: '600' }}>{tr("Sign in")}</Text>
               </Text>
             </PressScale>
           ) : null}
@@ -234,17 +234,17 @@ const s = StyleSheet.create({
     ...(Platform.OS === 'web' ? ({ backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)' } as object) : {}),
   },
   tile: { width: 42, height: 42, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
-  cardName: { color: INK, fontSize: 15, fontWeight: '700' },
+  cardName: { color: INK, fontSize: 15, fontWeight: '600' },
   cardLabel: { color: INK_MUTED, fontSize: 12.5, marginTop: 1 },
   // Tabular digits: the countdown changes value without the row jittering.
-  cardValue: { fontSize: 21, fontWeight: '800', letterSpacing: -0.3, fontVariant: ['tabular-nums'] },
+  cardValue: { fontSize: 21, fontWeight: '600', letterSpacing: -0.3, fontVariant: ['tabular-nums'] },
   copy: { gap: 12 },
-  title: { color: INK, fontSize: 40, lineHeight: 42, fontWeight: '800', letterSpacing: -1.3 },
+  title: { color: INK, fontSize: 40, lineHeight: 42, fontWeight: '600', letterSpacing: -1.3 },
   lede: { color: INK_MUTED, fontSize: 17, lineHeight: 24 },
-  primary: { height: 56, borderRadius: 16, backgroundColor: LIME, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 9 },
-  primaryText: { color: '#08130F', fontSize: 17, fontWeight: '800' },
+  primary: { height: 56, borderRadius: 16, backgroundColor: LIME, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
+  primaryText: { color: '#08130F', fontSize: 17, fontWeight: '600' },
   secondary: { height: 50, borderRadius: 16, alignItems: 'center', justifyContent: 'center', borderWidth: 1.5, borderColor: 'rgba(237,243,238,0.22)' },
-  secondaryText: { color: INK, fontSize: 16, fontWeight: '700' },
+  secondaryText: { color: INK, fontSize: 16, fontWeight: '600' },
   link: { minHeight: 44, alignItems: 'center', justifyContent: 'center' },
   linkText: { color: INK_MUTED, fontSize: 14.5 },
   note: { color: 'rgba(237,243,238,0.5)', fontSize: 13, textAlign: 'center', marginTop: 4 },

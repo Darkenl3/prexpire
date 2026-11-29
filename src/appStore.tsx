@@ -175,5 +175,5 @@ const useStyles = makeStyles((c) => ({
   lede: { color: c.textBody, fontSize: 15.5, lineHeight: 21, textAlign: 'center' },
   notes: { color: c.textMuted, fontSize: 14, lineHeight: 20 },
   primary: { height: 54, borderRadius: 16, backgroundColor: c.mint, alignItems: 'center', justifyContent: 'center' },
-  primaryText: { color: c.scanInk, fontSize: 16.5, fontWeight: '800' },
+  primaryText: { color: c.scanInk, fontSize: 16.5, fontWeight: '600' },
 }));

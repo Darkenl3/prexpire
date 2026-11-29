@@ -160,7 +160,7 @@ const useStyles = makeStyles((c) => ({
   message: { minHeight: 132 },
   error: { color: c.red, fontSize: 14, lineHeight: 19 },
   primary: { height: 54, borderRadius: 16, backgroundColor: c.mint, alignItems: 'center', justifyContent: 'center', marginTop: 4 },
-  primaryText: { color: c.scanInk, fontSize: 16.5, fontWeight: '800' },
+  primaryText: { color: c.scanInk, fontSize: 16.5, fontWeight: '600' },
   done: { alignItems: 'center', gap: 8, paddingVertical: 26 },
-  doneTitle: { color: c.text, fontSize: 18, fontWeight: '800' },
+  doneTitle: { color: c.text, fontSize: 18, fontWeight: '600' },
 }));

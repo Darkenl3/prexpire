@@ -366,7 +366,7 @@ export function OptionSheet<T extends string | number>({
               pressedStyle={s.rowPressed}
             >
               {o.sub ? (
-                <View style={{ flex: 1, paddingVertical: 9 }}>
+                <View style={{ flex: 1, paddingVertical: 8 }}>
                   <Text style={[s.sheetOptionText, on && s.sheetOptionTextOn, o.disabled && s.chipTextDisabled, align]}>{o.label}</Text>
                   <Text style={[s.sheetOptionSub, align]}>{o.sub}</Text>
                 </View>
@@ -505,10 +505,10 @@ const useStyles = makeStyles((c) => ({
   chevron: { marginLeft: 2, opacity: 0.75 },
   planHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
   planCta: { height: 30, paddingHorizontal: 14, borderRadius: 999, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
-  planCtaText: { fontSize: 13.5, fontWeight: '700' },
+  planCtaText: { fontSize: 13.5, fontWeight: '600' },
   planTrack: { height: 6, borderRadius: 3, backgroundColor: c.separator, overflow: 'hidden', marginTop: 12 },
   planFill: { height: 6, borderRadius: 3 },
-  planFoot: { flexDirection: 'row', justifyContent: 'space-between', gap: 10, marginTop: 7 },
+  planFoot: { flexDirection: 'row', justifyContent: 'space-between', gap: 10, marginTop: 8 },
   planCount: { color: c.textBody, fontSize: 13, fontWeight: '500', flexShrink: 1 },
   planReset: { color: c.textMuted, fontSize: 13, flexShrink: 0 },
   // Gentle press feedback: a whisper of tint behind the row (the scale-down
@@ -519,9 +519,9 @@ const useStyles = makeStyles((c) => ({
   chip: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 5,
+    gap: 4,
     minHeight: 36,
-    paddingHorizontal: 13,
+    paddingHorizontal: 12,
     borderRadius: 999,
     borderWidth: 1,
     borderColor: c.surfaceBorder,
@@ -568,10 +568,10 @@ const useStyles = makeStyles((c) => ({
     marginBottom: 4,
   },
   sheetCancelText: { color: c.text, fontSize: 16, fontWeight: '600' },
-  badge: { paddingHorizontal: 11, height: 27, borderRadius: 999, borderWidth: 1, borderColor: c.surfaceBorder, backgroundColor: c.cardAlt, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4 },
+  badge: { paddingHorizontal: 12, height: 27, borderRadius: 999, borderWidth: 1, borderColor: c.surfaceBorder, backgroundColor: c.cardAlt, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4 },
   badgeGreen: { borderColor: 'rgba(78,155,46,0.4)', backgroundColor: '#E2F5D2' },
   badgeAmber: { borderColor: 'rgba(222,154,43,0.4)', backgroundColor: '#FCF0D6' },
-  badgeText: { color: c.textMuted, fontSize: 12.5, fontWeight: '700' },
+  badgeText: { color: c.textMuted, fontSize: 12.5, fontWeight: '600' },
   badgeTextGreen: { color: '#478A26' },
   badgeTextAmber: { color: '#8F6217' },
   note: { flexDirection: 'row', gap: 6, alignItems: 'flex-start' },
