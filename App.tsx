@@ -174,6 +174,18 @@ function Shell() {
   // after their first product is saved, once the app has shown what it does.
   // After that the paywall only appears at the free limit or from Settings.
   const offerAfterFirstItem = useRef(false);
+  // iPhone's notifications question, once, awaited (the onboarding asks it on
+  // the try-it screen, before anything else happens).
+  const askNotificationsOnce = useCallback(async () => {
+    if (!nativeReminders() || notificationStatus() !== 'default') return;
+    try {
+      localStorage.setItem('prexpire.notifAsked.v1', '1');
+    } catch {}
+    await requestNotificationPermission();
+  }, []);
+  // Skip path: the offer opens over the try-it screen (still onboarding, not
+  // Home); closing it ends onboarding, then the account sheet once.
+  const endOnboardingAfterPaywall = useRef(false);
   // Last step of onboarding: once the offer is closed (or when none shows),
   // the account sheet opens once, so a new person doesn't forget to back up.
   // It closes with a swipe; the quiet Back up card on Home stays after.
@@ -215,7 +227,12 @@ function Shell() {
     return () => window.removeEventListener('prexpire:scanner-closed', on);
   }, [scannerClosedEmpty]);
   useEffect(() => {
-    if (paywall || !signupAfterOffer.current) return;
+    if (paywall) return;
+    if (endOnboardingAfterPaywall.current) {
+      endOnboardingAfterPaywall.current = false;
+      void finishWelcome(false);
+    }
+    if (!signupAfterOffer.current) return;
     signupAfterOffer.current = false;
     if (signedIn.current) return;
     const t = setTimeout(() => setAskSignup(true), 450);
@@ -625,18 +642,24 @@ function Shell() {
           // Notifications first, asked right here on the try-it screen (the
           // app doesn't jump to Home underneath), then straight to the camera.
           void (async () => {
-            if (nativeReminders() && notificationStatus() === 'default') {
-              try {
-                localStorage.setItem('prexpire.notifAsked.v1', '1');
-              } catch {}
-              await requestNotificationPermission();
-            }
+            await askNotificationsOnce();
             void finishWelcome(false);
             onNavigate('scan');
           })();
         }}
         onSkip={() => {
-          void finishWelcome().then(offerOnce);
+          void (async () => {
+            await askNotificationsOnce();
+            const offer = await takeWelcomeOffer();
+            if (offer) {
+              endOnboardingAfterPaywall.current = true;
+              signupAfterOffer.current = true;
+              openPaywall('welcome');
+            } else {
+              void finishWelcome(false);
+              if (!signedIn.current) setTimeout(() => setAskSignup(true), 500);
+            }
+          })();
         }}
       />
     );
