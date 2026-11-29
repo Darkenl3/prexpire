@@ -10,6 +10,8 @@ import { useSync } from '../sync';
 import { canRevokeApple, signsInWithApple } from '../appleRevoke';
 
 import { tr, dirIcon, dateLocale } from '../i18n';
+import { LegalDetail, type LegalDoc } from '../screens/SettingsScreen';
+import legal from '../legal.json';
 // Signing in, creating an account, and resetting a password, in one sheet.
 // Every email carries a 6-digit code the person types here:
 //
@@ -46,6 +48,8 @@ export function SignInSheet({ visible, onClose, onSignedIn, initialMode = 'signi
   const s = useStyles();
   const auth = useAuth();
   const [mode, setMode] = useState<Mode>(initialMode);
+  // Terms or Privacy opened from the sign-up line: shown inside this sheet.
+  const [legalDoc, setLegalDoc] = useState<'terms' | 'privacy' | null>(null);
   const [step, setStep] = useState<Step>('start');
   const [purpose, setPurpose] = useState<Purpose>('signup');
   const [email, setEmail] = useState('');
@@ -374,7 +378,7 @@ export function SignInSheet({ visible, onClose, onSignedIn, initialMode = 'signi
         {errorLine}
         {check}
         {primary(mode === 'signup' ? tr("Create account") : tr("Sign in"), submitStart)}
-        {mode === 'signup' ? <Text style={s.fine}>{tr("By creating an account you agree to the Terms and Privacy Policy.")}</Text> : null}
+        {mode === 'signup' ? <AgreeLine onOpen={setLegalDoc} /> : null}
         <View style={s.switchRow}>
           <Text style={s.switchText}>{mode === 'signin' ? tr("New to Prexpire?") : tr("Already have an account?")}</Text>
           {link(mode === 'signin' ? tr("Create an account") : tr("Sign in"), () => (setError(null), setPassword(''), setMode(mode === 'signin' ? 'signup' : 'signin')), true)}
@@ -466,11 +470,75 @@ export function SignInSheet({ visible, onClose, onSignedIn, initialMode = 'signi
     );
   }
 
-  const title = step === 'start' ? (mode === 'signup' ? (intro?.title ?? tr("Create your account")) : tr("Welcome back")) : TITLES[step];
+  const title = legalDoc
+    ? legalDoc === 'privacy'
+      ? tr("Privacy Policy")
+      : tr("Terms of Use")
+    : step === 'start'
+      ? mode === 'signup'
+        ? (intro?.title ?? tr("Create your account"))
+        : tr("Welcome back")
+      : TITLES[step];
   return (
-    <BottomSheet visible={visible} onClose={onClose} title={title} scrollable maxWidth={460}>
-      {body}
+    <BottomSheet visible={visible} onClose={legalDoc ? () => setLegalDoc(null) : onClose} title={title} scrollable maxWidth={460}>
+      {legalDoc ? (
+        <View>
+          <PressScale onPress={() => setLegalDoc(null)} scaleTo={0.96} hitSlop={8} accessibilityRole="button" accessibilityLabel={tr("Go back")} style={s.legalBack}>
+            <Ionicons name={dirIcon('chevron-back')} size={18} color={c.green} />
+            <Text style={[s.legalBackText, { color: c.green }]}>{tr("Back")}</Text>
+          </PressScale>
+          <LegalDetail doc={(legalDoc === 'privacy' ? legal.privacy : legal.terms) as LegalDoc} />
+        </View>
+      ) : (
+        body
+      )}
     </BottomSheet>
+  );
+}
+
+// "By creating an account you agree to the Terms and Privacy Policy." with
+// both names tappable. The names are found inside the translated sentence
+// (each language keeps its own grammar); if a language bends them out of
+// recognition, two small links follow the sentence instead.
+function AgreeLine({ onOpen }: { onOpen: (doc: 'terms' | 'privacy') => void }) {
+  const c = useTheme();
+  const s = useStyles();
+  const sentence = tr("By creating an account you agree to the Terms and Privacy Policy.");
+  const names: { doc: 'terms' | 'privacy'; word: string }[] = [
+    { doc: 'terms', word: tr("Terms") },
+    { doc: 'privacy', word: tr("Privacy Policy") },
+  ];
+  const found = names
+    .map((n) => ({ ...n, at: sentence.toLocaleLowerCase().indexOf(n.word.toLocaleLowerCase()) }))
+    .filter((n) => n.at >= 0)
+    .sort((a, b) => a.at - b.at);
+  const link = { color: c.green, fontWeight: '600' as const };
+  if (found.length === 2 && found[0].at + found[0].word.length <= found[1].at) {
+    const parts: ReactNode[] = [];
+    let i = 0;
+    found.forEach((n) => {
+      parts.push(sentence.slice(i, n.at));
+      parts.push(
+        <Text key={n.doc} style={link} onPress={() => onOpen(n.doc)} accessibilityRole="link">
+          {sentence.slice(n.at, n.at + n.word.length)}
+        </Text>,
+      );
+      i = n.at + n.word.length;
+    });
+    parts.push(sentence.slice(i));
+    return <Text style={s.fine}>{parts}</Text>;
+  }
+  return (
+    <Text style={s.fine}>
+      {sentence}{' '}
+      <Text style={link} onPress={() => onOpen('terms')} accessibilityRole="link">
+        {tr("Terms of Use")}
+      </Text>
+      {' · '}
+      <Text style={link} onPress={() => onOpen('privacy')} accessibilityRole="link">
+        {tr("Privacy Policy")}
+      </Text>
+    </Text>
   );
 }
 
@@ -686,6 +754,8 @@ const useStyles = makeStyles((c) => ({
   primary: { height: 54, borderRadius: 16, backgroundColor: c.mint, alignItems: 'center', justifyContent: 'center' },
   primaryText: { color: c.scanInk, fontSize: 16.5, fontWeight: '600' },
   fine: { color: c.textMuted, fontSize: 13, textAlign: 'center', lineHeight: 18 },
+  legalBack: { flexDirection: 'row', alignItems: 'center', gap: 4, alignSelf: 'flex-start', paddingVertical: 8, marginBottom: 4 },
+  legalBackText: { fontSize: 15, fontWeight: '600' },
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   linkBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, height: 40, paddingHorizontal: 4 },
   link: { color: c.textMuted, fontSize: 14.5 },
