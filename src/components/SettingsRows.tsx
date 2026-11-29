@@ -119,23 +119,39 @@ export function SettingRow({ icon, accent, title, description, value, right, bel
   const c = useTheme();
   const s = useStyles();
   const rtlAlign = isRTL() ? ({ textAlign: 'right' } as const) : null;
+  // A row with a value ("1 day before", "9:00 AM") keeps the value and the
+  // chevron on the title line, so the description underneath runs the full
+  // width instead of being squeezed into the middle and cut off. Rows with a
+  // control (a switch, a badge) keep it centred, with room for one more line.
+  const inlineValue = !!value && !right;
+  const chevron = onPress ? <Ionicons name={dirIcon('chevron-forward')} size={18} color={c.textMuted} style={s.chevron} /> : null;
+  const titleText = (
+    <Text style={[s.rowTitle, inlineValue && s.rowTitleInline, titleColor ? { color: titleColor } : null, rtlAlign]} numberOfLines={2}>
+      {title}
+    </Text>
+  );
   const body = (
     <View style={s.row}>
       <IconTile icon={icon} accent={accent} />
       <View style={s.rowText}>
-        <Text style={[s.rowTitle, titleColor ? { color: titleColor } : null, rtlAlign]} numberOfLines={2}>
-          {title}
-        </Text>
+        {inlineValue ? (
+          <View style={s.rowHead}>
+            {titleText}
+            <Text style={s.rowValue} numberOfLines={1}>
+              {value}
+            </Text>
+            {chevron}
+          </View>
+        ) : (
+          titleText
+        )}
         {/* An email or web address keeps the reading edge in Hebrew too. */}
-        {!!description && <Text style={[s.rowDesc, rtlAlign]} numberOfLines={descriptionLines}>
+        {!!description && <Text style={[s.rowDesc, rtlAlign]} numberOfLines={right ? Math.max(descriptionLines, 3) : descriptionLines}>
           {description}
         </Text>}
       </View>
-      {!!value && !right && <Text style={s.rowValue} numberOfLines={1}>
-        {value}
-      </Text>}
       {right}
-      {onPress && <Ionicons name={dirIcon('chevron-forward')} size={18} color={c.textMuted} style={s.chevron} />}
+      {!inlineValue && chevron}
     </View>
   );
   return (
@@ -507,12 +523,14 @@ const useStyles = makeStyles((c) => ({
   row: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 52 },
   icon: { alignItems: 'center', justifyContent: 'center' },
   rowText: { flex: 1, minWidth: 0 },
+  rowHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  rowTitleInline: { flex: 1, minWidth: 0 },
   rowTitle: { color: c.text, fontSize: 16.5, fontWeight: '600' },
   // Subtexts carry a breath of cyan (theme.textSub) instead of pure gray, so
   // the secondary line reads as part of the app's teal world.
   rowDesc: { color: c.textBody, fontSize: 14, marginTop: 2, lineHeight: 19 },
   // Capped so a long value (some languages run long) never squeezes the title.
-  rowValue: { color: c.textMuted, fontSize: 15, fontWeight: '500', marginLeft: 8, flexShrink: 1, maxWidth: '36%' },
+  rowValue: { color: c.textMuted, fontSize: 15, fontWeight: '500', flexShrink: 1, maxWidth: '55%' },
   chevron: { marginLeft: 2, opacity: 0.75 },
   planHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
   planCta: { height: 30, paddingHorizontal: 14, borderRadius: 999, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
