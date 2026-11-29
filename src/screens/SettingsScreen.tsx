@@ -924,6 +924,7 @@ function CategoriesDetail({ onNavigate }: { onNavigate: (route: string) => void 
             title={tr("Your categories")}
             description={tr("The built-ins you keep and the folders you add, all in one place")}
             below={<CategoryManager />}
+            belowFullWidth
           />
         </SettingsCard>
       </SettingsSection>

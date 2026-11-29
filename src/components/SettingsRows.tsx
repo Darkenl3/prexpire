@@ -110,9 +110,12 @@ type RowProps = {
   titleColor?: string;
   // Lines the description may use before it is cut (default 2).
   descriptionLines?: number;
+  // The content under the row uses the card's full width instead of lining
+  // up under the title (for lists, like the category manager).
+  belowFullWidth?: boolean;
 };
 
-export function SettingRow({ icon, accent, title, description, value, right, below, onPress, titleColor, descriptionLines = 2 }: RowProps) {
+export function SettingRow({ icon, accent, title, description, value, right, below, onPress, titleColor, descriptionLines = 2, belowFullWidth = false }: RowProps) {
   const c = useTheme();
   const s = useStyles();
   const rtlAlign = isRTL() ? ({ textAlign: 'right' } as const) : null;
@@ -151,7 +154,7 @@ export function SettingRow({ icon, accent, title, description, value, right, bel
       ) : (
         body
       )}
-      {below && <View style={s.below}>{below}</View>}
+      {below && <View style={[s.below, belowFullWidth && s.belowFull]}>{below}</View>}
     </View>
   );
 }
@@ -523,6 +526,7 @@ const useStyles = makeStyles((c) => ({
   // and opacity settle come from PressScale, timed like the rest).
   rowPressed: { backgroundColor: c === LIGHT ? 'rgba(102,135,125,0.10)' : 'rgba(255,255,255,0.05)' },
   below: { marginTop: 12, marginLeft: 66, gap: 10 },
+  belowFull: { marginLeft: 0 },
   options: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: {
     flexDirection: 'row',
