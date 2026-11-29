@@ -18,6 +18,6 @@
   "Type the date": "日付を入力",
   "Your first reminder is set": "最初のリマインダーを設定しました",
   "You're all set": "準備完了",
-  "We'll remind you before it expires, so it gets used in time.": "期限が切れる前にお知らせするので、無駄なく使えます。",
-  "Scan a product whenever you're ready. Prexpire reminds you before anything expires.": "いつでも商品をスキャンできます。Prexpireが期限切れの前にお知らせします。"
+  "Scan a product whenever you're ready. Prexpire reminds you before anything expires.": "いつでも商品をスキャンできます。Prexpireが期限切れの前にお知らせします。",
+  "We'll remind you before it expires.": "期限が切れる前にお知らせします。"
 }

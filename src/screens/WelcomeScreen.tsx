@@ -268,7 +268,7 @@ export function AllSetScreen({ product, onContinue }: { product: AllSetProduct |
           </Text>
           <Text style={[s.lede, { marginTop: 12 }]}>
             {product
-              ? tr("We'll remind you before it expires, so it gets used in time.")
+              ? tr("We'll remind you before it expires.")
               : tr("Scan a product whenever you're ready. Prexpire reminds you before anything expires.")}
           </Text>
           </Animated.View>
