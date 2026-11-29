@@ -1,3 +1,10 @@
 {
-  "Search": "Търсене"
+  "Search": "Търсене",
+  "Scan the date": "Сканирай датата",
+  "Get a reminder": "Получи напомняне",
+  "Use it in time": "Използвай навреме",
+  "Add your first product": "Добави първия си продукт",
+  "Point the camera at the expiry date on any product. Prexpire reads it and reminds you before it runs out.": "Насочи камерата към срока на годност на който и да е продукт. Prexpire го прочита и ти напомня преди да изтече.",
+  "Scan a product": "Сканирай продукт",
+  "Add by hand": "Добави ръчно"
 }

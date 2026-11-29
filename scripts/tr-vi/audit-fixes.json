@@ -1,3 +1,10 @@
 {
-  "Search": "Tìm kiếm"
+  "Search": "Tìm kiếm",
+  "Scan the date": "Quét ngày",
+  "Get a reminder": "Nhận lời nhắc",
+  "Use it in time": "Dùng kịp thời",
+  "Add your first product": "Thêm sản phẩm đầu tiên",
+  "Point the camera at the expiry date on any product. Prexpire reads it and reminds you before it runs out.": "Hướng camera vào hạn sử dụng trên bất kỳ sản phẩm nào. Prexpire sẽ đọc và nhắc bạn trước khi hết hạn.",
+  "Scan a product": "Quét sản phẩm",
+  "Add by hand": "Thêm thủ công"
 }

@@ -1,3 +1,10 @@
 {
-  "Search": "Ara"
+  "Search": "Ara",
+  "Scan the date": "Tarihi tara",
+  "Get a reminder": "Hatırlatma al",
+  "Use it in time": "Zamanında kullan",
+  "Add your first product": "İlk ürününü ekle",
+  "Point the camera at the expiry date on any product. Prexpire reads it and reminds you before it runs out.": "Kamerayı herhangi bir ürünün son kullanma tarihine tut. Prexpire tarihi okur ve süresi dolmadan sana hatırlatır.",
+  "Scan a product": "Ürün tara",
+  "Add by hand": "Elle ekle"
 }

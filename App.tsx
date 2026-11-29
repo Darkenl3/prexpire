@@ -20,7 +20,7 @@ import { AuthProvider } from './src/auth';
 import { planReminders, wasteRisk } from './src/reminderPlan';
 import { nativeReminders, notificationStatus, requestNotificationPermission, scheduleReminders } from './src/platform/notifications';
 import { SyncProvider } from './src/sync';
-import { ProProvider, takeWelcomeOffer, useMonthlyAdds, usePro, useProLimits } from './src/pro';
+import { ProProvider, useMonthlyAdds, usePro, useProLimits } from './src/pro';
 import { Paywall } from './src/components/Paywall';
 import { UpdateNotice, checkForUpdate, maybeAskForRating, noteAppUsed } from './src/appStore';
 import { ShoppingProvider } from './src/shopping';
@@ -51,8 +51,6 @@ if (WEB && typeof document !== 'undefined') {
 // Set once the get-started screen has been answered (or skipped because the
 // person already had items), so it shows on a fresh install only.
 const WELCOME_KEY = 'prexpire.welcomed.v1';
-// Items added before the one-time Pro offer appears.
-const WELCOME_OFFER_AT = 3;
 
 // On the web the open tab is kept in the address (#settings), so a refresh stays on it.
 // The Shopping List is a VIEW of the Lists tab (#items/shopping), and the
@@ -166,22 +164,8 @@ function Shell() {
   }, [itemsLocked]);
   const [route, setRoute] = useState<Route>(routeFromHash);
   const [lastTab, setLastTab] = useState<TabId>(route.tab === 'scan' ? 'home' : route.tab);
-  // The Pro offer, once ever, after they've added a few items and seen the
-  // app work - not before they've tried it. Never over the scanner or another
-  // offer; it waits for them to come back to a tab.
-  useEffect(() => {
-    if (welcome !== 'done' || items.length < WELCOME_OFFER_AT || route.tab === 'scan' || paywall) return;
-    let cancelled = false;
-    const t = setTimeout(() => {
-      takeWelcomeOffer().then((offer) => {
-        if (offer && !cancelled) openPaywall('welcome');
-      });
-    }, 900);
-    return () => {
-      cancelled = true;
-      clearTimeout(t);
-    };
-  }, [welcome, items.length >= WELCOME_OFFER_AT, route.tab, paywall]); // eslint-disable-line react-hooks/exhaustive-deps
+  // No Pro offer on its own: the paywall appears only when the free plan's
+  // limit is reached (or from Settings), when it actually means something.
   const [notice, setNotice] = useState<string | null>(null);
   // A detection handed in by a native wrapper (see docs/native-shell.md).
   const [nativeScan, setNativeScan] = useState<Detection | null>(null);

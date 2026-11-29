@@ -1,3 +1,10 @@
 {
-  "Search": "搜尋"
+  "Search": "搜尋",
+  "Scan the date": "掃描日期",
+  "Get a reminder": "收到提醒",
+  "Use it in time": "及時用完",
+  "Add your first product": "新增你的第一個商品",
+  "Point the camera at the expiry date on any product. Prexpire reads it and reminds you before it runs out.": "將相機對準任何商品的有效期限。Prexpire 會讀取日期，並在到期前提醒你。",
+  "Scan a product": "掃描商品",
+  "Add by hand": "手動新增"
 }

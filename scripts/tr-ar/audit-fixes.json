@@ -1,3 +1,10 @@
 {
-  "Search": "بحث"
+  "Search": "بحث",
+  "Scan the date": "امسح التاريخ",
+  "Get a reminder": "احصل على تذكير",
+  "Use it in time": "استخدمه في الوقت",
+  "Add your first product": "أضف منتجك الأول",
+  "Point the camera at the expiry date on any product. Prexpire reads it and reminds you before it runs out.": "وجّه الكاميرا إلى تاريخ الانتهاء على أي منتج. يقرؤه Prexpire ويذكّرك قبل انتهائه.",
+  "Scan a product": "امسح منتجًا",
+  "Add by hand": "أضف يدويًا"
 }

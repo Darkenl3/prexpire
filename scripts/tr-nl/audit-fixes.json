@@ -1,3 +1,10 @@
 {
-  "Search": "Zoeken"
+  "Search": "Zoeken",
+  "Scan the date": "Scan de datum",
+  "Get a reminder": "Krijg een herinnering",
+  "Use it in time": "Gebruik het op tijd",
+  "Add your first product": "Voeg je eerste product toe",
+  "Point the camera at the expiry date on any product. Prexpire reads it and reminds you before it runs out.": "Richt de camera op de houdbaarheidsdatum van een product. Prexpire leest hem en herinnert je eraan voordat hij verloopt.",
+  "Scan a product": "Product scannen",
+  "Add by hand": "Handmatig toevoegen"
 }

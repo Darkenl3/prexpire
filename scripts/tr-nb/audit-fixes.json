@@ -1,3 +1,10 @@
 {
-  "Search": "Søk"
+  "Search": "Søk",
+  "Scan the date": "Skann datoen",
+  "Get a reminder": "Få en påminnelse",
+  "Use it in time": "Bruk det i tide",
+  "Add your first product": "Legg til ditt første produkt",
+  "Point the camera at the expiry date on any product. Prexpire reads it and reminds you before it runs out.": "Pek kameraet mot utløpsdatoen på et hvilket som helst produkt. Prexpire leser den og minner deg på det før den går ut.",
+  "Scan a product": "Skann et produkt",
+  "Add by hand": "Legg til manuelt"
 }

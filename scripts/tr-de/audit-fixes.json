@@ -1,3 +1,10 @@
 {
-  "Search": "Suchen"
+  "Search": "Suchen",
+  "Scan the date": "Datum scannen",
+  "Get a reminder": "Erinnerung bekommen",
+  "Use it in time": "Rechtzeitig verbrauchen",
+  "Add your first product": "Füge dein erstes Produkt hinzu",
+  "Point the camera at the expiry date on any product. Prexpire reads it and reminds you before it runs out.": "Richte die Kamera auf das Ablaufdatum eines beliebigen Produkts. Prexpire liest es und erinnert dich, bevor es abläuft.",
+  "Scan a product": "Produkt scannen",
+  "Add by hand": "Manuell hinzufügen"
 }

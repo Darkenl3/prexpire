@@ -1,3 +1,10 @@
 {
-  "Search": "検索"
+  "Search": "検索",
+  "Scan the date": "日付をスキャン",
+  "Get a reminder": "リマインダーを受け取る",
+  "Use it in time": "期限内に使い切る",
+  "Add your first product": "最初の商品を追加",
+  "Point the camera at the expiry date on any product. Prexpire reads it and reminds you before it runs out.": "商品の期限表示にカメラを向けてください。Prexpireが読み取り、期限が切れる前にお知らせします。",
+  "Scan a product": "商品をスキャン",
+  "Add by hand": "手動で追加"
 }

@@ -1,3 +1,10 @@
 {
-  "Search": "Caută"
+  "Search": "Caută",
+  "Scan the date": "Scanează data",
+  "Get a reminder": "Primește un memento",
+  "Use it in time": "Folosește-l la timp",
+  "Add your first product": "Adaugă primul tău produs",
+  "Point the camera at the expiry date on any product. Prexpire reads it and reminds you before it runs out.": "Îndreaptă camera spre data de expirare a oricărui produs. Prexpire o citește și îți amintește înainte să expire.",
+  "Scan a product": "Scanează un produs",
+  "Add by hand": "Adaugă manual"
 }

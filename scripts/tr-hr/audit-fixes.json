@@ -1,3 +1,10 @@
 {
-  "Search": "Pretraži"
+  "Search": "Pretraži",
+  "Scan the date": "Skenirajte datum",
+  "Get a reminder": "Primite podsjetnik",
+  "Use it in time": "Iskoristite na vrijeme",
+  "Add your first product": "Dodajte svoj prvi proizvod",
+  "Point the camera at the expiry date on any product. Prexpire reads it and reminds you before it runs out.": "Usmjerite kameru prema roku trajanja na bilo kojem proizvodu. Prexpire ga pročita i podsjeti vas prije isteka.",
+  "Scan a product": "Skeniraj proizvod",
+  "Add by hand": "Dodaj ručno"
 }

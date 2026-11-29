@@ -1,3 +1,10 @@
 {
-  "Search": "Keresés"
+  "Search": "Keresés",
+  "Scan the date": "Olvasd be a dátumot",
+  "Get a reminder": "Kapj emlékeztetőt",
+  "Use it in time": "Használd fel időben",
+  "Add your first product": "Add hozzá az első termékedet",
+  "Point the camera at the expiry date on any product. Prexpire reads it and reminds you before it runs out.": "Irányítsd a kamerát bármely termék lejárati dátumára. A Prexpire leolvassa, és lejárat előtt emlékeztet.",
+  "Scan a product": "Termék beolvasása",
+  "Add by hand": "Hozzáadás kézzel"
 }

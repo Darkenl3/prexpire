@@ -1,3 +1,10 @@
 {
-  "Search": "검색"
+  "Search": "검색",
+  "Scan the date": "날짜 스캔",
+  "Get a reminder": "알림 받기",
+  "Use it in time": "제때 사용하기",
+  "Add your first product": "첫 제품 추가하기",
+  "Point the camera at the expiry date on any product. Prexpire reads it and reminds you before it runs out.": "아무 제품의 유통기한에 카메라를 대 보세요. Prexpire가 읽고 기한이 끝나기 전에 알려 드려요.",
+  "Scan a product": "제품 스캔",
+  "Add by hand": "직접 추가"
 }

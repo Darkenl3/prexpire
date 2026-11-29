@@ -1,3 +1,10 @@
 {
-  "Search": "חיפוש"
+  "Search": "חיפוש",
+  "Scan the date": "סרקו את התאריך",
+  "Get a reminder": "קבלו תזכורת",
+  "Use it in time": "השתמשו בזמן",
+  "Add your first product": "הוסיפו את המוצר הראשון",
+  "Point the camera at the expiry date on any product. Prexpire reads it and reminds you before it runs out.": "כוונו את המצלמה לתאריך התפוגה של כל מוצר. Prexpire קורא אותו ומזכיר לכם לפני שהוא פג.",
+  "Scan a product": "סריקת מוצר",
+  "Add by hand": "הוספה ידנית"
 }

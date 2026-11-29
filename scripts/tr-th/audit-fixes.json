@@ -1,3 +1,10 @@
 {
-  "Search": "ค้นหา"
+  "Search": "ค้นหา",
+  "Scan the date": "สแกนวันที่",
+  "Get a reminder": "รับการแจ้งเตือน",
+  "Use it in time": "ใช้ทันเวลา",
+  "Add your first product": "เพิ่มสินค้าชิ้นแรก",
+  "Point the camera at the expiry date on any product. Prexpire reads it and reminds you before it runs out.": "หันกล้องไปที่วันหมดอายุบนสินค้าใดก็ได้ Prexpire จะอ่านและเตือนคุณก่อนหมดอายุ",
+  "Scan a product": "สแกนสินค้า",
+  "Add by hand": "เพิ่มเอง"
 }

@@ -1,3 +1,10 @@
 {
-  "Search": "Hľadať"
+  "Search": "Hľadať",
+  "Scan the date": "Naskenujte dátum",
+  "Get a reminder": "Dostaňte pripomienku",
+  "Use it in time": "Spotrebujte včas",
+  "Add your first product": "Pridajte prvý produkt",
+  "Point the camera at the expiry date on any product. Prexpire reads it and reminds you before it runs out.": "Namierte fotoaparát na dátum spotreby na akomkoľvek produkte. Prexpire ho prečíta a pripomenie vám ho, kým vyprší.",
+  "Scan a product": "Naskenovať produkt",
+  "Add by hand": "Pridať ručne"
 }

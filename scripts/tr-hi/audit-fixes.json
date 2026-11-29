@@ -1,3 +1,10 @@
 {
-  "Search": "खोजें"
+  "Search": "खोजें",
+  "Scan the date": "तारीख स्कैन करें",
+  "Get a reminder": "रिमाइंडर पाएं",
+  "Use it in time": "समय पर इस्तेमाल करें",
+  "Add your first product": "अपना पहला प्रोडक्ट जोड़ें",
+  "Point the camera at the expiry date on any product. Prexpire reads it and reminds you before it runs out.": "किसी भी प्रोडक्ट की एक्सपायरी तारीख पर कैमरा रखें। Prexpire उसे पढ़कर खत्म होने से पहले याद दिलाता है।",
+  "Scan a product": "प्रोडक्ट स्कैन करें",
+  "Add by hand": "हाथ से जोड़ें"
 }

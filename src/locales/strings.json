@@ -1689,103 +1689,131 @@
  },
  {
   "text": "1 item needs attention",
-  "where": "src/screens/HomeScreen.tsx:177"
- },
- {
-  "text": "{0} items need attention",
-  "where": "src/screens/HomeScreen.tsx:177"
- },
- {
-  "text": "{0} expired",
-  "where": "src/screens/HomeScreen.tsx:179"
- },
- {
-  "text": "{0} expiring soon",
   "where": "src/screens/HomeScreen.tsx:180"
  },
  {
+  "text": "{0} items need attention",
+  "where": "src/screens/HomeScreen.tsx:180"
+ },
+ {
+  "text": "{0} expired",
+  "where": "src/screens/HomeScreen.tsx:182"
+ },
+ {
+  "text": "{0} expiring soon",
+  "where": "src/screens/HomeScreen.tsx:183"
+ },
+ {
   "text": "All caught up",
-  "where": "src/screens/HomeScreen.tsx:189"
+  "where": "src/screens/HomeScreen.tsx:192"
  },
  {
   "text": "Nothing to watch yet",
-  "where": "src/screens/HomeScreen.tsx:190"
+  "where": "src/screens/HomeScreen.tsx:193"
  },
  {
   "text": "Nothing needs attention  •  {0} tracked",
-  "where": "src/screens/HomeScreen.tsx:190"
+  "where": "src/screens/HomeScreen.tsx:193"
  },
  {
   "text": "Your categories",
-  "where": "src/screens/HomeScreen.tsx:202"
+  "where": "src/screens/HomeScreen.tsx:205"
  },
  {
   "text": "Show less",
-  "where": "src/screens/HomeScreen.tsx:203"
+  "where": "src/screens/HomeScreen.tsx:206"
  },
  {
   "text": "View all",
-  "where": "src/screens/HomeScreen.tsx:203"
+  "where": "src/screens/HomeScreen.tsx:206"
  },
  {
   "text": "Show fewer categories",
-  "where": "src/screens/HomeScreen.tsx:204"
+  "where": "src/screens/HomeScreen.tsx:207"
  },
  {
   "text": "Show all {0} categories",
-  "where": "src/screens/HomeScreen.tsx:204"
+  "where": "src/screens/HomeScreen.tsx:207"
  },
  {
   "text": "No categories yet",
-  "where": "src/screens/HomeScreen.tsx:217"
+  "where": "src/screens/HomeScreen.tsx:220"
  },
  {
   "text": "Create your first folder to organise what you track.",
-  "where": "src/screens/HomeScreen.tsx:218"
+  "where": "src/screens/HomeScreen.tsx:221"
  },
  {
   "text": "Coming up next",
-  "where": "src/screens/HomeScreen.tsx:260"
+  "where": "src/screens/HomeScreen.tsx:263"
  },
  {
   "text": "Nothing here yet",
-  "where": "src/screens/HomeScreen.tsx:273"
+  "where": "src/screens/HomeScreen.tsx:276"
  },
  {
   "text": "Scan a label or add a product by hand to start tracking.",
-  "where": "src/screens/HomeScreen.tsx:274"
+  "where": "src/screens/HomeScreen.tsx:277"
+ },
+ {
+  "text": "Scan the date",
+  "where": "src/screens/HomeScreen.tsx:343"
+ },
+ {
+  "text": "Get a reminder",
+  "where": "src/screens/HomeScreen.tsx:344"
+ },
+ {
+  "text": "Use it in time",
+  "where": "src/screens/HomeScreen.tsx:345"
+ },
+ {
+  "text": "Add your first product",
+  "where": "src/screens/HomeScreen.tsx:351"
+ },
+ {
+  "text": "Point the camera at the expiry date on any product. Prexpire reads it and reminds you before it runs out.",
+  "where": "src/screens/HomeScreen.tsx:353"
+ },
+ {
+  "text": "Scan a product",
+  "where": "src/screens/HomeScreen.tsx:366"
+ },
+ {
+  "text": "Add by hand",
+  "where": "src/screens/HomeScreen.tsx:370"
  },
  {
   "text": "{0} expiring",
-  "where": "src/screens/HomeScreen.tsx:333"
+  "where": "src/screens/HomeScreen.tsx:379"
  },
  {
   "text": "Back up your {0} items",
-  "where": "src/screens/HomeScreen.tsx:389"
+  "where": "src/screens/HomeScreen.tsx:435"
  },
  {
   "text": "Back up your",
-  "where": "src/screens/HomeScreen.tsx:394"
+  "where": "src/screens/HomeScreen.tsx:440"
  },
  {
   "text": "items",
-  "where": "src/screens/HomeScreen.tsx:394"
+  "where": "src/screens/HomeScreen.tsx:440"
  },
  {
   "text": "They're only on this phone. A free account keeps them safe.",
-  "where": "src/screens/HomeScreen.tsx:395"
+  "where": "src/screens/HomeScreen.tsx:441"
  },
  {
   "text": "Hide this",
-  "where": "src/screens/HomeScreen.tsx:397"
+  "where": "src/screens/HomeScreen.tsx:443"
  },
  {
   "text": "Keep your items safe",
-  "where": "src/screens/HomeScreen.tsx:408"
+  "where": "src/screens/HomeScreen.tsx:454"
  },
  {
   "text": "Your {0} items live only on this phone. Create a free account and a lost, broken or new phone never loses them.",
-  "where": "src/screens/HomeScreen.tsx:408"
+  "where": "src/screens/HomeScreen.tsx:454"
  },
  {
   "text": "Recent",
