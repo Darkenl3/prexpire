@@ -944,5 +944,6 @@ const table: Record<string, string> = {
   "Month and year": "เดือนและปี",
   "Saved as the last day of that month.": "บันทึกเป็นวันสุดท้ายของเดือน",
   "Turn the wheels to the date printed on the pack.": "หมุนวงล้อไปที่วันที่บนบรรจุภัณฑ์",
+  "Type the date": "พิมพ์วันที่",
 };
 export default table;

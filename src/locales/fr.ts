@@ -944,5 +944,6 @@ const table: Record<string, string> = {
   "Month and year": "Mois et année",
   "Saved as the last day of that month.": "Enregistré comme dernier jour du mois.",
   "Turn the wheels to the date printed on the pack.": "Tournez les roues jusqu’à la date imprimée sur l’emballage.",
+  "Type the date": "Saisir la date",
 };
 export default table;

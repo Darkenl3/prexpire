@@ -944,5 +944,6 @@ const table: Record<string, string> = {
   "Month and year": "Hónap és év",
   "Saved as the last day of that month.": "A hónap utolsó napjaként mentjük.",
   "Turn the wheels to the date printed on the pack.": "Forgasd a görgőket a csomagoláson lévő dátumra.",
+  "Type the date": "Írd be a dátumot",
 };
 export default table;

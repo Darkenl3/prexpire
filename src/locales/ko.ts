@@ -944,5 +944,6 @@ const table: Record<string, string> = {
   "Month and year": "월과 연도",
   "Saved as the last day of that month.": "그 달의 마지막 날로 저장돼요.",
   "Turn the wheels to the date printed on the pack.": "휠을 돌려 포장에 인쇄된 날짜에 맞추세요.",
+  "Type the date": "날짜 입력",
 };
 export default table;

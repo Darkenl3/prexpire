@@ -20,11 +20,12 @@ import { AuthProvider } from './src/auth';
 import { planReminders, wasteRisk } from './src/reminderPlan';
 import { nativeReminders, notificationStatus, requestNotificationPermission, scheduleReminders } from './src/platform/notifications';
 import { SyncProvider } from './src/sync';
-import { ProProvider, useMonthlyAdds, usePro, useProLimits } from './src/pro';
+import { ProProvider, takeWelcomeOffer, useMonthlyAdds, usePro, useProLimits } from './src/pro';
 import { Paywall } from './src/components/Paywall';
 import { UpdateNotice, checkForUpdate, maybeAskForRating, noteAppUsed } from './src/appStore';
 import { ShoppingProvider } from './src/shopping';
 import { LIGHT, ThemeProvider, useTheme } from './src/theme';
+import { noteScan } from './src/scanCounts';
 import { needingAttention, dayOrderForFormat, warningFor } from './src/preferences';
 import { buildWidgetReport } from './src/widgetReport';
 import { useLayout } from './src/layout';
@@ -164,8 +165,20 @@ function Shell() {
   }, [itemsLocked]);
   const [route, setRoute] = useState<Route>(routeFromHash);
   const [lastTab, setLastTab] = useState<TabId>(route.tab === 'scan' ? 'home' : route.tab);
-  // No Pro offer on its own: the paywall appears only when the free plan's
-  // limit is reached (or from Settings), when it actually means something.
+  // The Pro offer, once ever, at the end of onboarding (soft: it closes). A
+  // person who skips the try-it step sees it right away; one who scans sees it
+  // after their first product is saved, once the app has shown what it does.
+  // After that the paywall only appears at the free limit or from Settings.
+  const offerAfterFirstItem = useRef(false);
+  const offerOnce = useCallback(() => {
+    takeWelcomeOffer().then((offer) => offer && setTimeout(() => openPaywall('welcome'), 350));
+  }, [openPaywall]);
+  useEffect(() => {
+    if (!offerAfterFirstItem.current || items.length === 0 || route.tab === 'scan' || paywall) return;
+    offerAfterFirstItem.current = false;
+    const t = setTimeout(offerOnce, 900);
+    return () => clearTimeout(t);
+  }, [items.length, route.tab, paywall, offerOnce]);
   const [notice, setNotice] = useState<string | null>(null);
   // A detection handed in by a native wrapper (see docs/native-shell.md).
   const [nativeScan, setNativeScan] = useState<Detection | null>(null);
@@ -354,6 +367,7 @@ function Shell() {
       const wanted = typeof detail.category === 'string' && detail.category ? (detail.category as CategoryId) : null;
       const category = wanted && categoryIds.includes(wanted) ? wanted : fallbackCategory;
       handled.add(requestId);
+      noteScan('saved');
       addItem({ name, category, expiresOn: dateIso, datePrecision, source: 'scan', ...(barcode ? { barcode } : {}), ...(image ? { image } : {}) })
         .then((item) => {
           savedFromShell(item);
@@ -412,6 +426,7 @@ function Shell() {
       if (to === 'paywall' || to.startsWith('paywall:')) return openPaywall(to === 'paywall:limit' ? 'limit' : 'settings');
       if ((to === 'scan' || to === 'manual') && itemsLocked) return openPaywall('limit');
       if (to === 'scan') {
+        noteScan('started');
         // Inside a native WebView shell (docs/native-shell.md) let the shell scan with its
         // native camera + OCR (Apple Vision / ML Kit). The shell hands the reading back
         // via the 'prexpire:native-scan' event; outside a shell this is a no-op.
@@ -546,9 +561,12 @@ function Shell() {
     return (
       <TryItScreen
         onScan={() => {
+          offerAfterFirstItem.current = true;
           void finishWelcome().then(() => onNavigate('scan'));
         }}
-        onSkip={() => void finishWelcome()}
+        onSkip={() => {
+          void finishWelcome().then(offerOnce);
+        }}
       />
     );
 

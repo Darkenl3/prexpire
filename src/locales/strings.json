@@ -1,19 +1,19 @@
 [
  {
   "text": "{0} added · expires {1}",
-  "where": "App.tsx:312"
+  "where": "App.tsx:325"
  },
  {
   "text": "The product needs a name.",
-  "where": "App.tsx:352"
+  "where": "App.tsx:365"
  },
  {
   "text": "The expiry date could not be read.",
-  "where": "App.tsx:353"
+  "where": "App.tsx:366"
  },
  {
   "text": "Couldn't save the item. Please try again.",
-  "where": "App.tsx:364"
+  "where": "App.tsx:378"
  },
  {
   "text": "Update available",
@@ -3773,6 +3773,10 @@
  },
  {
   "text": "Turn the wheels to the date printed on the pack.",
+  "where": "shell"
+ },
+ {
+  "text": "Type the date",
   "where": "shell"
  }
 ]

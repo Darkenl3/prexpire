@@ -944,5 +944,6 @@ const table: Record<string, string> = {
   "Month and year": "Μήνας και έτος",
   "Saved as the last day of that month.": "Αποθηκεύεται ως η τελευταία μέρα του μήνα.",
   "Turn the wheels to the date printed on the pack.": "Γύρνα τους τροχούς στην ημερομηνία που είναι τυπωμένη στη συσκευασία.",
+  "Type the date": "Πληκτρολόγησε την ημερομηνία",
 };
 export default table;

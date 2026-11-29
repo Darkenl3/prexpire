@@ -944,5 +944,6 @@ const table: Record<string, string> = {
   "Month and year": "年和月",
   "Saved as the last day of that month.": "将保存为该月最后一天。",
   "Turn the wheels to the date printed on the pack.": "转动滚轮，对准包装上印的日期。",
+  "Type the date": "输入日期",
 };
 export default table;
