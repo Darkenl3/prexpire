@@ -16,7 +16,7 @@ import { ExpiryAlertLayer } from './src/components/ExpiryAlert';
 import { CategoriesProvider, presetIcon, readCustomCategories, useCategories } from './src/categories';
 import { CATEGORY_IDS, ItemsProvider, useItems, type CategoryId, type Item } from './src/items';
 import { SettingsProvider, useSettings } from './src/settings';
-import { AuthProvider, useAuth } from './src/auth';
+import { AuthProvider } from './src/auth';
 import { planReminders, wasteRisk } from './src/reminderPlan';
 import { nativeReminders, notificationStatus, requestNotificationPermission, scheduleReminders } from './src/platform/notifications';
 import { SyncProvider } from './src/sync';
@@ -51,6 +51,8 @@ if (WEB && typeof document !== 'undefined') {
 // Set once the get-started screen has been answered (or skipped because the
 // person already had items), so it shows on a fresh install only.
 const WELCOME_KEY = 'prexpire.welcomed.v1';
+// Items added before the one-time Pro offer appears.
+const WELCOME_OFFER_AT = 3;
 
 // On the web the open tab is kept in the address (#settings), so a refresh stays on it.
 // The Shopping List is a VIEW of the Lists tab (#items/shopping), and the
@@ -116,9 +118,6 @@ function Shell() {
   // items is an existing user: marked done without ever seeing it.
   const [welcome, setWelcome] = useState<'unknown' | 'show' | 'done'>('unknown');
   const [welcomeSignIn, setWelcomeSignIn] = useState(false);
-  // After setup (and its Pro offer), an invitation to keep the items safe in
-  // a free account: without one they live only on this phone.
-  const [askSignup, setAskSignup] = useState(false);
   useEffect(() => {
     if (!itemsReady || welcome !== 'unknown') return;
     let cancelled = false;
@@ -137,9 +136,6 @@ function Shell() {
   }, [itemsReady, items.length, welcome]);
   const { ids: categoryIds, all: allCategories, custom: customCategories, lookOf } = useCategories();
   const { openPaywall, paywall } = usePro();
-  const { session } = useAuth();
-  const signedInRef = useRef(!!session);
-  signedInRef.current = !!session;
   const addedThisMonth = useMonthlyAdds();
   const { itemsLocked } = useProLimits(addedThisMonth, customCategories.length);
   const finishWelcome = useCallback(() => {
@@ -156,19 +152,11 @@ function Shell() {
         await new Promise((r) => setTimeout(r, 400));
         await requestNotificationPermission();
       }
-      // 2. The Pro offer, once. 3. Then (closed, or no offer) the account
-      //    invitation.
-      const offer = await takeWelcomeOffer();
-      if (offer) setTimeout(() => openPaywall('welcome'), 350);
-      else if (!signedInRef.current) setTimeout(() => setAskSignup(true), 500);
+      // Nothing else at setup: the Pro offer waits until they have a few
+      // items (below), and the account invitation is the quiet "Back up your
+      // items" card on Home, once there is something to back up.
     })();
-  }, [openPaywall]);
-  // The setup offer closed (bought or skipped): next, the account invitation.
-  const lastPaywall = useRef(paywall);
-  useEffect(() => {
-    if (lastPaywall.current === 'welcome' && !paywall && !signedInRef.current) setTimeout(() => setAskSignup(true), 450);
-    lastPaywall.current = paywall;
-  }, [paywall]);
+  }, []);
   // The free plan is full: the shell's scan button opens the offer instead.
   useEffect(() => {
     const shell = WEB && typeof window !== 'undefined' ? (window as { ReactNativeWebView?: { postMessage?: (data: string) => void } }).ReactNativeWebView : undefined;
@@ -178,6 +166,22 @@ function Shell() {
   }, [itemsLocked]);
   const [route, setRoute] = useState<Route>(routeFromHash);
   const [lastTab, setLastTab] = useState<TabId>(route.tab === 'scan' ? 'home' : route.tab);
+  // The Pro offer, once ever, after they've added a few items and seen the
+  // app work - not before they've tried it. Never over the scanner or another
+  // offer; it waits for them to come back to a tab.
+  useEffect(() => {
+    if (welcome !== 'done' || items.length < WELCOME_OFFER_AT || route.tab === 'scan' || paywall) return;
+    let cancelled = false;
+    const t = setTimeout(() => {
+      takeWelcomeOffer().then((offer) => {
+        if (offer && !cancelled) openPaywall('welcome');
+      });
+    }, 900);
+    return () => {
+      cancelled = true;
+      clearTimeout(t);
+    };
+  }, [welcome, items.length >= WELCOME_OFFER_AT, route.tab, paywall]); // eslint-disable-line react-hooks/exhaustive-deps
   const [notice, setNotice] = useState<string | null>(null);
   // A detection handed in by a native wrapper (see docs/native-shell.md).
   const [nativeScan, setNativeScan] = useState<Detection | null>(null);
@@ -596,15 +600,10 @@ function Shell() {
           onScan={() => onNavigate('scan')}
         />
       )}
-      <SignInSheet visible={askSignup && !session} onClose={() => setAskSignup(false)} onSignedIn={() => setAskSignup(false)} initialMode="signup" intro={KEEP_SAFE} />
     </>
   );
 }
 
-const KEEP_SAFE = {
-  title: tr("Keep your items safe"),
-  text: tr("Without an account, your items live only on this phone. Create a free account and a lost, broken or new phone never loses them."),
-};
 
 // Themed chrome: the page background and the status-bar style follow the theme.
 function ThemedApp() {

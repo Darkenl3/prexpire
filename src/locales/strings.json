@@ -1,27 +1,19 @@
 [
  {
   "text": "{0} added · expires {1}",
-  "where": "App.tsx:324"
+  "where": "App.tsx:329"
  },
  {
   "text": "The product needs a name.",
-  "where": "App.tsx:364"
+  "where": "App.tsx:369"
  },
  {
   "text": "The expiry date could not be read.",
-  "where": "App.tsx:365"
+  "where": "App.tsx:370"
  },
  {
   "text": "Couldn't save the item. Please try again.",
-  "where": "App.tsx:376"
- },
- {
-  "text": "Keep your items safe",
-  "where": "App.tsx:605"
- },
- {
-  "text": "Without an account, your items live only on this phone. Create a free account and a lost, broken or new phone never loses them.",
-  "where": "App.tsx:606"
+  "where": "App.tsx:381"
  },
  {
   "text": "Update available",
@@ -1790,6 +1782,10 @@
  {
   "text": "Hide this",
   "where": "src/screens/HomeScreen.tsx:397"
+ },
+ {
+  "text": "Keep your items safe",
+  "where": "src/screens/HomeScreen.tsx:408"
  },
  {
   "text": "Your {0} items live only on this phone. Create a free account and a lost, broken or new phone never loses them.",
