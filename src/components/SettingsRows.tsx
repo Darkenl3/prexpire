@@ -68,17 +68,13 @@ export function SettingsCard({ children, danger = false }: { children: ReactNode
   );
 }
 
-// A crisp outline icon in a quiet rounded-square tile. Every row shares one
-// neutral tile so the list reads calm; only red keeps its colour, because it
-// means something (deleting, expired). The category tiles on Home carry the
-// app's colour.
+// A crisp outline icon in its softly coloured rounded-square tile, like
+// iOS Settings: the colour helps find a row at a glance.
 export function IconTile({ icon, accent, size = 52 }: { icon: IconName; accent: Accent; size?: number }) {
   const c = useTheme();
   const s = useStyles();
-  const light = c === LIGHT;
-  const meaningful = accent === 'red';
-  const hex = meaningful ? accents[accent] : c.textSub;
-  const bg = meaningful ? (light ? TILE_BG[accent] : `${accents[accent]}26`) : light ? '#EDF3F1' : 'rgba(255,255,255,0.06)';
+  const hex = accents[accent];
+  const bg = c === LIGHT ? TILE_BG[accent] : `${hex}26`;
   return (
     <View style={[s.icon, { width: size, height: size, borderRadius: Math.round(size * 0.3), backgroundColor: bg }]}>
       <Ionicons name={icon} size={Math.round(size * 0.5)} color={hex} />
