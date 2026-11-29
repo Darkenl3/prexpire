@@ -438,7 +438,7 @@ const table: Record<string, string> = {
   "Create your first folder to organise what you track.": "Luo ensimmäinen kansiosi järjestääksesi seuraamasi tuotteet.",
   "Coming up next": "Seuraavaksi",
   "Nothing here yet": "Täällä ei ole vielä mitään",
-  "Scan a label or add a product by hand to start tracking it.": "Skannaa etiketti tai lisää tuote käsin aloittaaksesi seurannan.",
+  "Scan a label or add a product by hand to start tracking.": "Skannaa etiketti tai lisää tuote käsin aloittaaksesi seurannan.",
   "{0} expiring": "{0} vanhenee",
   "Back up your {0} items": "Varmuuskopioi {0} tuotettasi",
   "Back up your": "Varmuuskopioi",

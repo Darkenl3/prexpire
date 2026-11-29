@@ -271,7 +271,7 @@ export function HomeScreen({ onNavigate, badge, notice, onNoticeDone }: HomeProp
         {upcoming.length === 0 && (
           <View style={c.empty}>
             <Text style={c.emptyTitle}>{tr("Nothing here yet")}</Text>
-            <Text style={c.emptyText}>{tr("Scan a label or add a product by hand to start tracking it.")}</Text>
+            <Text style={c.emptyText}>{tr("Scan a label or add a product by hand to start tracking.")}</Text>
             <AddActions onScan={() => go('scan')} onManual={() => go('manual')} />
           </View>
         )}

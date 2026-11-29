@@ -438,7 +438,7 @@ const table: Record<string, string> = {
   "Create your first folder to organise what you track.": "创建第一个文件夹，整理你追踪的物品。",
   "Coming up next": "即将到期",
   "Nothing here yet": "这里还没有内容",
-  "Scan a label or add a product by hand to start tracking it.": "扫描标签或手动添加商品，开始追踪。",
+  "Scan a label or add a product by hand to start tracking.": "扫描标签或手动添加商品，开始追踪。",
   "{0} expiring": "{0} 件将过期",
   "Back up your {0} items": "备份你的 {0} 件物品",
   "Back up your": "备份你的",

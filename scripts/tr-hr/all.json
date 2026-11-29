@@ -437,7 +437,6 @@
   "Create your first folder to organise what you track.": "Napravi prvu mapu i organiziraj što pratiš.",
   "Coming up next": "Što slijedi",
   "Nothing here yet": "Ovdje još nema ničega",
-  "Scan a label or add a product by hand to start tracking it.": "Skeniraj etiketu ili ručno dodaj proizvod i počni ga pratiti.",
   "{0} expiring": "{0} ističe",
   "Back up your {0} items": "Spremi kopiju svojih {0} stavki",
   "Back up your": "Spremi kopiju svojih",
@@ -923,5 +922,6 @@
   "Data & storage": "Podaci i pohrana",
   "Scanning line animation": "Animacija linije skeniranja",
   "Moved to purchased": "Premješteno u Kupljeno",
-  "All caught up": "Sve riješeno"
+  "All caught up": "Sve riješeno",
+  "Scan a label or add a product by hand to start tracking.": "Skeniraj etiketu ili ručno dodaj proizvod i počni ga pratiti."
 }

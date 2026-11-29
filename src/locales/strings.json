@@ -1752,7 +1752,7 @@
   "where": "src/screens/HomeScreen.tsx:273"
  },
  {
-  "text": "Scan a label or add a product by hand to start tracking it.",
+  "text": "Scan a label or add a product by hand to start tracking.",
   "where": "src/screens/HomeScreen.tsx:274"
  },
  {
@@ -1793,91 +1793,91 @@
  },
  {
   "text": "Add an item to your Shopping List",
-  "where": "src/screens/ItemsScreen.tsx:84"
+  "where": "src/screens/ItemsScreen.tsx:86"
  },
  {
   "text": "Add an item",
-  "where": "src/screens/ItemsScreen.tsx:84"
+  "where": "src/screens/ItemsScreen.tsx:86"
  },
  {
   "text": "Shopping list",
-  "where": "src/screens/ItemsScreen.tsx:95"
+  "where": "src/screens/ItemsScreen.tsx:97"
  },
  {
   "text": "Items",
-  "where": "src/screens/ItemsScreen.tsx:95"
+  "where": "src/screens/ItemsScreen.tsx:97"
  },
  {
   "text": "Lists view",
-  "where": "src/screens/ItemsScreen.tsx:110"
+  "where": "src/screens/ItemsScreen.tsx:113"
  },
  {
   "text": "Tracked items",
-  "where": "src/screens/ItemsScreen.tsx:117"
+  "where": "src/screens/ItemsScreen.tsx:120"
  },
  {
   "text": "Filter and sort. Category: {0}. Sort by {1}.",
-  "where": "src/screens/ItemsScreen.tsx:154"
+  "where": "src/screens/ItemsScreen.tsx:157"
  },
  {
   "text": "Filter",
-  "where": "src/screens/ItemsScreen.tsx:158"
+  "where": "src/screens/ItemsScreen.tsx:161"
  },
  {
   "text": "expired",
-  "where": "src/screens/ItemsScreen.tsx:173"
+  "where": "src/screens/ItemsScreen.tsx:177"
  },
  {
   "text": "1 expired item is hidden",
-  "where": "src/screens/ItemsScreen.tsx:179"
+  "where": "src/screens/ItemsScreen.tsx:184"
  },
  {
   "text": "{0} expired items are hidden",
-  "where": "src/screens/ItemsScreen.tsx:179"
+  "where": "src/screens/ItemsScreen.tsx:184"
  },
  {
   "text": ". You can show them again in Settings.",
-  "where": "src/screens/ItemsScreen.tsx:179"
+  "where": "src/screens/ItemsScreen.tsx:184"
  },
  {
   "text": "No matches",
-  "where": "src/screens/ItemsScreen.tsx:196"
+  "where": "src/screens/ItemsScreen.tsx:201"
  },
  {
   "text": "Nothing you track is called “",
-  "where": "src/screens/ItemsScreen.tsx:197"
+  "where": "src/screens/ItemsScreen.tsx:202"
  },
  {
   "text": "Nothing here",
-  "where": "src/screens/ItemsScreen.tsx:205"
+  "where": "src/screens/ItemsScreen.tsx:210"
  },
  {
   "text": "No items yet",
-  "where": "src/screens/ItemsScreen.tsx:205"
+  "where": "src/screens/ItemsScreen.tsx:210"
  },
  {
   "text": "Scan a label or add a product by hand.",
-  "where": "src/screens/ItemsScreen.tsx:206"
+  "where": "src/screens/ItemsScreen.tsx:211"
  },
  {
   "text": "Filter & sort",
-  "where": "src/screens/ItemsScreen.tsx:292"
+  "where": "src/screens/ItemsScreen.tsx:297"
  },
  {
   "text": "Filter and sort",
-  "where": "src/screens/ItemsScreen.tsx:292"
+  "where": "src/screens/ItemsScreen.tsx:297"
  },
  {
   "text": "All categories",
-  "where": "src/screens/ItemsScreen.tsx:300"
- },
- {
-  "text": "Sort by",
   "where": "src/screens/ItemsScreen.tsx:305"
  },
  {
+  "text": "Sort by",
+  "where": "src/screens/ItemsScreen.tsx:310"
+ },
+ {
   "text": "Sort order",
-  "where": "src/screens/ItemsScreen.tsx:306"
+  "where": "src/screens/ItemsScreen.tsx:311"
  },
  {
   "text": "Soonest first",

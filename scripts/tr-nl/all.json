@@ -437,7 +437,6 @@
   "Create your first folder to organise what you track.": "Maak je eerste map om te ordenen wat je bijhoudt.",
   "Coming up next": "Binnenkort",
   "Nothing here yet": "Hier staat nog niets",
-  "Scan a label or add a product by hand to start tracking it.": "Scan een etiket of voeg een product met de hand toe om het bij te houden.",
   "{0} expiring": "{0} verlopen",
   "Back up your {0} items": "Maak een back-up van je {0} producten",
   "Back up your": "Maak een back-up van je",
@@ -923,5 +922,6 @@
   "Data & storage": "Gegevens en opslag",
   "Scanning line animation": "Animatie van de scanlijn",
   "Moved to purchased": "Verplaatst naar Gekocht",
-  "All caught up": "Alles bijgewerkt"
+  "All caught up": "Alles bijgewerkt",
+  "Scan a label or add a product by hand to start tracking.": "Scan een etiket of voeg een product met de hand toe om het bij te houden."
 }
