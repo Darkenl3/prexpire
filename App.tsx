@@ -622,8 +622,18 @@ function Shell() {
       <TryItScreen
         onScan={() => {
           offerAfterFirstItem.current = true;
-          void finishWelcome(false);
-          onNavigate('scan');
+          // Notifications first, asked right here on the try-it screen (the
+          // app doesn't jump to Home underneath), then straight to the camera.
+          void (async () => {
+            if (nativeReminders() && notificationStatus() === 'default') {
+              try {
+                localStorage.setItem('prexpire.notifAsked.v1', '1');
+              } catch {}
+              await requestNotificationPermission();
+            }
+            void finishWelcome(false);
+            onNavigate('scan');
+          })();
         }}
         onSkip={() => {
           void finishWelcome().then(offerOnce);
