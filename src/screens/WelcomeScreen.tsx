@@ -7,6 +7,7 @@ import { PressScale } from '../components/Press';
 import { useSettings } from '../settings';
 
 import { tr } from '../i18n';
+import { AppleArt, CapsuleArt, JarArt } from '../components/Art';
 // The get-started screen: shown once, on the very first launch of a fresh
 // install, and never again. One screen, not a tour — the app works without an
 // account, so it leads straight to the first scan.
@@ -146,6 +147,74 @@ export default function WelcomeScreen({ onStart, onSignIn }: Props) {
   );
 }
 
+// The second onboarding step: do the real thing once. One product, scanned
+// now, is what makes the app make sense; a quiet "Skip for now" never blocks.
+// The three steps are a true sequence (scan, get reminded, use it in time),
+// so they are numbered and joined by a line.
+export function TryItScreen({ onScan, onSkip }: { onScan: () => void; onSkip: () => void }) {
+  const insets = useSafeAreaInsets();
+  const { width, height } = useWindowDimensions();
+  const compact = height < 700;
+  const column = Math.min(width - 48, 420);
+  const steps = [
+    { title: tr("Scan the date"), text: tr("Point the camera at the expiry date. Prexpire reads it for you.") },
+    { title: tr("Get a reminder"), text: tr("A few days before it runs out, you get a notification.") },
+    { title: tr("Use it in time"), text: tr("Eat it, use it or put it on the shopping list.") },
+  ];
+  return (
+    <View style={s.root}>
+      <LinearGradient colors={['#0D271C', '#081A13']} style={StyleSheet.absoluteFill} />
+      <View style={[s.inner, { paddingTop: insets.top + (compact ? 24 : 48), paddingBottom: Math.max(insets.bottom, 16) + 12, width: column }]}>
+        <View>
+          {/* The one bright moment: the app's own category art, fanned. */}
+          <View style={s.tryArt} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+            <View style={{ transform: [{ rotate: '-12deg' }, { translateY: 8 }] }}>
+              <CapsuleArt size={compact ? 52 : 64} />
+            </View>
+            <View style={{ zIndex: 1 }}>
+              <AppleArt size={compact ? 68 : 84} />
+            </View>
+            <View style={{ transform: [{ rotate: '12deg' }, { translateY: 8 }] }}>
+              <JarArt size={compact ? 52 : 64} />
+            </View>
+          </View>
+          <Text style={[s.tryTitle, compact && { fontSize: 30, lineHeight: 34 }]} accessibilityRole="header">
+            {tr("Try it with one product")}
+          </Text>
+          <Text style={[s.lede, { marginTop: 12 }]}>{tr("Grab anything with a date on it, like milk or medicine.")}</Text>
+        </View>
+
+        <View>
+          {steps.map((st, i) => (
+            <View key={st.title} style={s.tryStep}>
+              <View style={s.tryRail}>
+                <View style={s.tryNum}>
+                  <Text style={s.tryNumText}>{i + 1}</Text>
+                </View>
+                {i < steps.length - 1 && <View style={s.tryLine} />}
+              </View>
+              <View style={[s.tryBody, i === steps.length - 1 && { paddingBottom: 0 }]}>
+                <Text style={s.tryStepTitle}>{st.title}</Text>
+                <Text style={s.tryStepText}>{st.text}</Text>
+              </View>
+            </View>
+          ))}
+        </View>
+
+        <View style={{ gap: 10 }}>
+          <PressScale onPress={onScan} scaleTo={0.97} accessibilityRole="button" accessibilityLabel={tr("Scan a product")} style={s.primary}>
+            <Ionicons name="scan-outline" size={20} color="#08130F" />
+            <Text style={s.primaryText}>{tr("Scan a product")}</Text>
+          </PressScale>
+          <PressScale onPress={onSkip} scaleTo={0.97} accessibilityRole="button" accessibilityLabel={tr("Skip for now")} style={s.link}>
+            <Text style={s.linkText}>{tr("Skip for now")}</Text>
+          </PressScale>
+        </View>
+      </View>
+    </View>
+  );
+}
+
 // One card of the countdown. When its frame changes, the old state and the
 // new one are both on screen for a moment: the old value rolls up and out
 // while the new one rolls up into place (like a counter), and the label and
@@ -248,4 +317,14 @@ const s = StyleSheet.create({
   link: { minHeight: 44, alignItems: 'center', justifyContent: 'center' },
   linkText: { color: INK_MUTED, fontSize: 14.5 },
   note: { color: 'rgba(237,243,238,0.5)', fontSize: 13, textAlign: 'center', marginTop: 4 },
+  tryArt: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'flex-start', gap: 4, marginBottom: 28 },
+  tryTitle: { color: INK, fontSize: 36, lineHeight: 40, fontWeight: '600', letterSpacing: -1 },
+  tryStep: { flexDirection: 'row', gap: 16 },
+  tryRail: { alignItems: 'center', width: 32 },
+  tryNum: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(166,223,107,0.16)' },
+  tryNumText: { color: LIME, fontSize: 15, fontWeight: '600', fontVariant: ['tabular-nums'] },
+  tryLine: { flex: 1, width: 2, minHeight: 16, marginVertical: 4, borderRadius: 1, backgroundColor: 'rgba(166,223,107,0.22)' },
+  tryBody: { flex: 1, paddingBottom: 20 },
+  tryStepTitle: { color: INK, fontSize: 17, fontWeight: '600', marginTop: 4 },
+  tryStepText: { color: INK_MUTED, fontSize: 14.5, lineHeight: 20, marginTop: 4 },
 });

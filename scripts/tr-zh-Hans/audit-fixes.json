@@ -6,5 +6,11 @@
   "Add your first product": "添加你的第一个商品",
   "Point the camera at the expiry date on any product. Prexpire reads it and reminds you before it runs out.": "将相机对准任意商品的保质期。Prexpire 会读取日期，并在过期前提醒你。",
   "Scan a product": "扫描商品",
-  "Add by hand": "手动添加"
+  "Add by hand": "手动添加",
+  "Point the camera at the expiry date. Prexpire reads it for you.": "将相机对准保质期，Prexpire 会替你读取。",
+  "A few days before it runs out, you get a notification.": "到期前几天，你会收到通知。",
+  "Eat it, use it or put it on the shopping list.": "吃掉、用掉，或加入购物清单。",
+  "Try it with one product": "用一个商品试试",
+  "Grab anything with a date on it, like milk or medicine.": "拿起任何有日期的东西，比如牛奶或药品。",
+  "Skip for now": "暂时跳过"
 }

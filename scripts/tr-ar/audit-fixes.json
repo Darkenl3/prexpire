@@ -6,5 +6,11 @@
   "Add your first product": "أضف منتجك الأول",
   "Point the camera at the expiry date on any product. Prexpire reads it and reminds you before it runs out.": "وجّه الكاميرا إلى تاريخ الانتهاء على أي منتج. يقرؤه Prexpire ويذكّرك قبل انتهائه.",
   "Scan a product": "امسح منتجًا",
-  "Add by hand": "أضف يدويًا"
+  "Add by hand": "أضف يدويًا",
+  "Point the camera at the expiry date. Prexpire reads it for you.": "وجّه الكاميرا إلى تاريخ الانتهاء. يقرؤه Prexpire نيابةً عنك.",
+  "A few days before it runs out, you get a notification.": "قبل انتهائه ببضعة أيام، يصلك إشعار.",
+  "Eat it, use it or put it on the shopping list.": "تناوله أو استخدمه أو أضفه إلى قائمة التسوق.",
+  "Try it with one product": "جرّبه على منتج واحد",
+  "Grab anything with a date on it, like milk or medicine.": "أحضر أي شيء عليه تاريخ، مثل الحليب أو الدواء.",
+  "Skip for now": "تخطَّ الآن"
 }

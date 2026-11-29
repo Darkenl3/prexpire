@@ -6,5 +6,11 @@
   "Add your first product": "Dodajte svoj prvi proizvod",
   "Point the camera at the expiry date on any product. Prexpire reads it and reminds you before it runs out.": "Usmjerite kameru prema roku trajanja na bilo kojem proizvodu. Prexpire ga pročita i podsjeti vas prije isteka.",
   "Scan a product": "Skeniraj proizvod",
-  "Add by hand": "Dodaj ručno"
+  "Add by hand": "Dodaj ručno",
+  "Point the camera at the expiry date. Prexpire reads it for you.": "Usmjerite kameru prema roku trajanja. Prexpire ga pročita umjesto vas.",
+  "A few days before it runs out, you get a notification.": "Nekoliko dana prije isteka dobit ćete obavijest.",
+  "Eat it, use it or put it on the shopping list.": "Pojedite ga, iskoristite ga ili ga stavite na popis za kupnju.",
+  "Try it with one product": "Isprobajte s jednim proizvodom",
+  "Grab anything with a date on it, like milk or medicine.": "Uzmite bilo što s datumom, npr. mlijeko ili lijek.",
+  "Skip for now": "Preskoči zasad"
 }

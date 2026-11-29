@@ -6,5 +6,11 @@
   "Add your first product": "Lisää ensimmäinen tuotteesi",
   "Point the camera at the expiry date on any product. Prexpire reads it and reminds you before it runs out.": "Osoita kameralla minkä tahansa tuotteen viimeistä käyttöpäivää. Prexpire lukee sen ja muistuttaa ennen kuin se vanhenee.",
   "Scan a product": "Skannaa tuote",
-  "Add by hand": "Lisää käsin"
+  "Add by hand": "Lisää käsin",
+  "Point the camera at the expiry date. Prexpire reads it for you.": "Osoita kameralla viimeistä käyttöpäivää. Prexpire lukee sen puolestasi.",
+  "A few days before it runs out, you get a notification.": "Muutamaa päivää ennen kuin se vanhenee, saat ilmoituksen.",
+  "Eat it, use it or put it on the shopping list.": "Syö se, käytä se tai lisää se ostoslistalle.",
+  "Try it with one product": "Kokeile yhdellä tuotteella",
+  "Grab anything with a date on it, like milk or medicine.": "Ota mikä tahansa päiväyksellinen tuote, vaikka maito tai lääke.",
+  "Skip for now": "Ohita nyt"
 }

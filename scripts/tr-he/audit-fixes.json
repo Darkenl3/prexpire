@@ -6,5 +6,11 @@
   "Add your first product": "הוסיפו את המוצר הראשון",
   "Point the camera at the expiry date on any product. Prexpire reads it and reminds you before it runs out.": "כוונו את המצלמה לתאריך התפוגה של כל מוצר. Prexpire קורא אותו ומזכיר לכם לפני שהוא פג.",
   "Scan a product": "סריקת מוצר",
-  "Add by hand": "הוספה ידנית"
+  "Add by hand": "הוספה ידנית",
+  "Point the camera at the expiry date. Prexpire reads it for you.": "כוונו את המצלמה לתאריך התפוגה. Prexpire קורא אותו בשבילכם.",
+  "A few days before it runs out, you get a notification.": "כמה ימים לפני שהוא פג, תקבלו התראה.",
+  "Eat it, use it or put it on the shopping list.": "אכלו, השתמשו או הוסיפו לרשימת הקניות.",
+  "Try it with one product": "נסו עם מוצר אחד",
+  "Grab anything with a date on it, like milk or medicine.": "קחו כל דבר עם תאריך, כמו חלב או תרופה.",
+  "Skip for now": "דלגו בינתיים"
 }

@@ -6,5 +6,11 @@
   "Add your first product": "Add hozzá az első termékedet",
   "Point the camera at the expiry date on any product. Prexpire reads it and reminds you before it runs out.": "Irányítsd a kamerát bármely termék lejárati dátumára. A Prexpire leolvassa, és lejárat előtt emlékeztet.",
   "Scan a product": "Termék beolvasása",
-  "Add by hand": "Hozzáadás kézzel"
+  "Add by hand": "Hozzáadás kézzel",
+  "Point the camera at the expiry date. Prexpire reads it for you.": "Irányítsd a kamerát a lejárati dátumra. A Prexpire leolvassa helyetted.",
+  "A few days before it runs out, you get a notification.": "Pár nappal a lejárat előtt értesítést kapsz.",
+  "Eat it, use it or put it on the shopping list.": "Edd meg, használd fel, vagy tedd a bevásárlólistára.",
+  "Try it with one product": "Próbáld ki egy termékkel",
+  "Grab anything with a date on it, like milk or medicine.": "Fogj bármit, amin dátum van, például tejet vagy gyógyszert.",
+  "Skip for now": "Most kihagyom"
 }

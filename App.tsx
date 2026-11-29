@@ -8,7 +8,7 @@ import { ItemsScreen } from './src/screens/ItemsScreen';
 import { RemindersScreen } from './src/screens/RemindersScreen';
 import { ScannerScreen } from './src/screens/ScannerScreen';
 import { SettingsScreen } from './src/screens/SettingsScreen';
-import WelcomeScreen from './src/screens/WelcomeScreen';
+import WelcomeScreen, { TryItScreen } from './src/screens/WelcomeScreen';
 import { AccountDeletedSheet, DeletionPendingSheet, SignInSheet } from './src/components/SignInSheet';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { BottomNav, type TabId } from './src/components/HomeComponents';
@@ -114,7 +114,7 @@ function Shell() {
   // The get-started screen: 'show' on a fresh install, 'done' once answered,
   // 'unknown' for the moment it takes to read storage. Anyone who already has
   // items is an existing user: marked done without ever seeing it.
-  const [welcome, setWelcome] = useState<'unknown' | 'show' | 'done'>('unknown');
+  const [welcome, setWelcome] = useState<'unknown' | 'show' | 'try' | 'done'>('unknown');
   const [welcomeSignIn, setWelcomeSignIn] = useState(false);
   useEffect(() => {
     if (!itemsReady || welcome !== 'unknown') return;
@@ -139,7 +139,7 @@ function Shell() {
   const finishWelcome = useCallback(() => {
     setWelcome('done');
     AsyncStorage.setItem(WELCOME_KEY, '1').catch(() => {});
-    (async () => {
+    return (async () => {
       // 1. Reminders are the point of the app: iPhone's "Allow
       //    notifications?" comes first, right as setup ends. Its answer is
       //    awaited, so nothing opens underneath it.
@@ -510,7 +510,7 @@ function Shell() {
       // status bar to light text (the screen is dark green in both themes).
       // The Pro paywall does the same: it's full screen and dark in both
       // themes, so the shell's tab bar steps aside (any app build).
-      shell.postMessage(JSON.stringify({ type: 'route', tab: welcome === 'show' || paywall ? 'scan' : route.tab }));
+      shell.postMessage(JSON.stringify({ type: 'route', tab: welcome === 'show' || welcome === 'try' || paywall ? 'scan' : route.tab }));
     } catch {
       // The shell went away; navigation still works locally.
     }
@@ -522,7 +522,7 @@ function Shell() {
   if (welcome === 'show')
     return (
       <>
-        <WelcomeScreen onStart={finishWelcome} onSignIn={() => setWelcomeSignIn(true)} />
+        <WelcomeScreen onStart={() => setWelcome('try')} onSignIn={() => setWelcomeSignIn(true)} />
         {/* Sign-in opens ON the get-started screen: backing out (or cancelling
             Apple/Google) returns here; only a finished sign-in goes in. */}
         <SignInSheet
@@ -534,6 +534,19 @@ function Shell() {
           }}
         />
       </>
+    );
+
+  // The second onboarding step: scan one real product now, or skip. The
+  // notifications question comes first either way (finishWelcome), then the
+  // scanner opens.
+  if (welcome === 'try')
+    return (
+      <TryItScreen
+        onScan={() => {
+          void finishWelcome().then(() => onNavigate('scan'));
+        }}
+        onSkip={() => void finishWelcome()}
+      />
     );
 
   // The scanner replaces the tabs (and the bottom nav) while open, so the camera

@@ -6,5 +6,11 @@
   "Add your first product": "เพิ่มสินค้าชิ้นแรก",
   "Point the camera at the expiry date on any product. Prexpire reads it and reminds you before it runs out.": "หันกล้องไปที่วันหมดอายุบนสินค้าใดก็ได้ Prexpire จะอ่านและเตือนคุณก่อนหมดอายุ",
   "Scan a product": "สแกนสินค้า",
-  "Add by hand": "เพิ่มเอง"
+  "Add by hand": "เพิ่มเอง",
+  "Point the camera at the expiry date. Prexpire reads it for you.": "หันกล้องไปที่วันหมดอายุ Prexpire จะอ่านให้คุณ",
+  "A few days before it runs out, you get a notification.": "ไม่กี่วันก่อนหมดอายุ คุณจะได้รับการแจ้งเตือน",
+  "Eat it, use it or put it on the shopping list.": "กิน ใช้ หรือเพิ่มลงในรายการซื้อของ",
+  "Try it with one product": "ลองกับสินค้าหนึ่งชิ้น",
+  "Grab anything with a date on it, like milk or medicine.": "หยิบอะไรก็ได้ที่มีวันที่ เช่น นมหรือยา",
+  "Skip for now": "ข้ามไปก่อน"
 }

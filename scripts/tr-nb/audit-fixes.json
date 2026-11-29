@@ -6,5 +6,11 @@
   "Add your first product": "Legg til ditt første produkt",
   "Point the camera at the expiry date on any product. Prexpire reads it and reminds you before it runs out.": "Pek kameraet mot utløpsdatoen på et hvilket som helst produkt. Prexpire leser den og minner deg på det før den går ut.",
   "Scan a product": "Skann et produkt",
-  "Add by hand": "Legg til manuelt"
+  "Add by hand": "Legg til manuelt",
+  "Point the camera at the expiry date. Prexpire reads it for you.": "Pek kameraet mot utløpsdatoen. Prexpire leser den for deg.",
+  "A few days before it runs out, you get a notification.": "Noen dager før den går ut, får du et varsel.",
+  "Eat it, use it or put it on the shopping list.": "Spis det, bruk det eller sett det på handlelisten.",
+  "Try it with one product": "Prøv med ett produkt",
+  "Grab anything with a date on it, like milk or medicine.": "Ta noe med dato på, for eksempel melk eller medisin.",
+  "Skip for now": "Hopp over nå"
 }

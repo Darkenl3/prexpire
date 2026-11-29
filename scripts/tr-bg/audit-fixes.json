@@ -6,5 +6,11 @@
   "Add your first product": "Добави първия си продукт",
   "Point the camera at the expiry date on any product. Prexpire reads it and reminds you before it runs out.": "Насочи камерата към срока на годност на който и да е продукт. Prexpire го прочита и ти напомня преди да изтече.",
   "Scan a product": "Сканирай продукт",
-  "Add by hand": "Добави ръчно"
+  "Add by hand": "Добави ръчно",
+  "Point the camera at the expiry date. Prexpire reads it for you.": "Насочи камерата към срока на годност. Prexpire го прочита вместо теб.",
+  "A few days before it runs out, you get a notification.": "Няколко дни преди да изтече, получаваш известие.",
+  "Eat it, use it or put it on the shopping list.": "Изяж го, използвай го или го добави в списъка за пазаруване.",
+  "Try it with one product": "Пробвай с един продукт",
+  "Grab anything with a date on it, like milk or medicine.": "Вземи нещо с дата, например мляко или лекарство.",
+  "Skip for now": "Пропусни засега"
 }

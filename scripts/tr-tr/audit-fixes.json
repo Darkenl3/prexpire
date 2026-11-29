@@ -6,5 +6,11 @@
   "Add your first product": "İlk ürününü ekle",
   "Point the camera at the expiry date on any product. Prexpire reads it and reminds you before it runs out.": "Kamerayı herhangi bir ürünün son kullanma tarihine tut. Prexpire tarihi okur ve süresi dolmadan sana hatırlatır.",
   "Scan a product": "Ürün tara",
-  "Add by hand": "Elle ekle"
+  "Add by hand": "Elle ekle",
+  "Point the camera at the expiry date. Prexpire reads it for you.": "Kamerayı son kullanma tarihine tut. Prexpire senin yerine okur.",
+  "A few days before it runs out, you get a notification.": "Süresi dolmadan birkaç gün önce bildirim alırsın.",
+  "Eat it, use it or put it on the shopping list.": "Ye, kullan ya da alışveriş listesine ekle.",
+  "Try it with one product": "Bir ürünle dene",
+  "Grab anything with a date on it, like milk or medicine.": "Üzerinde tarih olan bir şey al, mesela süt ya da ilaç.",
+  "Skip for now": "Şimdilik geç"
 }

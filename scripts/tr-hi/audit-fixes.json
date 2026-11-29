@@ -6,5 +6,11 @@
   "Add your first product": "अपना पहला प्रोडक्ट जोड़ें",
   "Point the camera at the expiry date on any product. Prexpire reads it and reminds you before it runs out.": "किसी भी प्रोडक्ट की एक्सपायरी तारीख पर कैमरा रखें। Prexpire उसे पढ़कर खत्म होने से पहले याद दिलाता है।",
   "Scan a product": "प्रोडक्ट स्कैन करें",
-  "Add by hand": "हाथ से जोड़ें"
+  "Add by hand": "हाथ से जोड़ें",
+  "Point the camera at the expiry date. Prexpire reads it for you.": "एक्सपायरी तारीख पर कैमरा रखें। Prexpire आपके लिए उसे पढ़ता है।",
+  "A few days before it runs out, you get a notification.": "खत्म होने से कुछ दिन पहले आपको सूचना मिलती है।",
+  "Eat it, use it or put it on the shopping list.": "उसे खाएं, इस्तेमाल करें या शॉपिंग लिस्ट में डालें।",
+  "Try it with one product": "एक प्रोडक्ट के साथ आज़माएं",
+  "Grab anything with a date on it, like milk or medicine.": "तारीख वाली कोई भी चीज़ लें, जैसे दूध या दवा।",
+  "Skip for now": "अभी छोड़ें"
 }

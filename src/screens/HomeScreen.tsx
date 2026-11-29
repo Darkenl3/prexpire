@@ -64,10 +64,7 @@ export function HomeScreen({ onNavigate, badge, notice, onNoticeDone }: HomeProp
   const insets = useSafeAreaInsets();
   const nav = useNavSpace(insets.bottom);
   const layout = useLayout();
-  const { items, saved, history } = useItems();
-  // A brand-new user (nothing tracked, nothing ever used): Home shows one
-  // invitation to scan the first product instead of empty tiles and lists.
-  const fresh = items.length === 0 && history.length === 0;
+  const { items, saved } = useItems();
   const { settings, motion, warning } = useSettings();
   const { all, custom, lookOf } = useCategories();
   const t = useTheme();
@@ -307,9 +304,7 @@ export function HomeScreen({ onNavigate, badge, notice, onNoticeDone }: HomeProp
         >
           <View style={[c.frame, frame]}>
             <AlertSpacer />
-            {fresh ? (
-              <FirstProduct onScan={() => go('scan')} onManual={() => go('manual')} />
-            ) : split ? (
+            {split ? (
               <View style={[c.columns, { columnGap }]}>
                 <View style={{ width: leftWidth }}>
                   {summary}
@@ -331,53 +326,6 @@ export function HomeScreen({ onNavigate, badge, notice, onNoticeDone }: HomeProp
       </TabTransition>
       {notice && <Toast key={notice} text={notice} bottom={bottomClearance} motion={motion} onDone={onNoticeDone} />}
     </View>
-  );
-}
-
-// The first-run card: what the app does in three small steps and one way in.
-// Shown only until the first product is added.
-function FirstProduct({ onScan, onManual }: { onScan: () => void; onManual: () => void }) {
-  const t = useTheme();
-  const c = useStyles();
-  const steps: { icon: keyof typeof Ionicons.glyphMap; text: string }[] = [
-    { icon: 'scan-outline', text: tr("Scan the date") },
-    { icon: 'notifications-outline', text: tr("Get a reminder") },
-    { icon: 'leaf-outline', text: tr("Use it in time") },
-  ];
-  return (
-    <FadeIn>
-      <View style={c.first}>
-        {/* The one bright moment: the app's own category art, a little fanned. */}
-        <View style={c.firstArt} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-          <View style={{ transform: [{ rotate: '-10deg' }, { translateY: 6 }] }}>{categoryArt('capsule', 52)}</View>
-          <View style={{ zIndex: 1 }}>{categoryArt('apple', 68)}</View>
-          <View style={{ transform: [{ rotate: '10deg' }, { translateY: 6 }] }}>{categoryArt('jar', 52)}</View>
-        </View>
-        <Text style={c.firstTitle} accessibilityRole="header">
-          {tr("Add your first product")}
-        </Text>
-        <Text style={c.firstText}>{tr("Point the camera at the expiry date on any product. Prexpire reads it and reminds you before it runs out.")}</Text>
-        <View style={c.firstSteps}>
-          {steps.map((st) => (
-            <View key={st.icon} style={c.firstStep}>
-              <View style={[c.firstStepIcon, { backgroundColor: t === LIGHT ? t.iconTile : 'rgba(166,223,107,0.12)' }]}>
-                <Ionicons name={st.icon} size={20} color={t.green} />
-              </View>
-              <Text style={c.firstStepText} numberOfLines={2}>
-                {st.text}
-              </Text>
-            </View>
-          ))}
-        </View>
-        <PressScale onPress={onScan} scaleTo={0.97} style={[c.firstScan, { backgroundColor: t.mint }]} accessibilityRole="button" accessibilityLabel={tr("Scan a product")}>
-          <Ionicons name="scan-outline" size={20} color={t.scanInk} />
-          <Text style={[c.firstScanText, { color: t.scanInk }]}>{tr("Scan a product")}</Text>
-        </PressScale>
-        <PressScale onPress={onManual} scaleTo={0.97} hitSlop={8} style={c.firstManual} accessibilityRole="button" accessibilityLabel={tr("Add by hand")}>
-          <Text style={[c.firstManualText, { color: t.green }]}>{tr("Add by hand")}</Text>
-        </PressScale>
-      </View>
-    </FadeIn>
   );
 }
 
@@ -497,18 +445,6 @@ const useStyles = makeStyles((t) => ({
   list: { gap: 8 },
   listCompact: { gap: 6 },
   empty: { alignItems: 'center', gap: 8, paddingVertical: 26 },
-  firstArt: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center', gap: 4, marginBottom: 16 },
-  first: { marginTop: 24, padding: 24, borderRadius: 20, alignSelf: 'center', width: '100%', maxWidth: 560, backgroundColor: t.surface, borderWidth: 1, borderColor: t.surfaceBorder, alignItems: 'center' },
-  firstTitle: { color: t.text, fontSize: 24, fontWeight: '600', textAlign: 'center' },
-  firstText: { color: t.textBody, fontSize: 15, lineHeight: 21, textAlign: 'center', marginTop: 8, maxWidth: 340 },
-  firstSteps: { flexDirection: 'row', alignSelf: 'stretch', justifyContent: 'space-between', gap: 8, marginTop: 24, marginBottom: 24 },
-  firstStep: { flex: 1, alignItems: 'center', gap: 8 },
-  firstStepIcon: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
-  firstStepText: { color: t.textSub, fontSize: 13, textAlign: 'center' },
-  firstScan: { alignSelf: 'stretch', height: 52, borderRadius: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
-  firstScanText: { fontSize: 17, fontWeight: '600' },
-  firstManual: { marginTop: 16, paddingVertical: 4 },
-  firstManualText: { fontSize: 15, fontWeight: '600' },
   emptyTitle: { color: t.text, fontSize: 16.5, fontWeight: '600' },
   emptyText: { color: t.textBody, fontSize: 14, marginBottom: 6, textAlign: 'center' },
   // Empty-state action pairs (scan + manual entry).

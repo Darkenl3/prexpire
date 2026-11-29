@@ -6,5 +6,11 @@
   "Add your first product": "Додайте перший продукт",
   "Point the camera at the expiry date on any product. Prexpire reads it and reminds you before it runs out.": "Наведіть камеру на термін придатності будь-якого продукту. Prexpire прочитає його й нагадає, поки він не сплив.",
   "Scan a product": "Сканувати продукт",
-  "Add by hand": "Додати вручну"
+  "Add by hand": "Додати вручну",
+  "Point the camera at the expiry date. Prexpire reads it for you.": "Наведіть камеру на термін придатності. Prexpire прочитає його за вас.",
+  "A few days before it runs out, you get a notification.": "За кілька днів до закінчення терміну прийде сповіщення.",
+  "Eat it, use it or put it on the shopping list.": "З'їжте, використайте або додайте до списку покупок.",
+  "Try it with one product": "Спробуйте з одним продуктом",
+  "Grab anything with a date on it, like milk or medicine.": "Візьміть щось із датою, наприклад молоко чи ліки.",
+  "Skip for now": "Поки пропустити"
 }

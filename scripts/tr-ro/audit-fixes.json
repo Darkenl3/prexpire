@@ -6,5 +6,11 @@
   "Add your first product": "Adaugă primul tău produs",
   "Point the camera at the expiry date on any product. Prexpire reads it and reminds you before it runs out.": "Îndreaptă camera spre data de expirare a oricărui produs. Prexpire o citește și îți amintește înainte să expire.",
   "Scan a product": "Scanează un produs",
-  "Add by hand": "Adaugă manual"
+  "Add by hand": "Adaugă manual",
+  "Point the camera at the expiry date. Prexpire reads it for you.": "Îndreaptă camera spre data de expirare. Prexpire o citește pentru tine.",
+  "A few days before it runs out, you get a notification.": "Cu câteva zile înainte să expire, primești o notificare.",
+  "Eat it, use it or put it on the shopping list.": "Mănâncă-l, folosește-l sau pune-l pe lista de cumpărături.",
+  "Try it with one product": "Încearcă cu un produs",
+  "Grab anything with a date on it, like milk or medicine.": "Ia orice are o dată pe el, cum ar fi lapte sau un medicament.",
+  "Skip for now": "Sari peste acum"
 }

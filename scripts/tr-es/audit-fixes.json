@@ -6,5 +6,11 @@
   "Add your first product": "Añade tu primer producto",
   "Point the camera at the expiry date on any product. Prexpire reads it and reminds you before it runs out.": "Apunta la cámara a la fecha de caducidad de cualquier producto. Prexpire la lee y te avisa antes de que caduque.",
   "Scan a product": "Escanear un producto",
-  "Add by hand": "Añadir a mano"
+  "Add by hand": "Añadir a mano",
+  "Point the camera at the expiry date. Prexpire reads it for you.": "Apunta la cámara a la fecha de caducidad. Prexpire la lee por ti.",
+  "A few days before it runs out, you get a notification.": "Unos días antes de que caduque, recibes un aviso.",
+  "Eat it, use it or put it on the shopping list.": "Cómelo, úsalo o añádelo a la lista de la compra.",
+  "Try it with one product": "Pruébalo con un producto",
+  "Grab anything with a date on it, like milk or medicine.": "Coge cualquier cosa con fecha, como leche o un medicamento.",
+  "Skip for now": "Omitir por ahora"
 }
