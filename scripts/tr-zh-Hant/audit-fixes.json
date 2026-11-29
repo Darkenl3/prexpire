@@ -15,5 +15,9 @@
   "Skip for now": "暫時略過",
   "Show the intro again": "再次查看介紹",
   "The welcome screens from the first launch": "首次開啟時的歡迎畫面",
-  "Type the date": "輸入日期"
+  "Type the date": "輸入日期",
+  "Your first reminder is set": "你的第一個提醒已設定",
+  "You're all set": "一切就緒",
+  "We'll remind you before it expires, so it gets used in time.": "我們會在到期前提醒你，讓它及時用完。",
+  "Scan a product whenever you're ready. Prexpire reminds you before anything expires.": "隨時掃描商品。Prexpire 會在任何東西到期前提醒你。"
 }

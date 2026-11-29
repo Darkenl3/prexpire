@@ -15,5 +15,9 @@
   "Skip for now": "Пропусни засега",
   "Show the intro again": "Покажи въведението отново",
   "The welcome screens from the first launch": "Приветствените екрани от първото пускане",
-  "Type the date": "Въведи датата"
+  "Type the date": "Въведи датата",
+  "Your first reminder is set": "Първото ти напомняне е зададено",
+  "You're all set": "Всичко е готово",
+  "We'll remind you before it expires, so it gets used in time.": "Ще ти напомним преди да изтече, за да го използваш навреме.",
+  "Scan a product whenever you're ready. Prexpire reminds you before anything expires.": "Сканирай продукт, когато си готов. Prexpire ти напомня преди нещо да изтече."
 }

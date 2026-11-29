@@ -15,5 +15,9 @@
   "Skip for now": "지금은 건너뛰기",
   "Show the intro again": "소개 다시 보기",
   "The welcome screens from the first launch": "처음 실행할 때의 환영 화면",
-  "Type the date": "날짜 입력"
+  "Type the date": "날짜 입력",
+  "Your first reminder is set": "첫 알림이 설정됐어요",
+  "You're all set": "준비 완료",
+  "We'll remind you before it expires, so it gets used in time.": "기한이 끝나기 전에 알려 드려서 제때 쓸 수 있어요.",
+  "Scan a product whenever you're ready. Prexpire reminds you before anything expires.": "준비되면 언제든 제품을 스캔하세요. Prexpire가 기한이 끝나기 전에 알려 드려요."
 }

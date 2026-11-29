@@ -8,7 +8,7 @@ import { ItemsScreen } from './src/screens/ItemsScreen';
 import { RemindersScreen } from './src/screens/RemindersScreen';
 import { ScannerScreen } from './src/screens/ScannerScreen';
 import { SettingsScreen } from './src/screens/SettingsScreen';
-import WelcomeScreen, { TryItScreen } from './src/screens/WelcomeScreen';
+import WelcomeScreen, { AllSetScreen, TryItScreen, type AllSetProduct } from './src/screens/WelcomeScreen';
 import { AccountDeletedSheet, DeletionPendingSheet, SignInSheet } from './src/components/SignInSheet';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { BottomNav, type TabId } from './src/components/HomeComponents';
@@ -27,6 +27,8 @@ import { ShoppingProvider } from './src/shopping';
 import { LIGHT, ThemeProvider, useTheme } from './src/theme';
 import { noteScan } from './src/scanCounts';
 import { needingAttention, dayOrderForFormat, warningFor } from './src/preferences';
+import { daysUntil } from './src/scanner/dateParser';
+import { Ionicons } from '@expo/vector-icons';
 import { buildWidgetReport } from './src/widgetReport';
 import { useLayout } from './src/layout';
 import { dayOrderForRegion, parseExpiry } from './src/scanner/dateParser';
@@ -133,7 +135,7 @@ function Shell() {
       cancelled = true;
     };
   }, [itemsReady, items.length, welcome]);
-  const { ids: categoryIds, all: allCategories, custom: customCategories, lookOf } = useCategories();
+  const { ids: categoryIds, all: allCategories, custom: customCategories, lookOf, nameOf: nameOfCategory } = useCategories();
   const { openPaywall, paywall } = usePro();
   const addedThisMonth = useMonthlyAdds();
   const { itemsLocked } = useProLimits(addedThisMonth, customCategories.length);
@@ -177,6 +179,10 @@ function Shell() {
   // Skip path: the offer opens over the try-it screen (still onboarding, not
   // Home); closing it ends onboarding, then the account sheet once.
   const endOnboardingAfterPaywall = useRef(false);
+  // The onboarding's last screen ("Your first reminder is set" after a scan,
+  // "You're all set" otherwise). null: not showing.
+  const [allSet, setAllSet] = useState<{ product: AllSetProduct | null } | null>(null);
+  const allSetPending = useRef(false);
   // Last step of onboarding: once the offer is closed (or when none shows),
   // the account sheet opens once, so a new person doesn't forget to back up.
   // It closes with a swipe; the quiet Back up card on Home stays after.
@@ -200,7 +206,8 @@ function Shell() {
   const scannerClosedEmpty = useCallback(() => {
     if (!offerAfterFirstItem.current || itemCount.current > 0) return;
     offerAfterFirstItem.current = false;
-    offerOnce();
+    allSetPending.current = true;
+    setAllSet({ product: null });
   }, [offerOnce]);
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -213,6 +220,8 @@ function Shell() {
     if (endOnboardingAfterPaywall.current) {
       endOnboardingAfterPaywall.current = false;
       void finishWelcome(false);
+      setAllSet(null);
+      allSetPending.current = false;
     }
     if (!signupAfterOffer.current) return;
     signupAfterOffer.current = false;
@@ -222,14 +231,26 @@ function Shell() {
   }, [paywall]);
   useEffect(() => {
     if (!offerAfterFirstItem.current || items.length === 0 || route.tab === 'scan' || paywall) return;
-    // The notifications question for this first item is still to come: the
-    // first-item effect asks it and shows the offer after the answer.
-    // (Still 'default' means not answered yet, or the question is on screen.)
-    if (nativeReminders() && notificationStatus() === 'default') return;
     offerAfterFirstItem.current = false;
-    const t = setTimeout(offerOnce, 900);
+    // Onboarding by scanning: the first product is in. End on its own screen.
+    const first = [...items].sort((a, b) => (b.addedAt ?? '').localeCompare(a.addedAt ?? ''))[0];
+    const days = daysUntil(first.expiresOn, new Date());
+    allSetPending.current = true;
+    const t = setTimeout(
+      () =>
+        setAllSet({
+          product: {
+            name: first.name,
+            meta: `${nameOfCategory(first.category)} · ${formatDate(first.expiresOn, first.datePrecision)}`,
+            days: days <= 0 ? tr("Today") : days === 1 ? tr("1 day") : tr("{0} days", [days]),
+            image: first.image,
+            art: <Ionicons name="cube-outline" size={22} color="#A6DF6B" />,
+          },
+        }),
+      700,
+    );
     return () => clearTimeout(t);
-  }, [items.length, route.tab, paywall, offerOnce]);
+  }, [items.length, route.tab, paywall]); // eslint-disable-line react-hooks/exhaustive-deps
   const [notice, setNotice] = useState<string | null>(null);
   // A detection handed in by a native wrapper (see docs/native-shell.md).
   const [nativeScan, setNativeScan] = useState<Detection | null>(null);
@@ -450,7 +471,7 @@ function Shell() {
     return () => clearTimeout(t);
   }, [items, settings, risk]);
   useEffect(() => {
-    if (!nativeReminders() || items.length === 0) return;
+    if (!nativeReminders() || items.length === 0 || allSetPending.current) return;
     let asked = false;
     try {
       asked = localStorage.getItem('prexpire.notifAsked.v1') === '1';
@@ -616,6 +637,37 @@ function Shell() {
   // The second onboarding step: scan one real product now, or skip. The
   // notifications question comes first either way (finishWelcome), then the
   // scanner opens.
+  if (allSet)
+    return (
+      <AllSetScreen
+        product={allSet.product}
+        onContinue={() => {
+          void (async () => {
+            // After a scan, the reminder is real: iPhone's notifications
+            // question comes now, in context, from the person's own tap.
+            if (allSet.product && nativeReminders() && notificationStatus() === 'default') {
+              try {
+                localStorage.setItem('prexpire.notifAsked.v1', '1');
+              } catch {}
+              await requestNotificationPermission();
+            }
+            const offer = await takeWelcomeOffer();
+            if (offer) {
+              // The offer closes the onboarding: it opens over this screen,
+              // and closing it lands on Home with the account sheet.
+              endOnboardingAfterPaywall.current = true;
+              signupAfterOffer.current = true;
+              openPaywall('welcome');
+            } else {
+              setAllSet(null);
+              allSetPending.current = false;
+              if (!signedIn.current) setTimeout(() => setAskSignup(true), 500);
+            }
+          })();
+        }}
+      />
+    );
+
   if (welcome === 'try')
     return (
       <TryItScreen
@@ -630,19 +682,9 @@ function Shell() {
           onNavigate('scan');
         }}
         onSkip={() => {
-          // No product yet, so no notifications question yet (it comes with
-          // their first product).
-          void (async () => {
-            const offer = await takeWelcomeOffer();
-            if (offer) {
-              endOnboardingAfterPaywall.current = true;
-              signupAfterOffer.current = true;
-              openPaywall('welcome');
-            } else {
-              void finishWelcome(false);
-              if (!signedIn.current) setTimeout(() => setAskSignup(true), 500);
-            }
-          })();
+          void finishWelcome(false);
+          allSetPending.current = true;
+          setAllSet({ product: null });
         }}
       />
     );

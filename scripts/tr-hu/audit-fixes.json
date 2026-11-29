@@ -15,5 +15,9 @@
   "Skip for now": "Most kihagyom",
   "Show the intro again": "Bevezető újra",
   "The welcome screens from the first launch": "Az első indítás üdvözlőképernyői",
-  "Type the date": "Írd be a dátumot"
+  "Type the date": "Írd be a dátumot",
+  "Your first reminder is set": "Az első emlékeztetőd beállítva",
+  "You're all set": "Minden kész",
+  "We'll remind you before it expires, so it gets used in time.": "Lejárat előtt emlékeztetünk, hogy időben felhasználd.",
+  "Scan a product whenever you're ready. Prexpire reminds you before anything expires.": "Olvass be egy terméket, amikor szeretnél. A Prexpire emlékeztet, mielőtt bármi lejár."
 }

@@ -15,5 +15,9 @@
   "Skip for now": "Na razie pomiń",
   "Show the intro again": "Pokaż wprowadzenie ponownie",
   "The welcome screens from the first launch": "Ekrany powitalne z pierwszego uruchomienia",
-  "Type the date": "Wpisz datę"
+  "Type the date": "Wpisz datę",
+  "Your first reminder is set": "Twoje pierwsze przypomnienie jest gotowe",
+  "You're all set": "Wszystko gotowe",
+  "We'll remind you before it expires, so it gets used in time.": "Przypomnimy, zanim minie termin, żeby zużyć to na czas.",
+  "Scan a product whenever you're ready. Prexpire reminds you before anything expires.": "Zeskanuj produkt, kiedy chcesz. Prexpire przypomni, zanim cokolwiek się przeterminuje."
 }

@@ -1,3 +1,4 @@
+import type React from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, Image, Platform, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -215,6 +216,56 @@ export function TryItScreen({ onScan, onSkip }: { onScan: () => void; onSkip: ()
   );
 }
 
+// The last onboarding screen: a clear end before the offer. After a scan it
+// shows the product they just saved with its countdown (the reminder is
+// real now); after Skip it says they're set and how to start. One button.
+export type AllSetProduct = { name: string; meta: string; days: string; image?: string; art: React.ReactNode };
+export function AllSetScreen({ product, onContinue }: { product: AllSetProduct | null; onContinue: () => void }) {
+  const insets = useSafeAreaInsets();
+  const { width, height } = useWindowDimensions();
+  const compact = height < 700;
+  const column = Math.min(width - 48, 420);
+  return (
+    <View style={s.root}>
+      <LinearGradient colors={['#0D271C', '#081A13']} style={StyleSheet.absoluteFill} />
+      <View style={[s.inner, { paddingTop: insets.top + (compact ? 32 : 72), paddingBottom: Math.max(insets.bottom, 16) + 12, width: column }]}>
+        <View>
+          <View style={s.doneBadge}>
+            <Ionicons name="checkmark" size={30} color="#08130F" />
+          </View>
+          <Text style={[s.tryTitle, { marginTop: 24 }, compact && { fontSize: 30, lineHeight: 34 }]} accessibilityRole="header">
+            {product ? tr("Your first reminder is set") : tr("You're all set")}
+          </Text>
+          <Text style={[s.lede, { marginTop: 12 }]}>
+            {product
+              ? tr("We'll remind you before it expires, so it gets used in time.")
+              : tr("Scan a product whenever you're ready. Prexpire reminds you before anything expires.")}
+          </Text>
+          {product ? (
+            <View style={[s.card, s.doneCard]}>
+              <View style={[s.tile, { backgroundColor: 'rgba(255,255,255,0.08)', overflow: 'hidden' }]}>
+                {product.image ? <Image source={{ uri: product.image }} style={{ width: 42, height: 42 }} /> : product.art}
+              </View>
+              <View style={{ flex: 1, minWidth: 0 }}>
+                <Text style={s.cardName} numberOfLines={1}>
+                  {product.name}
+                </Text>
+                <Text style={s.cardLabel} numberOfLines={1}>
+                  {product.meta}
+                </Text>
+              </View>
+              <Text style={[s.cardValue, { color: LIME }]}>{product.days}</Text>
+            </View>
+          ) : null}
+        </View>
+        <PressScale onPress={onContinue} scaleTo={0.97} accessibilityRole="button" accessibilityLabel={tr("Continue")} style={s.primary}>
+          <Text style={s.primaryText}>{tr("Continue")}</Text>
+        </PressScale>
+      </View>
+    </View>
+  );
+}
+
 // One card of the countdown. When its frame changes, the old state and the
 // new one are both on screen for a moment: the old value rolls up and out
 // while the new one rolls up into place (like a counter), and the label and
@@ -317,6 +368,8 @@ const s = StyleSheet.create({
   link: { minHeight: 44, alignItems: 'center', justifyContent: 'center' },
   linkText: { color: INK_MUTED, fontSize: 14.5 },
   note: { color: 'rgba(237,243,238,0.5)', fontSize: 13, textAlign: 'center', marginTop: 4 },
+  doneBadge: { width: 56, height: 56, borderRadius: 28, backgroundColor: LIME, alignItems: 'center', justifyContent: 'center' },
+  doneCard: { marginTop: 32, maxWidth: undefined, alignSelf: 'stretch' },
   tryArt: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'flex-start', gap: 4, marginBottom: 28 },
   tryTitle: { color: INK, fontSize: 36, lineHeight: 40, fontWeight: '600', letterSpacing: -1 },
   tryStep: { flexDirection: 'row', gap: 16 },

@@ -15,5 +15,9 @@
   "Skip for now": "Ohita nyt",
   "Show the intro again": "Näytä esittely uudelleen",
   "The welcome screens from the first launch": "Ensimmäisen käynnistyksen tervetulonäkymät",
-  "Type the date": "Kirjoita päiväys"
+  "Type the date": "Kirjoita päiväys",
+  "Your first reminder is set": "Ensimmäinen muistutuksesi on asetettu",
+  "You're all set": "Kaikki valmista",
+  "We'll remind you before it expires, so it gets used in time.": "Muistutamme ennen kuin se vanhenee, jotta se tulee käytettyä ajoissa.",
+  "Scan a product whenever you're ready. Prexpire reminds you before anything expires.": "Skannaa tuote, kun olet valmis. Prexpire muistuttaa ennen kuin mikään vanhenee."
 }

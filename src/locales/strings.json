@@ -1,27 +1,39 @@
 [
  {
+  "text": "Today",
+  "where": "App.tsx:245"
+ },
+ {
+  "text": "1 day",
+  "where": "App.tsx:245"
+ },
+ {
+  "text": "{0} days",
+  "where": "App.tsx:245"
+ },
+ {
   "text": "{0} added · expires {1}",
-  "where": "App.tsx:353"
+  "where": "App.tsx:397"
  },
  {
   "text": "The product needs a name.",
-  "where": "App.tsx:393"
+  "where": "App.tsx:437"
  },
  {
   "text": "The expiry date could not be read.",
-  "where": "App.tsx:394"
+  "where": "App.tsx:438"
  },
  {
   "text": "Couldn't save the item. Please try again.",
-  "where": "App.tsx:406"
+  "where": "App.tsx:450"
  },
  {
   "text": "Keep your items safe",
-  "where": "App.tsx:664"
+  "where": "App.tsx:747"
  },
  {
   "text": "Without an account, your items live only on this phone. Create a free account and a lost, broken or new phone never loses them.",
-  "where": "App.tsx:665"
+  "where": "App.tsx:748"
  },
  {
   "text": "Update available",
@@ -480,20 +492,12 @@
   "where": "src/components/CategoryManager.tsx:581"
  },
  {
-  "text": "{0} days",
-  "where": "src/components/CategoryManager.tsx:581"
- },
- {
   "text": "Once opened, use within",
   "where": "src/components/CategoryManager.tsx:589"
  },
  {
   "text": "When you mark an item here as opened, its date moves to this many days from that day (never later than the printed date).",
   "where": "src/components/CategoryManager.tsx:590"
- },
- {
-  "text": "1 day",
-  "where": "src/components/CategoryManager.tsx:595"
  },
  {
   "text": "Save changes",
@@ -677,10 +681,6 @@
  },
  {
   "text": "Expired",
-  "where": "src/components/ItemCard.tsx:100"
- },
- {
-  "text": "Today",
   "where": "src/components/ItemCard.tsx:100"
  },
  {
@@ -3161,99 +3161,115 @@
  },
  {
   "text": "Expires in",
-  "where": "src/screens/WelcomeScreen.tsx:43"
- },
- {
-  "text": "4 days",
-  "where": "src/screens/WelcomeScreen.tsx:43"
- },
- {
-  "text": "3 days",
   "where": "src/screens/WelcomeScreen.tsx:44"
  },
  {
-  "text": "Use it soon",
+  "text": "4 days",
+  "where": "src/screens/WelcomeScreen.tsx:44"
+ },
+ {
+  "text": "3 days",
   "where": "src/screens/WelcomeScreen.tsx:45"
+ },
+ {
+  "text": "Use it soon",
+  "where": "src/screens/WelcomeScreen.tsx:46"
  },
  {
   "text": "2 days",
-  "where": "src/screens/WelcomeScreen.tsx:45"
+  "where": "src/screens/WelcomeScreen.tsx:46"
  },
  {
   "text": "7 months",
-  "where": "src/screens/WelcomeScreen.tsx:49"
+  "where": "src/screens/WelcomeScreen.tsx:50"
  },
  {
   "text": "Use it today",
-  "where": "src/screens/WelcomeScreen.tsx:54"
+  "where": "src/screens/WelcomeScreen.tsx:55"
  },
  {
   "text": "Past its date",
-  "where": "src/screens/WelcomeScreen.tsx:57"
+  "where": "src/screens/WelcomeScreen.tsx:58"
  },
  {
   "text": "Never forget an expiry date again.",
-  "where": "src/screens/WelcomeScreen.tsx:126"
- },
- {
-  "text": "Scan the date once. Prexpire shows you what to use first.",
   "where": "src/screens/WelcomeScreen.tsx:127"
  },
  {
+  "text": "Scan the date once. Prexpire shows you what to use first.",
+  "where": "src/screens/WelcomeScreen.tsx:128"
+ },
+ {
   "text": "Get started",
-  "where": "src/screens/WelcomeScreen.tsx:133"
+  "where": "src/screens/WelcomeScreen.tsx:134"
  },
  {
   "text": "Sign in to back up and sync",
-  "where": "src/screens/WelcomeScreen.tsx:137"
+  "where": "src/screens/WelcomeScreen.tsx:138"
  },
  {
   "text": "Have an account?",
-  "where": "src/screens/WelcomeScreen.tsx:139"
+  "where": "src/screens/WelcomeScreen.tsx:140"
  },
  {
   "text": "No account needed. Works offline.",
-  "where": "src/screens/WelcomeScreen.tsx:143"
+  "where": "src/screens/WelcomeScreen.tsx:144"
  },
  {
   "text": "Scan the date",
-  "where": "src/screens/WelcomeScreen.tsx:160"
+  "where": "src/screens/WelcomeScreen.tsx:161"
  },
  {
   "text": "Point the camera at the expiry date. Prexpire reads it for you.",
-  "where": "src/screens/WelcomeScreen.tsx:160"
+  "where": "src/screens/WelcomeScreen.tsx:161"
  },
  {
   "text": "Get a reminder",
-  "where": "src/screens/WelcomeScreen.tsx:161"
+  "where": "src/screens/WelcomeScreen.tsx:162"
  },
  {
   "text": "A few days before it runs out, you get a notification.",
-  "where": "src/screens/WelcomeScreen.tsx:161"
+  "where": "src/screens/WelcomeScreen.tsx:162"
  },
  {
   "text": "Use it in time",
-  "where": "src/screens/WelcomeScreen.tsx:162"
+  "where": "src/screens/WelcomeScreen.tsx:163"
  },
  {
   "text": "Eat it, use it or put it on the shopping list.",
-  "where": "src/screens/WelcomeScreen.tsx:162"
+  "where": "src/screens/WelcomeScreen.tsx:163"
  },
  {
   "text": "Try it with one product",
-  "where": "src/screens/WelcomeScreen.tsx:182"
+  "where": "src/screens/WelcomeScreen.tsx:183"
  },
  {
   "text": "Grab anything with a date on it, like milk or medicine.",
-  "where": "src/screens/WelcomeScreen.tsx:184"
+  "where": "src/screens/WelcomeScreen.tsx:185"
  },
  {
   "text": "Scan a product",
-  "where": "src/screens/WelcomeScreen.tsx:205"
+  "where": "src/screens/WelcomeScreen.tsx:206"
  },
  {
   "text": "Skip for now",
-  "where": "src/screens/WelcomeScreen.tsx:209"
+  "where": "src/screens/WelcomeScreen.tsx:210"
+ },
+ {
+  "text": "Your first reminder is set",
+  "where": "src/screens/WelcomeScreen.tsx:237"
+ },
+ {
+  "text": "You're all set",
+  "where": "src/screens/WelcomeScreen.tsx:237"
+ },
+ {
+  "text": "We'll remind you before it expires, so it gets used in time.",
+  "where": "src/screens/WelcomeScreen.tsx:241"
+ },
+ {
+  "text": "Scan a product whenever you're ready. Prexpire reminds you before anything expires.",
+  "where": "src/screens/WelcomeScreen.tsx:242"
  },
  {
   "text": "You're offline. Connect to the internet to delete your account.",

@@ -15,5 +15,9 @@
   "Skip for now": "Παράλειψη για τώρα",
   "Show the intro again": "Εμφάνιση της εισαγωγής ξανά",
   "The welcome screens from the first launch": "Οι οθόνες καλωσορίσματος από την πρώτη εκκίνηση",
-  "Type the date": "Πληκτρολόγησε την ημερομηνία"
+  "Type the date": "Πληκτρολόγησε την ημερομηνία",
+  "Your first reminder is set": "Η πρώτη σου υπενθύμιση ορίστηκε",
+  "You're all set": "Είσαι έτοιμος",
+  "We'll remind you before it expires, so it gets used in time.": "Θα σου θυμίσουμε πριν λήξει, για να χρησιμοποιηθεί εγκαίρως.",
+  "Scan a product whenever you're ready. Prexpire reminds you before anything expires.": "Σάρωσε ένα προϊόν όποτε θέλεις. Το Prexpire σου θυμίζει πριν λήξει οτιδήποτε."
 }
