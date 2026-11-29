@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Image, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
-import { makeStyles, useTheme, withAlpha, LIGHT, CARD_SHADOW, CARD_SHADOW_DARK, CARD_SHADOW_LIFTED, type Tint, type Tone } from '../theme';
+import { makeStyles, useTheme, LIGHT, CARD_SHADOW, CARD_SHADOW_DARK, CARD_SHADOW_LIFTED, type Tint, type Tone } from '../theme';
 import { useCategories } from '../categories';
 import { useItems, type CategoryId, type Item } from '../items';
 import { expiryStatus } from '../preferences';
@@ -237,7 +237,7 @@ export function ItemCard({ item, compact = false, onToast }: Props) {
             style={[
               s.pill,
               compact && s.pillCompact,
-              { backgroundColor: t.pills[tone].bg, borderColor: withAlpha(t.pills[tone].text, 0.38) },
+              { backgroundColor: t.pills[tone].bg },
             ]}
           >
             <Ionicons name="time-outline" size={12.5} color={t.pills[tone].text} />
@@ -505,7 +505,8 @@ const useStyles = makeStyles((t) => ({
   // restrained red.
   side: { alignSelf: 'stretch', alignItems: 'flex-end' },
   pillAnchor: { flex: 1, alignItems: 'flex-end', justifyContent: 'center' },
-  pill: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4, height: 24, paddingHorizontal: 10, borderRadius: 999, borderWidth: 1 },
+  // A plain filled pill, like Home and Reminders (no outline).
+  pill: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4, height: 24, paddingHorizontal: 10, borderRadius: 999 },
   pillCompact: { height: 22, paddingHorizontal: 8 },
   pillText: { fontSize: 12.5, fontWeight: '600' },
   pillTextCompact: { fontSize: 12 },
