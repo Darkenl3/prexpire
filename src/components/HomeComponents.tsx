@@ -384,6 +384,12 @@ type CategoryTileProps = {
   onPress: () => void;
 };
 
+// a + (b - a) * k for two #RRGGBB colours.
+function mixHex(a: string, b: string, k: number) {
+  const ch = (h: string, i: number) => parseInt(h.slice(1 + i * 2, 3 + i * 2), 16);
+  return '#' + [0, 1, 2].map((i) => Math.round(ch(a, i) + (ch(b, i) - ch(a, i)) * k).toString(16).padStart(2, '0')).join('');
+}
+
 export function CategoryTile({ tint, art, name, sub, status, width, compact = false, onPress }: CategoryTileProps) {
   const c = useTheme();
   const s = useStyles();
@@ -409,8 +415,11 @@ export function CategoryTile({ tint, art, name, sub, status, width, compact = fa
           <View style={[s.addBadge, compact && s.addBadgeCompact, { backgroundColor: light ? '#D9F2CB' : '#1D4D30' }]}>
             <Ionicons name="add" size={compact ? 26 : 30} color={light ? '#2F6F1A' : '#B6F48A'} />
           </View>
-          <Text style={[s.addLabel, compact && s.tileNameCompact, { color: light ? '#2E4A44' : '#D6E3E0' }]} numberOfLines={2}>
+          <Text style={[s.addLabel, compact && s.tileNameCompact, { color: light ? '#2E4A44' : '#EEF5F2' }]} numberOfLines={2}>
             {name}
+          </Text>
+          <Text style={[s.addSub, compact && s.textCompact, { color: light ? '#5E7A72' : '#9DB3AD' }]} numberOfLines={2}>
+            {tr("Create a new space")}
           </Text>
         </View>
       </PressScale>
@@ -468,10 +477,10 @@ export function CategoryTile({ tint, art, name, sub, status, width, compact = fa
         <View style={[...tileStyle, s.tileAdd, { backgroundColor: c.addTile.bg }, hatchFx(c.addTile.line)]}>{body}</View>
       ) : (
         <LinearGradient
-          colors={[t.top, t.bottom]}
+          colors={light ? [t.top, t.bottom] : [t.top, mixHex(t.top, t.bottom, 0.6)]}
           start={{ x: 0.5, y: 0 }}
           end={{ x: 0.5, y: 1 }}
-          style={tileStyle}
+          style={[...tileStyle, !light && { borderWidth: 1, borderColor: t.border }]}
         >
           {body}
         </LinearGradient>
@@ -839,8 +848,10 @@ const useStyles = makeStyles((c) => ({
   tileAdd: {},
   // A quiet slot, not a headline: the content tiles stay the loudest thing
   // on the grid, and this reads as the place to add one more.
-  addLight: { backgroundColor: '#F2FAEE', borderWidth: 1.5, borderColor: '#B7E0A3' },
-  addDark: { backgroundColor: '#0D1E16', borderWidth: 1.5, borderColor: '#24553A' },
+  // A dashed edge marks it as an empty slot waiting for a new category.
+  addLight: { backgroundColor: '#F2FAEE', borderWidth: 2, borderStyle: 'dashed', borderColor: '#8CCB72' },
+  addDark: { backgroundColor: '#0D1E16', borderWidth: 2, borderStyle: 'dashed', borderColor: '#5FA86E' },
+  addSub: { fontSize: 12.5, lineHeight: 16, fontWeight: '400', textAlign: 'center', marginTop: 3, paddingHorizontal: 6 },
   addBadge: { width: 56, height: 56, borderRadius: 28, alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
   addBadgeCompact: { width: 48, height: 48, borderRadius: 24, marginBottom: 8 },
   addLabel: { fontSize: 15, fontWeight: '700', textAlign: 'center', lineHeight: 19 },

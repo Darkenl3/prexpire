@@ -41,67 +41,67 @@
  },
  {
   "text": "Too many emails were sent. Wait a few minutes, then try again.",
-  "where": "src/auth.tsx:69"
- },
- {
-  "text": "That email and password don't match. Check them, or reset your password.",
   "where": "src/auth.tsx:70"
  },
  {
-  "text": "Confirm your email first. Enter the code we sent you.",
+  "text": "That email and password don't match. Check them, or reset your password.",
   "where": "src/auth.tsx:71"
  },
  {
-  "text": "An account with this email already exists. Sign in instead.",
+  "text": "Confirm your email first. Enter the code we sent you.",
   "where": "src/auth.tsx:72"
  },
  {
-  "text": "Choose a stronger password: at least {0} characters, not a common one.",
+  "text": "An account with this email already exists. Sign in instead.",
   "where": "src/auth.tsx:73"
  },
  {
-  "text": "Choose a password different from your current one.",
+  "text": "Choose a stronger password: at least {0} characters, not a common one.",
   "where": "src/auth.tsx:74"
  },
  {
+  "text": "Choose a password different from your current one.",
+  "where": "src/auth.tsx:75"
+ },
+ {
   "text": "That code isn't right or has expired. Check it, or send a new one.",
-  "where": "src/auth.tsx:76"
+  "where": "src/auth.tsx:77"
  },
  {
   "text": "That email address doesn't look right. Check it and try again.",
-  "where": "src/auth.tsx:78"
- },
- {
-  "text": "The security check failed. Try again.",
   "where": "src/auth.tsx:79"
  },
  {
-  "text": "New accounts are paused right now. Try again later.",
+  "text": "The security check failed. Try again.",
   "where": "src/auth.tsx:80"
  },
  {
-  "text": "You're offline. Connect to the internet to continue.",
+  "text": "New accounts are paused right now. Try again later.",
   "where": "src/auth.tsx:81"
  },
  {
-  "text": "That didn't work just now. Try again in a minute.",
+  "text": "You're offline. Connect to the internet to continue.",
   "where": "src/auth.tsx:82"
  },
  {
+  "text": "That didn't work just now. Try again in a minute.",
+  "where": "src/auth.tsx:83"
+ },
+ {
   "text": "There is no account with this email yet. Create one instead.",
-  "where": "src/auth.tsx:251"
+  "where": "src/auth.tsx:275"
  },
  {
   "text": "Apple couldn't finish signing you in. Try again, or use Google or your email.",
-  "where": "src/auth.tsx:281"
+  "where": "src/auth.tsx:305"
  },
  {
   "text": " (Apple: {0})",
-  "where": "src/auth.tsx:281"
+  "where": "src/auth.tsx:305"
  },
  {
   "text": "Sign in with Google didn't work. Try again, or use your email.",
-  "where": "src/auth.tsx:293"
+  "where": "src/auth.tsx:317"
  },
  {
   "text": "Vegetables",
@@ -293,11 +293,11 @@
  },
  {
   "text": "Close {0}",
-  "where": "src/components/BottomSheet.tsx:196"
+  "where": "src/components/BottomSheet.tsx:197"
  },
  {
   "text": "{0}. Swipe down to close.",
-  "where": "src/components/BottomSheet.tsx:204"
+  "where": "src/components/BottomSheet.tsx:205"
  },
  {
   "text": "Edit {0}",
@@ -664,16 +664,20 @@
   "where": "src/components/HomeComponents.tsx:337"
  },
  {
+  "text": "Create a new space",
+  "where": "src/components/HomeComponents.tsx:422"
+ },
+ {
   "text": "Lists",
-  "where": "src/components/HomeComponents.tsx:537"
+  "where": "src/components/HomeComponents.tsx:546"
  },
  {
   "text": "Reminders",
-  "where": "src/components/HomeComponents.tsx:538"
+  "where": "src/components/HomeComponents.tsx:547"
  },
  {
   "text": "Settings",
-  "where": "src/components/HomeComponents.tsx:539"
+  "where": "src/components/HomeComponents.tsx:548"
  },
  {
   "text": "Expired",
@@ -1241,267 +1245,267 @@
  },
  {
   "text": "The security check couldn't load. Check your connection, then try again.",
-  "where": "src/components/SignInSheet.tsx:94"
+  "where": "src/components/SignInSheet.tsx:100"
  },
  {
   "text": "One moment: the security check is still running.",
-  "where": "src/components/SignInSheet.tsx:94"
+  "where": "src/components/SignInSheet.tsx:100"
  },
  {
   "text": "Enter an email address like name@example.com.",
-  "where": "src/components/SignInSheet.tsx:115"
+  "where": "src/components/SignInSheet.tsx:121"
  },
  {
   "text": "Use at least {0} characters for your password.",
-  "where": "src/components/SignInSheet.tsx:122"
+  "where": "src/components/SignInSheet.tsx:128"
  },
  {
   "text": "Enter your password.",
-  "where": "src/components/SignInSheet.tsx:129"
+  "where": "src/components/SignInSheet.tsx:135"
  },
  {
   "text": "This account isn't confirmed yet. Enter the code from your email, or send a new one.",
-  "where": "src/components/SignInSheet.tsx:138"
+  "where": "src/components/SignInSheet.tsx:144"
  },
  {
   "text": "Enter the 6-digit code from the email.",
-  "where": "src/components/SignInSheet.tsx:143"
+  "where": "src/components/SignInSheet.tsx:149"
  },
  {
   "text": "Email address",
-  "where": "src/components/SignInSheet.tsx:204"
+  "where": "src/components/SignInSheet.tsx:212"
  },
  {
   "text": "New password, {0}+ characters",
-  "where": "src/components/SignInSheet.tsx:218"
+  "where": "src/components/SignInSheet.tsx:228"
  },
  {
   "text": "Password",
-  "where": "src/components/SignInSheet.tsx:218"
+  "where": "src/components/SignInSheet.tsx:228"
  },
  {
   "text": "New password",
-  "where": "src/components/SignInSheet.tsx:226"
+  "where": "src/components/SignInSheet.tsx:236"
  },
  {
   "text": "Hide password",
-  "where": "src/components/SignInSheet.tsx:233"
+  "where": "src/components/SignInSheet.tsx:243"
  },
  {
   "text": "Show password",
-  "where": "src/components/SignInSheet.tsx:233"
+  "where": "src/components/SignInSheet.tsx:243"
  },
  {
   "text": "There's no 6-digit code to paste. Copy the code from the email, then tap Paste code.",
-  "where": "src/components/SignInSheet.tsx:259"
+  "where": "src/components/SignInSheet.tsx:269"
  },
  {
   "text": "Back",
-  "where": "src/components/SignInSheet.tsx:281"
+  "where": "src/components/SignInSheet.tsx:291"
  },
  {
   "text": "Continue with Apple",
-  "where": "src/components/SignInSheet.tsx:321"
+  "where": "src/components/SignInSheet.tsx:331"
  },
  {
   "text": "Continue with Google",
-  "where": "src/components/SignInSheet.tsx:333"
+  "where": "src/components/SignInSheet.tsx:343"
  },
  {
   "text": "or with email",
-  "where": "src/components/SignInSheet.tsx:342"
+  "where": "src/components/SignInSheet.tsx:352"
  },
  {
   "text": "Optional. An account keeps a copy of your items. We'll email you a code to confirm it.",
-  "where": "src/components/SignInSheet.tsx:354"
+  "where": "src/components/SignInSheet.tsx:364"
  },
  {
   "text": "Your items stay on this phone either way.",
-  "where": "src/components/SignInSheet.tsx:354"
+  "where": "src/components/SignInSheet.tsx:364"
  },
  {
   "text": "Forgot password?",
-  "where": "src/components/SignInSheet.tsx:360"
- },
- {
-  "text": "Email me a code instead",
-  "where": "src/components/SignInSheet.tsx:361"
- },
- {
-  "text": "Create account",
-  "where": "src/components/SignInSheet.tsx:366"
- },
- {
-  "text": "Sign in",
-  "where": "src/components/SignInSheet.tsx:366"
- },
- {
-  "text": "By creating an account you agree to the Terms and Privacy Policy.",
-  "where": "src/components/SignInSheet.tsx:367"
- },
- {
-  "text": "New to Prexpire?",
-  "where": "src/components/SignInSheet.tsx:369"
- },
- {
-  "text": "Already have an account?",
-  "where": "src/components/SignInSheet.tsx:369"
- },
- {
-  "text": "Create an account",
   "where": "src/components/SignInSheet.tsx:370"
  },
  {
-  "text": "to confirm your account",
-  "where": "src/components/SignInSheet.tsx:375"
+  "text": "Email me a code instead",
+  "where": "src/components/SignInSheet.tsx:371"
  },
  {
-  "text": "to reset your password",
-  "where": "src/components/SignInSheet.tsx:375"
+  "text": "Create account",
+  "where": "src/components/SignInSheet.tsx:376"
  },
  {
-  "text": "to sign in",
-  "where": "src/components/SignInSheet.tsx:375"
+  "text": "Sign in",
+  "where": "src/components/SignInSheet.tsx:376"
  },
  {
-  "text": "Enter the 6-digit code we sent to",
+  "text": "By creating an account you agree to the Terms and Privacy Policy.",
+  "where": "src/components/SignInSheet.tsx:377"
+ },
+ {
+  "text": "New to Prexpire?",
   "where": "src/components/SignInSheet.tsx:379"
  },
  {
+  "text": "Already have an account?",
+  "where": "src/components/SignInSheet.tsx:379"
+ },
+ {
+  "text": "Create an account",
+  "where": "src/components/SignInSheet.tsx:380"
+ },
+ {
+  "text": "to confirm your account",
+  "where": "src/components/SignInSheet.tsx:385"
+ },
+ {
+  "text": "to reset your password",
+  "where": "src/components/SignInSheet.tsx:385"
+ },
+ {
+  "text": "to sign in",
+  "where": "src/components/SignInSheet.tsx:385"
+ },
+ {
+  "text": "Enter the 6-digit code we sent to",
+  "where": "src/components/SignInSheet.tsx:389"
+ },
+ {
   "text": "6-digit code",
-  "where": "src/components/SignInSheet.tsx:408"
+  "where": "src/components/SignInSheet.tsx:418"
  },
  {
   "text": "Paste code",
-  "where": "src/components/SignInSheet.tsx:412"
+  "where": "src/components/SignInSheet.tsx:422"
  },
  {
   "text": "Check code",
-  "where": "src/components/SignInSheet.tsx:417"
+  "where": "src/components/SignInSheet.tsx:427"
  },
  {
   "text": "Confirm account",
-  "where": "src/components/SignInSheet.tsx:417"
+  "where": "src/components/SignInSheet.tsx:427"
  },
  {
   "text": "New code in {0}s",
-  "where": "src/components/SignInSheet.tsx:420"
+  "where": "src/components/SignInSheet.tsx:430"
  },
  {
   "text": "Send a new code",
-  "where": "src/components/SignInSheet.tsx:420"
+  "where": "src/components/SignInSheet.tsx:430"
  },
  {
   "text": "Can't find it? Check your spam folder.",
-  "where": "src/components/SignInSheet.tsx:423"
- },
- {
-  "text": "Enter your account's email. We'll send a code so you can choose a new password.",
-  "where": "src/components/SignInSheet.tsx:429"
- },
- {
-  "text": "Email me a reset code",
   "where": "src/components/SignInSheet.tsx:433"
  },
  {
+  "text": "Enter your account's email. We'll send a code so you can choose a new password.",
+  "where": "src/components/SignInSheet.tsx:439"
+ },
+ {
+  "text": "Email me a reset code",
+  "where": "src/components/SignInSheet.tsx:443"
+ },
+ {
   "text": "No password needed. We'll email you a code to sign in to your account.",
-  "where": "src/components/SignInSheet.tsx:440"
+  "where": "src/components/SignInSheet.tsx:450"
  },
  {
   "text": "Email me a code",
-  "where": "src/components/SignInSheet.tsx:444"
- },
- {
-  "text": "Code accepted. Choose the new password for",
-  "where": "src/components/SignInSheet.tsx:451"
- },
- {
-  "text": "Save new password",
   "where": "src/components/SignInSheet.tsx:454"
  },
  {
+  "text": "Code accepted. Choose the new password for",
+  "where": "src/components/SignInSheet.tsx:461"
+ },
+ {
+  "text": "Save new password",
+  "where": "src/components/SignInSheet.tsx:464"
+ },
+ {
   "text": "Create your account",
-  "where": "src/components/SignInSheet.tsx:459"
+  "where": "src/components/SignInSheet.tsx:469"
  },
  {
   "text": "Welcome back",
-  "where": "src/components/SignInSheet.tsx:459"
+  "where": "src/components/SignInSheet.tsx:469"
  },
  {
   "text": "Delete your account?",
-  "where": "src/components/SignInSheet.tsx:492"
+  "where": "src/components/SignInSheet.tsx:502"
  },
  {
   "text": "Your account and everything saved in it (items, shopping list, categories) will be deleted for good after 30 days.",
-  "where": "src/components/SignInSheet.tsx:495"
+  "where": "src/components/SignInSheet.tsx:505"
  },
  {
   "text": "You'll be signed out and your items are removed from this phone. Changed your mind? Sign back in within 30 days to restore it.",
-  "where": "src/components/SignInSheet.tsx:497"
+  "where": "src/components/SignInSheet.tsx:507"
  },
  {
   "text": "Apple asks you to confirm once, so Prexpire is also removed from the apps using your Apple ID.",
-  "where": "src/components/SignInSheet.tsx:498"
+  "where": "src/components/SignInSheet.tsx:508"
  },
  {
   "text": "Delete account",
-  "where": "src/components/SignInSheet.tsx:500"
+  "where": "src/components/SignInSheet.tsx:510"
  },
  {
   "text": "Keep my account",
-  "where": "src/components/SignInSheet.tsx:503"
+  "where": "src/components/SignInSheet.tsx:513"
  },
  {
   "text": "Your account is being deleted",
-  "where": "src/components/SignInSheet.tsx:538"
+  "where": "src/components/SignInSheet.tsx:548"
  },
  {
   "text": "It will be deleted for good tomorrow",
-  "where": "src/components/SignInSheet.tsx:541"
+  "where": "src/components/SignInSheet.tsx:551"
  },
  {
   "text": "It will be deleted for good in {0} days",
-  "where": "src/components/SignInSheet.tsx:541"
+  "where": "src/components/SignInSheet.tsx:551"
  },
  {
   "text": ", on",
-  "where": "src/components/SignInSheet.tsx:541"
+  "where": "src/components/SignInSheet.tsx:551"
  },
  {
   "text": ", with everything saved in it.",
-  "where": "src/components/SignInSheet.tsx:541"
+  "where": "src/components/SignInSheet.tsx:551"
  },
  {
   "text": "Restore it to keep using your account and get your items back.",
-  "where": "src/components/SignInSheet.tsx:542"
+  "where": "src/components/SignInSheet.tsx:552"
  },
  {
   "text": "Restore my account",
-  "where": "src/components/SignInSheet.tsx:544"
+  "where": "src/components/SignInSheet.tsx:554"
  },
  {
   "text": "Keep it deleted and sign out",
-  "where": "src/components/SignInSheet.tsx:547"
+  "where": "src/components/SignInSheet.tsx:557"
  },
  {
   "text": "Account deleted",
-  "where": "src/components/SignInSheet.tsx:563"
+  "where": "src/components/SignInSheet.tsx:573"
  },
  {
   "text": "You're signed out. Your account and everything in it will be deleted for good on",
-  "where": "src/components/SignInSheet.tsx:569"
+  "where": "src/components/SignInSheet.tsx:579"
  },
  {
   "text": "Changed your mind? Sign in before then and choose Restore my account.",
-  "where": "src/components/SignInSheet.tsx:572"
+  "where": "src/components/SignInSheet.tsx:582"
  },
  {
   "text": "Change password",
-  "where": "src/components/SignInSheet.tsx:608"
+  "where": "src/components/SignInSheet.tsx:618"
  },
  {
   "text": "Password changed",
-  "where": "src/components/SignInSheet.tsx:634"
+  "where": "src/components/SignInSheet.tsx:644"
  },
  {
   "text": "Get in touch",
@@ -1697,99 +1701,99 @@
  },
  {
   "text": "1 item needs attention",
-  "where": "src/screens/HomeScreen.tsx:167"
+  "where": "src/screens/HomeScreen.tsx:177"
  },
  {
   "text": "{0} items need attention",
-  "where": "src/screens/HomeScreen.tsx:167"
+  "where": "src/screens/HomeScreen.tsx:177"
  },
  {
   "text": "{0} expired",
-  "where": "src/screens/HomeScreen.tsx:169"
- },
- {
-  "text": "{0} expiring soon",
-  "where": "src/screens/HomeScreen.tsx:170"
- },
- {
-  "text": "All caught up!",
   "where": "src/screens/HomeScreen.tsx:179"
  },
  {
-  "text": "Nothing to watch yet",
+  "text": "{0} expiring soon",
   "where": "src/screens/HomeScreen.tsx:180"
+ },
+ {
+  "text": "All caught up!",
+  "where": "src/screens/HomeScreen.tsx:189"
+ },
+ {
+  "text": "Nothing to watch yet",
+  "where": "src/screens/HomeScreen.tsx:190"
  },
  {
   "text": "Nothing needs attention  •  {0} tracked",
-  "where": "src/screens/HomeScreen.tsx:180"
+  "where": "src/screens/HomeScreen.tsx:190"
  },
  {
   "text": "Your categories",
-  "where": "src/screens/HomeScreen.tsx:192"
+  "where": "src/screens/HomeScreen.tsx:202"
  },
  {
   "text": "Show less",
-  "where": "src/screens/HomeScreen.tsx:193"
+  "where": "src/screens/HomeScreen.tsx:203"
  },
  {
   "text": "View all",
-  "where": "src/screens/HomeScreen.tsx:193"
+  "where": "src/screens/HomeScreen.tsx:203"
  },
  {
   "text": "Show fewer categories",
-  "where": "src/screens/HomeScreen.tsx:194"
+  "where": "src/screens/HomeScreen.tsx:204"
  },
  {
   "text": "Show all {0} categories",
-  "where": "src/screens/HomeScreen.tsx:194"
+  "where": "src/screens/HomeScreen.tsx:204"
  },
  {
   "text": "No categories yet",
-  "where": "src/screens/HomeScreen.tsx:207"
+  "where": "src/screens/HomeScreen.tsx:217"
  },
  {
   "text": "Create your first folder to organise what you track.",
-  "where": "src/screens/HomeScreen.tsx:208"
+  "where": "src/screens/HomeScreen.tsx:218"
  },
  {
   "text": "Coming up next",
-  "where": "src/screens/HomeScreen.tsx:250"
+  "where": "src/screens/HomeScreen.tsx:260"
  },
  {
   "text": "Nothing here yet",
-  "where": "src/screens/HomeScreen.tsx:263"
+  "where": "src/screens/HomeScreen.tsx:273"
  },
  {
   "text": "Scan a label or add a product by hand to start tracking it.",
-  "where": "src/screens/HomeScreen.tsx:264"
+  "where": "src/screens/HomeScreen.tsx:274"
  },
  {
   "text": "{0} expiring",
-  "where": "src/screens/HomeScreen.tsx:323"
+  "where": "src/screens/HomeScreen.tsx:333"
  },
  {
   "text": "Back up your {0} items",
-  "where": "src/screens/HomeScreen.tsx:379"
+  "where": "src/screens/HomeScreen.tsx:389"
  },
  {
   "text": "Back up your",
-  "where": "src/screens/HomeScreen.tsx:384"
+  "where": "src/screens/HomeScreen.tsx:394"
  },
  {
   "text": "items",
-  "where": "src/screens/HomeScreen.tsx:384"
+  "where": "src/screens/HomeScreen.tsx:394"
  },
  {
   "text": "They're only on this phone. A free account keeps them safe.",
-  "where": "src/screens/HomeScreen.tsx:385"
+  "where": "src/screens/HomeScreen.tsx:395"
  },
  {
   "text": "Hide this",
-  "where": "src/screens/HomeScreen.tsx:387"
+  "where": "src/screens/HomeScreen.tsx:397"
  },
  {
   "text": "Your {0} items live only on this phone. Create a free account and a lost, broken or new phone never loses them.",
-  "where": "src/screens/HomeScreen.tsx:398"
+  "where": "src/screens/HomeScreen.tsx:408"
  },
  {
   "text": "Recent",
@@ -2169,887 +2173,887 @@
  },
  {
   "text": "Apple account",
-  "where": "src/screens/SettingsScreen.tsx:122"
+  "where": "src/screens/SettingsScreen.tsx:123"
  },
  {
   "text": "Your last change couldn't be saved in this browser's storage. It applies until you close the page",
-  "where": "src/screens/SettingsScreen.tsx:183"
+  "where": "src/screens/SettingsScreen.tsx:184"
  },
  {
   "text": "Account, signed in as {0}",
-  "where": "src/screens/SettingsScreen.tsx:192"
+  "where": "src/screens/SettingsScreen.tsx:193"
  },
  {
   "text": "Sign in to back up your items",
-  "where": "src/screens/SettingsScreen.tsx:192"
+  "where": "src/screens/SettingsScreen.tsx:193"
  },
  {
   "text": "Signed in",
-  "where": "src/screens/SettingsScreen.tsx:206"
+  "where": "src/screens/SettingsScreen.tsx:207"
  },
  {
   "text": "Back up your items to an account",
-  "where": "src/screens/SettingsScreen.tsx:206"
+  "where": "src/screens/SettingsScreen.tsx:207"
  },
  {
   "text": "General",
-  "where": "src/screens/SettingsScreen.tsx:215"
+  "where": "src/screens/SettingsScreen.tsx:216"
  },
  {
   "text": "Your library and storage",
-  "where": "src/screens/SettingsScreen.tsx:217"
- },
- {
-  "text": "Camera access and stored data",
   "where": "src/screens/SettingsScreen.tsx:218"
  },
  {
+  "text": "Camera access and stored data",
+  "where": "src/screens/SettingsScreen.tsx:219"
+ },
+ {
   "text": "App Preferences",
-  "where": "src/screens/SettingsScreen.tsx:222"
+  "where": "src/screens/SettingsScreen.tsx:223"
  },
  {
   "text": "Expiry reminders and timing",
-  "where": "src/screens/SettingsScreen.tsx:224"
- },
- {
-  "text": "Your folders and defaults",
   "where": "src/screens/SettingsScreen.tsx:225"
  },
  {
-  "text": "Theme, density and motion",
+  "text": "Your folders and defaults",
   "where": "src/screens/SettingsScreen.tsx:226"
  },
  {
+  "text": "Theme, density and motion",
+  "where": "src/screens/SettingsScreen.tsx:227"
+ },
+ {
   "text": "Language",
-  "where": "src/screens/SettingsScreen.tsx:230"
+  "where": "src/screens/SettingsScreen.tsx:231"
  },
  {
   "text": "Phone language",
-  "where": "src/screens/SettingsScreen.tsx:234"
+  "where": "src/screens/SettingsScreen.tsx:235"
  },
  {
   "text": "Expiry & Lists",
-  "where": "src/screens/SettingsScreen.tsx:250"
+  "where": "src/screens/SettingsScreen.tsx:251"
  },
  {
   "text": "Days before expiry",
-  "where": "src/screens/SettingsScreen.tsx:257"
+  "where": "src/screens/SettingsScreen.tsx:258"
  },
  {
   "text": "Automatic Shopping List",
-  "where": "src/screens/SettingsScreen.tsx:265"
- },
- {
-  "text": "Adds expiring products",
   "where": "src/screens/SettingsScreen.tsx:266"
  },
  {
-  "text": "Automatically add expiring products to the Shopping List",
+  "text": "Adds expiring products",
   "where": "src/screens/SettingsScreen.tsx:267"
  },
  {
+  "text": "Automatically add expiring products to the Shopping List",
+  "where": "src/screens/SettingsScreen.tsx:268"
+ },
+ {
   "text": "Date format",
-  "where": "src/screens/SettingsScreen.tsx:272"
+  "where": "src/screens/SettingsScreen.tsx:273"
  },
  {
   "text": "Sorting",
-  "where": "src/screens/SettingsScreen.tsx:282"
+  "where": "src/screens/SettingsScreen.tsx:283"
  },
  {
   "text": "Order items",
-  "where": "src/screens/SettingsScreen.tsx:284"
+  "where": "src/screens/SettingsScreen.tsx:285"
  },
  {
   "text": "Show expired items",
-  "where": "src/screens/SettingsScreen.tsx:292"
- },
- {
-  "text": "Keep past-date items visible",
   "where": "src/screens/SettingsScreen.tsx:293"
  },
  {
+  "text": "Keep past-date items visible",
+  "where": "src/screens/SettingsScreen.tsx:294"
+ },
+ {
   "text": "Insights",
-  "where": "src/screens/SettingsScreen.tsx:299"
+  "where": "src/screens/SettingsScreen.tsx:300"
  },
  {
   "text": "What you used in time and what expired",
-  "where": "src/screens/SettingsScreen.tsx:301"
+  "where": "src/screens/SettingsScreen.tsx:302"
  },
  {
   "text": "Data & Storage",
-  "where": "src/screens/SettingsScreen.tsx:305"
+  "where": "src/screens/SettingsScreen.tsx:306"
  },
  {
   "text": "Save everything to a file, or restore one",
-  "where": "src/screens/SettingsScreen.tsx:311"
+  "where": "src/screens/SettingsScreen.tsx:312"
  },
  {
   "text": "About",
-  "where": "src/screens/SettingsScreen.tsx:317"
+  "where": "src/screens/SettingsScreen.tsx:318"
  },
  {
   "text": "App version",
-  "where": "src/screens/SettingsScreen.tsx:319"
- },
- {
-  "text": "Answers, and how to reach us",
   "where": "src/screens/SettingsScreen.tsx:320"
  },
  {
-  "text": "Report a bug, or share feedback or an idea",
+  "text": "Answers, and how to reach us",
   "where": "src/screens/SettingsScreen.tsx:321"
  },
  {
+  "text": "Report a bug, or share feedback or an idea",
+  "where": "src/screens/SettingsScreen.tsx:322"
+ },
+ {
   "text": "Clear all data",
-  "where": "src/screens/SettingsScreen.tsx:330"
+  "where": "src/screens/SettingsScreen.tsx:331"
  },
  {
   "text": "Delete everything stored here",
-  "where": "src/screens/SettingsScreen.tsx:332"
+  "where": "src/screens/SettingsScreen.tsx:333"
  },
  {
   "text": "Search settings",
-  "where": "src/screens/SettingsScreen.tsx:352"
+  "where": "src/screens/SettingsScreen.tsx:353"
  },
  {
   "text": "Expiry reminders",
-  "where": "src/screens/SettingsScreen.tsx:442"
+  "where": "src/screens/SettingsScreen.tsx:446"
  },
  {
   "text": "Get notified before items expire",
-  "where": "src/screens/SettingsScreen.tsx:442"
+  "where": "src/screens/SettingsScreen.tsx:446"
  },
  {
   "text": "Reminder timing",
-  "where": "src/screens/SettingsScreen.tsx:443"
+  "where": "src/screens/SettingsScreen.tsx:447"
  },
  {
   "text": "When a reminder appears before the expiry date",
-  "where": "src/screens/SettingsScreen.tsx:443"
+  "where": "src/screens/SettingsScreen.tsx:447"
  },
  {
   "text": "Daily summary",
-  "where": "src/screens/SettingsScreen.tsx:444"
+  "where": "src/screens/SettingsScreen.tsx:448"
  },
  {
   "text": "See what's expiring soon",
-  "where": "src/screens/SettingsScreen.tsx:444"
+  "where": "src/screens/SettingsScreen.tsx:448"
  },
  {
   "text": "Browser notifications",
-  "where": "src/screens/SettingsScreen.tsx:445"
+  "where": "src/screens/SettingsScreen.tsx:449"
  },
  {
   "text": "Allow notifications from this browser",
-  "where": "src/screens/SettingsScreen.tsx:445"
+  "where": "src/screens/SettingsScreen.tsx:449"
  },
  {
   "text": "Allow notifications on this device",
-  "where": "src/screens/SettingsScreen.tsx:445"
+  "where": "src/screens/SettingsScreen.tsx:449"
  },
  {
   "text": "Default category",
-  "where": "src/screens/SettingsScreen.tsx:447"
+  "where": "src/screens/SettingsScreen.tsx:451"
  },
  {
   "text": "Preselected when you add an item",
-  "where": "src/screens/SettingsScreen.tsx:447"
+  "where": "src/screens/SettingsScreen.tsx:451"
  },
  {
   "text": "Browse categories",
-  "where": "src/screens/SettingsScreen.tsx:448"
+  "where": "src/screens/SettingsScreen.tsx:452"
  },
  {
   "text": "The lists for the categories you keep",
-  "where": "src/screens/SettingsScreen.tsx:448"
+  "where": "src/screens/SettingsScreen.tsx:452"
  },
  {
   "text": "Theme",
-  "where": "src/screens/SettingsScreen.tsx:450"
+  "where": "src/screens/SettingsScreen.tsx:454"
  },
  {
   "text": "Dark, light, or follow your device",
-  "where": "src/screens/SettingsScreen.tsx:450"
+  "where": "src/screens/SettingsScreen.tsx:454"
  },
  {
   "text": "Layout",
-  "where": "src/screens/SettingsScreen.tsx:451"
- },
- {
-  "text": "Basic, Compact or Detailed",
-  "where": "src/screens/SettingsScreen.tsx:451"
- },
- {
-  "text": "Animations",
-  "where": "src/screens/SettingsScreen.tsx:452"
- },
- {
-  "text": "Fades, press feedback and the scanning line",
-  "where": "src/screens/SettingsScreen.tsx:452"
- },
- {
-  "text": "How dates are displayed",
   "where": "src/screens/SettingsScreen.tsx:455"
  },
  {
+  "text": "Basic, Compact or Detailed",
+  "where": "src/screens/SettingsScreen.tsx:455"
+ },
+ {
+  "text": "Animations",
+  "where": "src/screens/SettingsScreen.tsx:456"
+ },
+ {
+  "text": "Fades, press feedback and the scanning line",
+  "where": "src/screens/SettingsScreen.tsx:456"
+ },
+ {
+  "text": "How dates are displayed",
+  "where": "src/screens/SettingsScreen.tsx:459"
+ },
+ {
   "text": "Export data",
-  "where": "src/screens/SettingsScreen.tsx:460"
+  "where": "src/screens/SettingsScreen.tsx:464"
  },
  {
   "text": "Download your items as JSON or CSV",
-  "where": "src/screens/SettingsScreen.tsx:460"
+  "where": "src/screens/SettingsScreen.tsx:464"
  },
  {
   "text": "Your data, camera and exports",
-  "where": "src/screens/SettingsScreen.tsx:462"
+  "where": "src/screens/SettingsScreen.tsx:466"
  },
  {
   "text": "Close search",
-  "where": "src/screens/SettingsScreen.tsx:483"
+  "where": "src/screens/SettingsScreen.tsx:488"
  },
  {
   "text": "Type to find a setting by name or what it does",
-  "where": "src/screens/SettingsScreen.tsx:491"
+  "where": "src/screens/SettingsScreen.tsx:496"
  },
  {
   "text": "No settings match “",
-  "where": "src/screens/SettingsScreen.tsx:493"
+  "where": "src/screens/SettingsScreen.tsx:498"
  },
  {
   "text": "Update",
-  "where": "src/screens/SettingsScreen.tsx:573"
+  "where": "src/screens/SettingsScreen.tsx:578"
  },
  {
   "text": "Prexpire {0} is on the App Store",
-  "where": "src/screens/SettingsScreen.tsx:575"
+  "where": "src/screens/SettingsScreen.tsx:580"
  },
  {
   "text": "Lifetime. Thank you for your support",
-  "where": "src/screens/SettingsScreen.tsx:587"
+  "where": "src/screens/SettingsScreen.tsx:592"
  },
  {
   "text": "Active. No limits on items or categories",
-  "where": "src/screens/SettingsScreen.tsx:587"
+  "where": "src/screens/SettingsScreen.tsx:592"
  },
  {
   "text": "Plan",
-  "where": "src/screens/SettingsScreen.tsx:589"
+  "where": "src/screens/SettingsScreen.tsx:594"
  },
  {
   "text": "Free plan",
-  "where": "src/screens/SettingsScreen.tsx:600"
- },
- {
-  "text": "{0} of {1} items this month",
-  "where": "src/screens/SettingsScreen.tsx:603"
- },
- {
-  "text": "Resets {0}",
-  "where": "src/screens/SettingsScreen.tsx:604"
- },
- {
-  "text": "Get Pro",
   "where": "src/screens/SettingsScreen.tsx:605"
  },
  {
+  "text": "{0} of {1} items this month",
+  "where": "src/screens/SettingsScreen.tsx:608"
+ },
+ {
+  "text": "Resets {0}",
+  "where": "src/screens/SettingsScreen.tsx:609"
+ },
+ {
+  "text": "Get Pro",
+  "where": "src/screens/SettingsScreen.tsx:610"
+ },
+ {
   "text": "Change or cancel your plan in your Apple ID settings",
-  "where": "src/screens/SettingsScreen.tsx:612"
+  "where": "src/screens/SettingsScreen.tsx:617"
  },
  {
   "text": "Just now",
-  "where": "src/screens/SettingsScreen.tsx:636"
+  "where": "src/screens/SettingsScreen.tsx:641"
  },
  {
   "text": "Not yet",
-  "where": "src/screens/SettingsScreen.tsx:640"
+  "where": "src/screens/SettingsScreen.tsx:645"
  },
  {
   "text": "Backing up…",
-  "where": "src/screens/SettingsScreen.tsx:641"
+  "where": "src/screens/SettingsScreen.tsx:646"
  },
  {
   "text": "Offline",
-  "where": "src/screens/SettingsScreen.tsx:641"
+  "where": "src/screens/SettingsScreen.tsx:646"
  },
  {
   "text": "Didn't finish",
-  "where": "src/screens/SettingsScreen.tsx:641"
+  "where": "src/screens/SettingsScreen.tsx:646"
  },
  {
   "text": "Signed out",
-  "where": "src/screens/SettingsScreen.tsx:648"
- },
- {
-  "text": "Account since {0}",
-  "where": "src/screens/SettingsScreen.tsx:649"
- },
- {
-  "text": "Backup and sync",
-  "where": "src/screens/SettingsScreen.tsx:651"
- },
- {
-  "text": "Last backed up",
   "where": "src/screens/SettingsScreen.tsx:653"
  },
  {
-  "text": "Back up now",
+  "text": "Account since {0}",
   "where": "src/screens/SettingsScreen.tsx:654"
+ },
+ {
+  "text": "Backup and sync",
+  "where": "src/screens/SettingsScreen.tsx:656"
+ },
+ {
+  "text": "Last backed up",
+  "where": "src/screens/SettingsScreen.tsx:658"
+ },
+ {
+  "text": "Back up now",
+  "where": "src/screens/SettingsScreen.tsx:659"
  },
  {
   "text": "Also brings in changes from your other phones",
-  "where": "src/screens/SettingsScreen.tsx:654"
+  "where": "src/screens/SettingsScreen.tsx:659"
  },
  {
   "text": "You're offline. Your items are safe on this phone, and they'll back up when you're connected.",
-  "where": "src/screens/SettingsScreen.tsx:658"
+  "where": "src/screens/SettingsScreen.tsx:663"
  },
  {
   "text": "The last backup didn't finish. It tries again on its own; you can also tap Back up now.",
-  "where": "src/screens/SettingsScreen.tsx:658"
+  "where": "src/screens/SettingsScreen.tsx:663"
  },
  {
   "text": "Session",
-  "where": "src/screens/SettingsScreen.tsx:662"
+  "where": "src/screens/SettingsScreen.tsx:667"
  },
  {
   "text": "Choose a new password for this account",
-  "where": "src/screens/SettingsScreen.tsx:664"
- },
- {
-  "text": "Signing out…",
-  "where": "src/screens/SettingsScreen.tsx:668"
- },
- {
-  "text": "Sign out",
-  "where": "src/screens/SettingsScreen.tsx:668"
- },
- {
-  "text": "Removes your items from this phone. They stay in your account",
   "where": "src/screens/SettingsScreen.tsx:669"
  },
  {
+  "text": "Signing out…",
+  "where": "src/screens/SettingsScreen.tsx:673"
+ },
+ {
+  "text": "Sign out",
+  "where": "src/screens/SettingsScreen.tsx:673"
+ },
+ {
+  "text": "Removes your items from this phone. They stay in your account",
+  "where": "src/screens/SettingsScreen.tsx:674"
+ },
+ {
   "text": "Deleted for good after 30 days",
-  "where": "src/screens/SettingsScreen.tsx:685"
+  "where": "src/screens/SettingsScreen.tsx:690"
  },
  {
   "text": "Preferences",
-  "where": "src/screens/SettingsScreen.tsx:706"
- },
- {
-  "text": "Saved in this browser",
-  "where": "src/screens/SettingsScreen.tsx:707"
- },
- {
-  "text": "Saved on this device",
-  "where": "src/screens/SettingsScreen.tsx:707"
- },
- {
-  "text": "Library",
-  "where": "src/screens/SettingsScreen.tsx:709"
- },
- {
-  "text": "Items added",
   "where": "src/screens/SettingsScreen.tsx:711"
  },
  {
-  "text": "Shopping list entries",
+  "text": "Saved in this browser",
   "where": "src/screens/SettingsScreen.tsx:712"
  },
  {
+  "text": "Saved on this device",
+  "where": "src/screens/SettingsScreen.tsx:712"
+ },
+ {
+  "text": "Library",
+  "where": "src/screens/SettingsScreen.tsx:714"
+ },
+ {
+  "text": "Items added",
+  "where": "src/screens/SettingsScreen.tsx:716"
+ },
+ {
+  "text": "Shopping list entries",
+  "where": "src/screens/SettingsScreen.tsx:717"
+ },
+ {
   "text": "Where data lives",
-  "where": "src/screens/SettingsScreen.tsx:718"
+  "where": "src/screens/SettingsScreen.tsx:723"
  },
  {
   "text": "This browser",
-  "where": "src/screens/SettingsScreen.tsx:718"
+  "where": "src/screens/SettingsScreen.tsx:723"
  },
  {
   "text": "This device",
-  "where": "src/screens/SettingsScreen.tsx:718"
+  "where": "src/screens/SettingsScreen.tsx:723"
  },
  {
   "text": "Synced",
-  "where": "src/screens/SettingsScreen.tsx:719"
+  "where": "src/screens/SettingsScreen.tsx:724"
  },
  {
   "text": "Never",
-  "where": "src/screens/SettingsScreen.tsx:719"
+  "where": "src/screens/SettingsScreen.tsx:724"
  },
  {
   "text": "Camera access",
-  "where": "src/screens/SettingsScreen.tsx:733"
+  "where": "src/screens/SettingsScreen.tsx:738"
  },
  {
   "text": "The scanner asks your browser for the camera when you open it. Frames are read in the browser and never uploaded. To change access, use your browser's site settings",
-  "where": "src/screens/SettingsScreen.tsx:735"
+  "where": "src/screens/SettingsScreen.tsx:740"
  },
  {
   "text": "The scanner asks for the camera when you open it. Frames are read on the device and never uploaded. To change access, use the Settings app",
-  "where": "src/screens/SettingsScreen.tsx:735"
+  "where": "src/screens/SettingsScreen.tsx:740"
  },
  {
   "text": "Open scanner",
-  "where": "src/screens/SettingsScreen.tsx:737"
- },
- {
-  "text": "Data storage",
   "where": "src/screens/SettingsScreen.tsx:742"
  },
  {
+  "text": "Data storage",
+  "where": "src/screens/SettingsScreen.tsx:747"
+ },
+ {
   "text": "Items, categories and settings are stored only in this browser's local storage, on this device. Nothing is uploaded, synced or backed up, and clearing your browser data removes them",
-  "where": "src/screens/SettingsScreen.tsx:744"
+  "where": "src/screens/SettingsScreen.tsx:749"
  },
  {
   "text": "Items, categories and settings are stored only on this device. Nothing is uploaded, synced or backed up.",
-  "where": "src/screens/SettingsScreen.tsx:744"
+  "where": "src/screens/SettingsScreen.tsx:749"
  },
  {
   "text": "Reminder time",
-  "where": "src/screens/SettingsScreen.tsx:778"
+  "where": "src/screens/SettingsScreen.tsx:783"
  },
  {
   "text": "When reminders arrive on the day",
-  "where": "src/screens/SettingsScreen.tsx:780"
+  "where": "src/screens/SettingsScreen.tsx:785"
  },
  {
   "text": "Earlier for what you waste",
-  "where": "src/screens/SettingsScreen.tsx:788"
+  "where": "src/screens/SettingsScreen.tsx:793"
  },
  {
   "text": "An extra heads-up for categories you often throw away, from your waste stats",
-  "where": "src/screens/SettingsScreen.tsx:789"
+  "where": "src/screens/SettingsScreen.tsx:794"
  },
  {
   "text": "Delivery",
-  "where": "src/screens/SettingsScreen.tsx:801"
+  "where": "src/screens/SettingsScreen.tsx:806"
  },
  {
   "text": "Allowed",
-  "where": "src/screens/SettingsScreen.tsx:827"
+  "where": "src/screens/SettingsScreen.tsx:832"
  },
  {
   "text": "Blocked",
-  "where": "src/screens/SettingsScreen.tsx:828"
+  "where": "src/screens/SettingsScreen.tsx:833"
  },
  {
   "text": "Not set",
-  "where": "src/screens/SettingsScreen.tsx:829"
- },
- {
-  "text": "Unavailable",
-  "where": "src/screens/SettingsScreen.tsx:830"
- },
- {
-  "text": "This browser allows PREXPIRE to show notifications. Expiry alerts appear while the app is open; nothing is delivered in the background",
   "where": "src/screens/SettingsScreen.tsx:834"
  },
  {
-  "text": "Notifications are blocked for this site. To allow them, change the site's notification setting in your browser, then come back. In-app expiry alerts still appear while the app is open",
+  "text": "Unavailable",
   "where": "src/screens/SettingsScreen.tsx:835"
  },
  {
+  "text": "This browser allows PREXPIRE to show notifications. Expiry alerts appear while the app is open; nothing is delivered in the background",
+  "where": "src/screens/SettingsScreen.tsx:839"
+ },
+ {
+  "text": "Notifications are blocked for this site. To allow them, change the site's notification setting in your browser, then come back. In-app expiry alerts still appear while the app is open",
+  "where": "src/screens/SettingsScreen.tsx:840"
+ },
+ {
   "text": "Your browser will ask for permission when you select Allow. In-app expiry alerts appear while the app is open either way",
-  "where": "src/screens/SettingsScreen.tsx:836"
+  "where": "src/screens/SettingsScreen.tsx:841"
  },
  {
   "text": "This browser doesn't support web notifications. In-app expiry alerts still appear while the app is open",
-  "where": "src/screens/SettingsScreen.tsx:837"
+  "where": "src/screens/SettingsScreen.tsx:842"
  },
  {
   "text": "System notifications are not set up in this version of the app. In-app expiry alerts appear while it is open",
-  "where": "src/screens/SettingsScreen.tsx:837"
+  "where": "src/screens/SettingsScreen.tsx:842"
  },
  {
   "text": "Browsers only allow notifications on secure (https) pages. In-app expiry alerts still appear while the app is open",
-  "where": "src/screens/SettingsScreen.tsx:838"
+  "where": "src/screens/SettingsScreen.tsx:843"
  },
  {
   "text": "Reminders are set automatically from your items and arrive even when Prexpire is closed",
-  "where": "src/screens/SettingsScreen.tsx:846"
+  "where": "src/screens/SettingsScreen.tsx:851"
  },
  {
   "text": "Notifications are off for Prexpire. Turn them on in iPhone Settings, then come back",
-  "where": "src/screens/SettingsScreen.tsx:847"
+  "where": "src/screens/SettingsScreen.tsx:852"
  },
  {
   "text": "Allow notifications to get reminded before your items expire, even when Prexpire is closed",
-  "where": "src/screens/SettingsScreen.tsx:848"
+  "where": "src/screens/SettingsScreen.tsx:853"
  },
  {
   "text": "Expiry reminders on this iPhone",
-  "where": "src/screens/SettingsScreen.tsx:865"
- },
- {
-  "text": "Test sent. It arrives in a few seconds, even if you close the app now",
   "where": "src/screens/SettingsScreen.tsx:870"
  },
  {
-  "text": "Waiting…",
-  "where": "src/screens/SettingsScreen.tsx:873"
+  "text": "Test sent. It arrives in a few seconds, even if you close the app now",
+  "where": "src/screens/SettingsScreen.tsx:875"
  },
  {
-  "text": "Allow notifications",
-  "where": "src/screens/SettingsScreen.tsx:873"
+  "text": "Waiting…",
+  "where": "src/screens/SettingsScreen.tsx:878"
  },
  {
   "text": "Open iPhone Settings",
-  "where": "src/screens/SettingsScreen.tsx:874"
+  "where": "src/screens/SettingsScreen.tsx:879"
  },
  {
   "text": "Sending…",
-  "where": "src/screens/SettingsScreen.tsx:875"
+  "where": "src/screens/SettingsScreen.tsx:880"
  },
  {
   "text": "Send a test notification",
-  "where": "src/screens/SettingsScreen.tsx:875"
+  "where": "src/screens/SettingsScreen.tsx:880"
  },
  {
   "text": "Waiting for browser…",
-  "where": "src/screens/SettingsScreen.tsx:898"
+  "where": "src/screens/SettingsScreen.tsx:903"
+ },
+ {
+  "text": "Allow notifications",
+  "where": "src/screens/SettingsScreen.tsx:903"
  },
  {
   "text": "The built-ins you keep and the folders you add, all in one place",
-  "where": "src/screens/SettingsScreen.tsx:919"
- },
- {
-  "text": "Defaults",
   "where": "src/screens/SettingsScreen.tsx:924"
  },
  {
+  "text": "Defaults",
+  "where": "src/screens/SettingsScreen.tsx:929"
+ },
+ {
   "text": "Last used",
-  "where": "src/screens/SettingsScreen.tsx:934"
+  "where": "src/screens/SettingsScreen.tsx:939"
  },
  {
   "text": "Browse",
-  "where": "src/screens/SettingsScreen.tsx:938"
+  "where": "src/screens/SettingsScreen.tsx:943"
  },
  {
   "text": "System follows your device’s appearance and switches live",
-  "where": "src/screens/SettingsScreen.tsx:965"
+  "where": "src/screens/SettingsScreen.tsx:970"
  },
  {
   "text": "A bright take on the same design",
-  "where": "src/screens/SettingsScreen.tsx:965"
+  "where": "src/screens/SettingsScreen.tsx:970"
  },
  {
   "text": "The classic near-black look",
-  "where": "src/screens/SettingsScreen.tsx:965"
+  "where": "src/screens/SettingsScreen.tsx:970"
  },
  {
   "text": "How much each screen shows at once",
-  "where": "src/screens/SettingsScreen.tsx:975"
+  "where": "src/screens/SettingsScreen.tsx:980"
  },
  {
   "text": "One column with only what’s coming up, in bigger rows",
-  "where": "src/screens/SettingsScreen.tsx:982"
+  "where": "src/screens/SettingsScreen.tsx:987"
  },
  {
   "text": "More on screen: shorter rows with dates, extra columns",
-  "where": "src/screens/SettingsScreen.tsx:982"
+  "where": "src/screens/SettingsScreen.tsx:987"
  },
  {
   "text": "More on screen: shorter rows with dates",
-  "where": "src/screens/SettingsScreen.tsx:982"
+  "where": "src/screens/SettingsScreen.tsx:987"
  },
  {
   "text": "Categories and your list side by side",
-  "where": "src/screens/SettingsScreen.tsx:982"
+  "where": "src/screens/SettingsScreen.tsx:987"
  },
  {
   "text": "Categories and your list",
-  "where": "src/screens/SettingsScreen.tsx:982"
+  "where": "src/screens/SettingsScreen.tsx:987"
  },
  {
   "text": "Fades and press feedback",
-  "where": "src/screens/SettingsScreen.tsx:991"
+  "where": "src/screens/SettingsScreen.tsx:996"
  },
  {
   "text": "Your device asks for reduced motion, so animations stay off",
-  "where": "src/screens/SettingsScreen.tsx:993"
- },
- {
-  "text": "Scanning Line Animation",
   "where": "src/screens/SettingsScreen.tsx:998"
  },
  {
+  "text": "Scanning Line Animation",
+  "where": "src/screens/SettingsScreen.tsx:1003"
+ },
+ {
   "text": "Show or hide the moving scanning line during product scanning",
-  "where": "src/screens/SettingsScreen.tsx:999"
+  "where": "src/screens/SettingsScreen.tsx:1004"
  },
  {
   "text": "The file could not be created. Your browser may be blocking downloads on this page.",
-  "where": "src/screens/SettingsScreen.tsx:1023"
+  "where": "src/screens/SettingsScreen.tsx:1028"
  },
  {
   "text": "Backup file created. Keep it somewhere safe, such as iCloud Drive or Files.",
-  "where": "src/screens/SettingsScreen.tsx:1036"
+  "where": "src/screens/SettingsScreen.tsx:1041"
  },
  {
   "text": "The backup file couldn't be created here.",
-  "where": "src/screens/SettingsScreen.tsx:1038"
+  "where": "src/screens/SettingsScreen.tsx:1043"
  },
  {
   "text": "The backup couldn't be restored. Nothing was changed.",
-  "where": "src/screens/SettingsScreen.tsx:1067"
- },
- {
-  "text": "Backup",
   "where": "src/screens/SettingsScreen.tsx:1072"
  },
  {
-  "text": "Save a backup",
+  "text": "Backup",
   "where": "src/screens/SettingsScreen.tsx:1077"
  },
  {
+  "text": "Save a backup",
+  "where": "src/screens/SettingsScreen.tsx:1082"
+ },
+ {
   "text": "Items, categories, settings, Shopping List and stats, in one file",
-  "where": "src/screens/SettingsScreen.tsx:1078"
+  "where": "src/screens/SettingsScreen.tsx:1083"
  },
  {
   "text": "Save backup",
-  "where": "src/screens/SettingsScreen.tsx:1081"
+  "where": "src/screens/SettingsScreen.tsx:1086"
  },
  {
   "text": "Restore a backup",
-  "where": "src/screens/SettingsScreen.tsx:1088"
+  "where": "src/screens/SettingsScreen.tsx:1093"
  },
  {
   "text": "Replaces everything here with the backup's contents",
-  "where": "src/screens/SettingsScreen.tsx:1089"
+  "where": "src/screens/SettingsScreen.tsx:1094"
  },
  {
   "text": "Restore {0} {1}{2}? What is here now will be replaced.",
-  "where": "src/screens/SettingsScreen.tsx:1095"
+  "where": "src/screens/SettingsScreen.tsx:1100"
  },
  {
   "text": "Choose file",
-  "where": "src/screens/SettingsScreen.tsx:1104"
+  "where": "src/screens/SettingsScreen.tsx:1109"
  },
  {
   "text": "Sync",
-  "where": "src/screens/SettingsScreen.tsx:1113"
+  "where": "src/screens/SettingsScreen.tsx:1118"
  },
  {
   "text": "PREXPIRE has no cloud: items, categories and settings live only in this browser, on this device",
-  "where": "src/screens/SettingsScreen.tsx:1119"
+  "where": "src/screens/SettingsScreen.tsx:1124"
  },
  {
   "text": "PREXPIRE has no cloud: items, categories and settings live only on this device",
-  "where": "src/screens/SettingsScreen.tsx:1119"
+  "where": "src/screens/SettingsScreen.tsx:1124"
  },
  {
   "text": "Off",
-  "where": "src/screens/SettingsScreen.tsx:1120"
+  "where": "src/screens/SettingsScreen.tsx:1125"
  },
  {
   "text": "Download your {0} added {1}: name, category, expiry date, date precision, when added and source",
-  "where": "src/screens/SettingsScreen.tsx:1126"
- },
- {
-  "text": "Nothing to export yet. Items you add will be exported here (sample items are not included)",
-  "where": "src/screens/SettingsScreen.tsx:1126"
- },
- {
-  "text": "Export items as JSON",
-  "where": "src/screens/SettingsScreen.tsx:1130"
- },
- {
-  "text": "Export items as CSV",
   "where": "src/screens/SettingsScreen.tsx:1131"
  },
  {
+  "text": "Nothing to export yet. Items you add will be exported here (sample items are not included)",
+  "where": "src/screens/SettingsScreen.tsx:1131"
+ },
+ {
+  "text": "Export items as JSON",
+  "where": "src/screens/SettingsScreen.tsx:1135"
+ },
+ {
+  "text": "Export items as CSV",
+  "where": "src/screens/SettingsScreen.tsx:1136"
+ },
+ {
   "text": "To keep a copy, export before clearing your browser data or moving devices",
-  "where": "src/screens/SettingsScreen.tsx:1139"
+  "where": "src/screens/SettingsScreen.tsx:1144"
  },
  {
   "text": "Up from {0}% in {1}",
-  "where": "src/screens/SettingsScreen.tsx:1185"
+  "where": "src/screens/SettingsScreen.tsx:1190"
  },
  {
   "text": "Down from {0}% in {1}",
-  "where": "src/screens/SettingsScreen.tsx:1186"
+  "where": "src/screens/SettingsScreen.tsx:1191"
  },
  {
   "text": "This month",
-  "where": "src/screens/SettingsScreen.tsx:1195"
+  "where": "src/screens/SettingsScreen.tsx:1200"
  },
  {
   "text": "{0} used in time this month. {1} used, {2} expired.",
-  "where": "src/screens/SettingsScreen.tsx:1196"
+  "where": "src/screens/SettingsScreen.tsx:1201"
  },
  {
   "text": "used in time",
-  "where": "src/screens/SettingsScreen.tsx:1199"
+  "where": "src/screens/SettingsScreen.tsx:1204"
  },
  {
   "text": "{0} used  ·  {1} expired",
-  "where": "src/screens/SettingsScreen.tsx:1203"
+  "where": "src/screens/SettingsScreen.tsx:1208"
  },
  {
   "text": "Nothing used or expired yet this month.",
-  "where": "src/screens/SettingsScreen.tsx:1203"
+  "where": "src/screens/SettingsScreen.tsx:1208"
  },
  {
   "text": "Used in time, last 6 months",
-  "where": "src/screens/SettingsScreen.tsx:1207"
+  "where": "src/screens/SettingsScreen.tsx:1212"
  },
  {
   "text": "Share of items used in time, per month",
-  "where": "src/screens/SettingsScreen.tsx:1211"
+  "where": "src/screens/SettingsScreen.tsx:1216"
  },
  {
   "text": "All time",
-  "where": "src/screens/SettingsScreen.tsx:1234"
- },
- {
-  "text": "Used in time",
-  "where": "src/screens/SettingsScreen.tsx:1236"
- },
- {
-  "text": "Items used",
-  "where": "src/screens/SettingsScreen.tsx:1237"
- },
- {
-  "text": "Expired before use",
-  "where": "src/screens/SettingsScreen.tsx:1238"
- },
- {
-  "text": "Expiring soon now",
   "where": "src/screens/SettingsScreen.tsx:1239"
  },
  {
-  "text": "By category",
+  "text": "Used in time",
+  "where": "src/screens/SettingsScreen.tsx:1241"
+ },
+ {
+  "text": "Items used",
+  "where": "src/screens/SettingsScreen.tsx:1242"
+ },
+ {
+  "text": "Expired before use",
   "where": "src/screens/SettingsScreen.tsx:1243"
  },
  {
+  "text": "Expiring soon now",
+  "where": "src/screens/SettingsScreen.tsx:1244"
+ },
+ {
+  "text": "By category",
+  "where": "src/screens/SettingsScreen.tsx:1248"
+ },
+ {
   "text": "Use \"Mark as consumed\" when you finish something: it counts as used. Anything past its date counts as expired, whether it's still in your list or removed.",
-  "where": "src/screens/SettingsScreen.tsx:1262"
+  "where": "src/screens/SettingsScreen.tsx:1267"
  },
  {
   "text": "Nothing yet. Use \"Mark as consumed\" in an item's menu when you finish it; anything past its date counts as expired.",
-  "where": "src/screens/SettingsScreen.tsx:1262"
+  "where": "src/screens/SettingsScreen.tsx:1267"
  },
  {
   "text": "Last updated {0}",
-  "where": "src/screens/SettingsScreen.tsx:1275"
+  "where": "src/screens/SettingsScreen.tsx:1280"
  },
  {
   "text": "In short",
-  "where": "src/screens/SettingsScreen.tsx:1279"
- },
- {
-  "text": "Your data",
   "where": "src/screens/SettingsScreen.tsx:1284"
  },
  {
+  "text": "Your data",
+  "where": "src/screens/SettingsScreen.tsx:1289"
+ },
+ {
   "text": "Stored on this phone. With an optional account, a copy is backed up so it's the same on your other phones",
-  "where": "src/screens/SettingsScreen.tsx:1285"
+  "where": "src/screens/SettingsScreen.tsx:1290"
  },
  {
   "text": "Camera",
-  "where": "src/screens/SettingsScreen.tsx:1287"
+  "where": "src/screens/SettingsScreen.tsx:1292"
  },
  {
   "text": "Labels are read on the phone; images are never uploaded or kept",
-  "where": "src/screens/SettingsScreen.tsx:1287"
+  "where": "src/screens/SettingsScreen.tsx:1292"
  },
  {
   "text": "Barcodes",
-  "where": "src/screens/SettingsScreen.tsx:1288"
+  "where": "src/screens/SettingsScreen.tsx:1293"
  },
  {
   "text": "Only the barcode number is sent to product databases, to find the name",
-  "where": "src/screens/SettingsScreen.tsx:1288"
+  "where": "src/screens/SettingsScreen.tsx:1293"
  },
  {
   "text": "No ads, no tracking",
-  "where": "src/screens/SettingsScreen.tsx:1289"
- },
- {
-  "text": "Questions: {0}",
-  "where": "src/screens/SettingsScreen.tsx:1289"
- },
- {
-  "text": "Keep track of what matters before it expires.",
   "where": "src/screens/SettingsScreen.tsx:1294"
  },
  {
+  "text": "Questions: {0}",
+  "where": "src/screens/SettingsScreen.tsx:1294"
+ },
+ {
+  "text": "Keep track of what matters before it expires.",
+  "where": "src/screens/SettingsScreen.tsx:1299"
+ },
+ {
   "text": "Version",
-  "where": "src/screens/SettingsScreen.tsx:1295"
+  "where": "src/screens/SettingsScreen.tsx:1300"
  },
  {
   "text": "Last updated",
-  "where": "src/screens/SettingsScreen.tsx:1308"
+  "where": "src/screens/SettingsScreen.tsx:1313"
  },
  {
   "text": "The short version",
-  "where": "src/screens/SettingsScreen.tsx:1310"
+  "where": "src/screens/SettingsScreen.tsx:1315"
  },
  {
   "text": "Also at prexpire.com/",
-  "where": "src/screens/SettingsScreen.tsx:1340"
+  "where": "src/screens/SettingsScreen.tsx:1345"
  },
  {
   "text": "Clear all data?",
-  "where": "src/screens/SettingsScreen.tsx:1375"
+  "where": "src/screens/SettingsScreen.tsx:1380"
  },
  {
   "text": "This permanently deletes from",
-  "where": "src/screens/SettingsScreen.tsx:1376"
+  "where": "src/screens/SettingsScreen.tsx:1381"
  },
  {
   "text": "this browser",
-  "where": "src/screens/SettingsScreen.tsx:1376"
+  "where": "src/screens/SettingsScreen.tsx:1381"
  },
  {
   "text": "this device",
-  "where": "src/screens/SettingsScreen.tsx:1376"
+  "where": "src/screens/SettingsScreen.tsx:1381"
  },
  {
   "text": "1 item you added",
-  "where": "src/screens/SettingsScreen.tsx:1378"
- },
- {
-  "text": "{0} items you added",
-  "where": "src/screens/SettingsScreen.tsx:1378"
- },
- {
-  "text": "1 Shopping List entry",
-  "where": "src/screens/SettingsScreen.tsx:1379"
- },
- {
-  "text": "{0} Shopping List entries",
-  "where": "src/screens/SettingsScreen.tsx:1379"
- },
- {
-  "text": "1 category you added",
-  "where": "src/screens/SettingsScreen.tsx:1381"
- },
- {
-  "text": "{0} categories you added",
-  "where": "src/screens/SettingsScreen.tsx:1381"
- },
- {
-  "text": "•  Every setting on this page (back to the defaults)",
   "where": "src/screens/SettingsScreen.tsx:1383"
  },
  {
-  "text": "•  The remembered last-used category and expiration events",
+  "text": "{0} items you added",
+  "where": "src/screens/SettingsScreen.tsx:1383"
+ },
+ {
+  "text": "1 Shopping List entry",
   "where": "src/screens/SettingsScreen.tsx:1384"
  },
  {
-  "text": "This can't be undone; export your items first if you want a copy",
+  "text": "{0} Shopping List entries",
+  "where": "src/screens/SettingsScreen.tsx:1384"
+ },
+ {
+  "text": "1 category you added",
   "where": "src/screens/SettingsScreen.tsx:1386"
  },
  {
+  "text": "{0} categories you added",
+  "where": "src/screens/SettingsScreen.tsx:1386"
+ },
+ {
+  "text": "•  Every setting on this page (back to the defaults)",
+  "where": "src/screens/SettingsScreen.tsx:1388"
+ },
+ {
+  "text": "•  The remembered last-used category and expiration events",
+  "where": "src/screens/SettingsScreen.tsx:1389"
+ },
+ {
+  "text": "This can't be undone; export your items first if you want a copy",
+  "where": "src/screens/SettingsScreen.tsx:1391"
+ },
+ {
   "text": "Nothing could be deleted because this browser's storage refused the change. Try again",
-  "where": "src/screens/SettingsScreen.tsx:1387"
+  "where": "src/screens/SettingsScreen.tsx:1392"
  },
  {
   "text": "Deleting…",
-  "where": "src/screens/SettingsScreen.tsx:1390"
+  "where": "src/screens/SettingsScreen.tsx:1395"
  },
  {
   "text": "Delete everything",
-  "where": "src/screens/SettingsScreen.tsx:1390"
+  "where": "src/screens/SettingsScreen.tsx:1395"
  },
  {
   "text": "Moved to Purchased",
