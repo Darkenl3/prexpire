@@ -1,19 +1,19 @@
 [
  {
   "text": "{0} added · expires {1}",
-  "where": "App.tsx:329"
+  "where": "App.tsx:328"
  },
  {
   "text": "The product needs a name.",
-  "where": "App.tsx:369"
+  "where": "App.tsx:368"
  },
  {
   "text": "The expiry date could not be read.",
-  "where": "App.tsx:370"
+  "where": "App.tsx:369"
  },
  {
   "text": "Couldn't save the item. Please try again.",
-  "where": "App.tsx:381"
+  "where": "App.tsx:380"
  },
  {
   "text": "Update available",
@@ -656,20 +656,16 @@
   "where": "src/components/HomeComponents.tsx:337"
  },
  {
-  "text": "Create a new space",
-  "where": "src/components/HomeComponents.tsx:422"
- },
- {
   "text": "Lists",
-  "where": "src/components/HomeComponents.tsx:546"
+  "where": "src/components/HomeComponents.tsx:543"
  },
  {
   "text": "Reminders",
-  "where": "src/components/HomeComponents.tsx:547"
+  "where": "src/components/HomeComponents.tsx:544"
  },
  {
   "text": "Settings",
-  "where": "src/components/HomeComponents.tsx:548"
+  "where": "src/components/HomeComponents.tsx:545"
  },
  {
   "text": "Expired",

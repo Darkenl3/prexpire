@@ -164,7 +164,6 @@ const table: Record<string, string> = {
   "{0} notifications": "{0} نوٹیفکیشنز",
   "Scan a label": "لیبل اسکین کریں",
   "Add manually": "خود شامل کریں",
-  "Create a new space": "نئی جگہ بنائیں",
   "Lists": "لسٹیں",
   "Reminders": "یاد دہانیاں",
   "Settings": "سیٹنگز",

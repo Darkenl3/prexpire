@@ -164,7 +164,6 @@ const table: Record<string, string> = {
   "{0} notifications": "{0} ειδοποιήσεις",
   "Scan a label": "Σάρωση ετικέτας",
   "Add manually": "Χειροκίνητη προσθήκη",
-  "Create a new space": "Δημιουργήστε νέο χώρο",
   "Lists": "Λίστες",
   "Reminders": "Υπενθυμίσεις",
   "Settings": "Ρυθμίσεις",

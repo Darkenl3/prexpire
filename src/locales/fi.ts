@@ -164,7 +164,6 @@ const table: Record<string, string> = {
   "{0} notifications": "{0} ilmoitusta",
   "Scan a label": "Skannaa etiketti",
   "Add manually": "Lisää käsin",
-  "Create a new space": "Luo uusi tila",
   "Lists": "Listat",
   "Reminders": "Muistutukset",
   "Settings": "Asetukset",

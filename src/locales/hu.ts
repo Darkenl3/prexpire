@@ -164,7 +164,6 @@ const table: Record<string, string> = {
   "{0} notifications": "{0} értesítés",
   "Scan a label": "Címke beolvasása",
   "Add manually": "Kézi hozzáadás",
-  "Create a new space": "Új hely létrehozása",
   "Lists": "Listák",
   "Reminders": "Emlékeztetők",
   "Settings": "Beállítások",

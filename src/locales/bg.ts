@@ -164,7 +164,6 @@ const table: Record<string, string> = {
   "{0} notifications": "{0} известия",
   "Scan a label": "Сканиране на етикет",
   "Add manually": "Ръчно добавяне",
-  "Create a new space": "Създай ново място",
   "Lists": "Списъци",
   "Reminders": "Напомняния",
   "Settings": "Настройки",

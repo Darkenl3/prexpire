@@ -164,7 +164,6 @@ const table: Record<string, string> = {
   "{0} notifications": "{0} obvestil",
   "Scan a label": "Skeniraj etiketo",
   "Add manually": "Dodaj ročno",
-  "Create a new space": "Ustvari nov prostor",
   "Lists": "Seznami",
   "Reminders": "Opomniki",
   "Settings": "Nastavitve",

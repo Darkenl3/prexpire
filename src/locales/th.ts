@@ -164,7 +164,6 @@ const table: Record<string, string> = {
   "{0} notifications": "การแจ้งเตือน {0} รายการ",
   "Scan a label": "สแกนฉลาก",
   "Add manually": "เพิ่มเอง",
-  "Create a new space": "สร้างพื้นที่ใหม่",
   "Lists": "รายการ",
   "Reminders": "การเตือน",
   "Settings": "การตั้งค่า",

@@ -418,9 +418,6 @@ export function CategoryTile({ tint, art, name, sub, status, width, compact = fa
           <Text style={[s.addLabel, compact && s.tileNameCompact, { color: light ? '#2E4A44' : '#EEF5F2' }]} numberOfLines={2}>
             {name}
           </Text>
-          <Text style={[s.addSub, compact && s.textCompact, { color: light ? '#5E7A72' : '#9DB3AD' }]} numberOfLines={2}>
-            {tr("Create a new space")}
-          </Text>
         </View>
       </PressScale>
     );
@@ -851,7 +848,6 @@ const useStyles = makeStyles((c) => ({
   // A dashed edge marks it as an empty slot waiting for a new category.
   addLight: { backgroundColor: '#F2FAEE', borderWidth: 2, borderStyle: 'dashed', borderColor: '#8CCB72' },
   addDark: { backgroundColor: '#0D1E16', borderWidth: 2, borderStyle: 'dashed', borderColor: '#5FA86E' },
-  addSub: { fontSize: 12.5, lineHeight: 16, fontWeight: '400', textAlign: 'center', marginTop: 3, paddingHorizontal: 6 },
   addBadge: { width: 56, height: 56, borderRadius: 28, alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
   addBadgeCompact: { width: 48, height: 48, borderRadius: 24, marginBottom: 8 },
   addLabel: { fontSize: 15, fontWeight: '700', textAlign: 'center', lineHeight: 19 },
