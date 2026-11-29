@@ -393,6 +393,8 @@ function mixHex(a: string, b: string, k: number) {
 export function CategoryTile({ tint, art, name, sub, status, width, compact = false, onPress }: CategoryTileProps) {
   const c = useTheme();
   const s = useStyles();
+  // Hover or press: the glass edge and glow lift a little (dark mode).
+  const [lit, setLit] = useState(false);
   const t = c.tints[tint];
   // The Add-category tile is a ghost card: a borderless soft fill crossed by
   // fine diagonal lines, so it reads as an empty slot waiting for a new folder.
@@ -465,13 +467,27 @@ export function CategoryTile({ tint, art, name, sub, status, width, compact = fa
   // the gradient/ghost fill and its rounded clipping stay on the inner view.
   // The opaque outer fill gives iOS and Android the shape to lift.
   const outerBg = ghost ? c.addTile.bg : t.top;
+  // Dark mode: a quiet glass edge. A 1 pt translucent green border, a soft
+  // green glow just past the edges and a fine light line along the top; the
+  // border and glow lift a little on hover or press. Same on every colour.
+  const glass = !light && !ghost;
+  const glow = (on: boolean): ViewStyle => ({
+    backgroundColor: t.bottom,
+    shadowColor: '#8FE06A',
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: on ? 0.3 : 0.14,
+    shadowRadius: on ? 18 : 12,
+  });
   return (
     <PressScale
       onPress={onPress}
+      onHoverIn={glass ? () => setLit(true) : undefined}
+      onHoverOut={glass ? () => setLit(false) : undefined}
       accessibilityRole="button"
       accessibilityLabel={name}
       scaleTo={0.98}
-      style={[{ width, borderRadius: 16 }, ...(c === LIGHT ? [CARD_SHADOW, { backgroundColor: outerBg }] : [])]}
+      style={[{ width, borderRadius: 16 }, ...(c === LIGHT ? [CARD_SHADOW, { backgroundColor: outerBg }] : []), glass ? glow(lit) : null]}
+      pressedStyle={glass ? glow(true) : undefined}
     >
       {ghost ? (
         <View style={[...tileStyle, s.tileAdd, { backgroundColor: c.addTile.bg }, hatchFx(c.addTile.line)]}>{body}</View>
@@ -480,8 +496,21 @@ export function CategoryTile({ tint, art, name, sub, status, width, compact = fa
           colors={light ? [t.top, t.bottom] : [t.top, mixHex(t.top, t.bottom, 0.6)]}
           start={{ x: 0.5, y: 0 }}
           end={{ x: 0.5, y: 1 }}
-          style={[...tileStyle, !light && { borderWidth: 1, borderColor: t.border }]}
+          style={[...tileStyle, glass && { borderWidth: 1, borderColor: lit ? 'rgba(170,230,120,0.5)' : 'rgba(170,230,120,0.24)' }]}
         >
+          {glass && (
+            <>
+              {/* Glass sheen on the upper part, and a fine reflection on the top edge. */}
+              <LinearGradient pointerEvents="none" colors={['rgba(255,255,255,0.08)', 'rgba(255,255,255,0)']} style={s.sheen} />
+              <LinearGradient
+                pointerEvents="none"
+                colors={['rgba(225,255,205,0)', 'rgba(225,255,205,0.42)', 'rgba(225,255,205,0)']}
+                start={{ x: 0, y: 0.5 }}
+                end={{ x: 1, y: 0.5 }}
+                style={s.edgeLight}
+              />
+            </>
+          )}
           {body}
         </LinearGradient>
       )}
@@ -855,6 +884,8 @@ const useStyles = makeStyles((c) => ({
   addBadge: { width: 56, height: 56, borderRadius: 28, alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
   addBadgeCompact: { width: 48, height: 48, borderRadius: 24, marginBottom: 8 },
   addLabel: { fontSize: 15, fontWeight: '700', textAlign: 'center', lineHeight: 19 },
+  sheen: { position: 'absolute', top: 0, left: 0, right: 0, height: '45%' },
+  edgeLight: { position: 'absolute', top: 0, left: 16, right: 16, height: 1 },
   tileArt: { height: 68, width: '100%', alignItems: 'center', justifyContent: 'center', marginBottom: 8 },
   tileCompact: { height: 146, paddingHorizontal: 6, paddingTop: 10 },
   tileArtCompact: { height: 58, marginBottom: 6 },
