@@ -26,6 +26,7 @@ import { UpdateNotice, checkForUpdate, maybeAskForRating, noteAppUsed } from './
 import { ShoppingProvider } from './src/shopping';
 import { LIGHT, ThemeProvider, useTheme } from './src/theme';
 import { noteScan } from './src/scanCounts';
+import { scanOpens } from './src/scanOpens';
 import { needingAttention, dayOrderForFormat, warningFor } from './src/preferences';
 import { daysUntil } from './src/scanner/dateParser';
 import { categoryArt } from './src/components/ResultSheet';
@@ -251,6 +252,28 @@ function Shell() {
     );
     return () => clearTimeout(t);
   }, [items.length, route.tab, paywall]); // eslint-disable-line react-hooks/exhaustive-deps
+  // The admin panel's count of scanner opens (see src/scanOpens.ts). Its own
+  // listener, so nothing else the scanner's messages do can affect the count.
+  const opens = useRef(scanOpens(() => noteScan('started'))).current;
+  useEffect(() => {
+    if (!WEB || typeof window === 'undefined') return;
+    const left = () => opens.left();
+    // Only the app sends these: 'manual' from the scanner's own button, and
+    // the Pro offer in place of the scanner.
+    const onShellNavigate = (event: Event) => {
+      const to = (event as CustomEvent<{ to?: unknown }>).detail?.to;
+      if (to === 'manual') opens.left();
+      if (to === 'paywall:limit') opens.refused();
+    };
+    window.addEventListener('prexpire:scanner-closed', left);
+    window.addEventListener('prexpire:native-scan', left);
+    window.addEventListener('prexpire:navigate', onShellNavigate);
+    return () => {
+      window.removeEventListener('prexpire:scanner-closed', left);
+      window.removeEventListener('prexpire:native-scan', left);
+      window.removeEventListener('prexpire:navigate', onShellNavigate);
+    };
+  }, [opens]);
   const [notice, setNotice] = useState<string | null>(null);
   // A detection handed in by a native wrapper (see docs/native-shell.md).
   const [nativeScan, setNativeScan] = useState<Detection | null>(null);
@@ -439,9 +462,9 @@ function Shell() {
       const wanted = typeof detail.category === 'string' && detail.category ? (detail.category as CategoryId) : null;
       const category = wanted && categoryIds.includes(wanted) ? wanted : fallbackCategory;
       handled.add(requestId);
-      noteScan('saved');
       addItem({ name, category, expiresOn: dateIso, datePrecision, source: 'scan', ...(barcode ? { barcode } : {}), ...(image ? { image } : {}) })
         .then((item) => {
+          noteScan('saved');
           savedFromShell(item);
           reply(true);
         })
@@ -505,7 +528,6 @@ function Shell() {
       if (to === 'paywall' || to.startsWith('paywall:')) return openPaywall(to === 'paywall:limit' ? 'limit' : 'settings');
       if ((to === 'scan' || to === 'manual') && itemsLocked) return openPaywall('limit');
       if (to === 'scan') {
-        noteScan('started');
         // Inside a native WebView shell (docs/native-shell.md) let the shell scan with its
         // native camera + OCR (Apple Vision / ML Kit). The shell hands the reading back
         // via the 'prexpire:native-scan' event; outside a shell this is a no-op.
@@ -513,11 +535,13 @@ function Shell() {
         if (shell?.postMessage) {
           try {
             shell.postMessage(JSON.stringify({ type: 'scan' }));
+            opens.asked();
             return;
           } catch {
             // Fall through to the in-app scanner.
           }
         }
+        noteScan('started');
         return setRoute({ tab: 'scan' });
       }
       if (to === 'manual') {
